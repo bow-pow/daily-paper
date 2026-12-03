@@ -8,7 +8,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>The classification of integral endotrivial complexes — One Journal A Day by Abhijeet</title>
+<title>Sparse autoencoders reveal selective remapping of visual concepts during adaptation — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -394,17 +394,17 @@
       <div class="brand">One Journal<span class="dot">·</span>A Day</div>
       <div class="byline">by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></div>
     </div>
-    <div class="date">Wednesday, December 2, 2026</div>
+    <div class="date">Thursday, December 3, 2026</div>
   </header>
 
   <div class="meta">
-    <span class="arxiv-id">arXiv:2605.31128</span>
+    <span class="arxiv-id">arXiv:2412.05276</span>
     <span></span>
-    <span>Submitted 2026-05-29</span>
+    <span>Submitted 2024-12-06</span>
   </div>
 
-  <h1 class="paper-title">The classification of integral endotrivial complexes</h1>
-  <div class="authors">Juan Omar Gómez, Sam K. Miller</div>
+  <h1 class="paper-title">Sparse autoencoders reveal selective remapping of visual concepts during adaptation</h1>
+  <div class="authors">Hyesu Lim, Jinho Choi, Jaegul Choo, Steffen Schneider</div>
 
   <div class="brief-section-head">
     <div class="section-label">The Brief</div>
@@ -427,7 +427,7 @@
     </div>
   </div>
   <div class="brief" id="brief">
-    <p>This paper classifies a specific type of mathematical object called &quot;endotrivial complexes&quot; that arise from studying how finite groups interact with modules over rings.  Endotrivial complexes are essentially invertible objects in a generalized algebraic setting called a &quot;derived category,&quot; and this work identifies and organizes them. A key discovery is that not all such objects with integer coefficients can be explained by a simpler concept called &quot;homotopy representations,&quot; which are related to invertible &quot;equivariant spectra.&quot;  The research also shows that a special kind of endotrivial complex, called &quot;oriented,&quot; behaves like a basic &quot;line bundle&quot; in a topological sense. This research is interesting because it connects abstract algebraic structures to topological ideas, offering a deeper understanding of how symmetries in mathematics can be represented and classified, with potential implications for fields like algebraic topology and representation theory.</p>
+    <p>This research investigates how large AI models, specifically those that understand images and text together like CLIP, change when they are fine-tuned for new tasks.</p><p>The core idea is using a special tool called a Sparse Autoencoder (SAE) to break down what the AI is &quot;seeing&quot; into fundamental visual concepts, like shapes or colors, and where these concepts appear in an image. They discovered that when these models are adapted for new jobs, the AI doesn't necessarily learn entirely new concepts; instead, it mostly reuses and reweights the existing visual concepts it already knows. The main improvements come from changing how the model pays attention to these existing concepts.</p><p>This is interesting because it demystifies the &quot;black box&quot; of AI adaptation, showing that often, we're just teaching the AI to better utilize its existing knowledge rather than building completely new understanding. This could lead to more efficient and understandable ways to train AI for various applications.</p>
   </div>
 
   <details class="deep">
@@ -439,22 +439,28 @@
       <span class="chev">+</span>
     </summary>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine you have a finite group, like a symmetry group of a shape, and you're studying mathematical objects associated with it. These objects, called &quot;permutation modules,&quot; are built from basic building blocks related to how the group acts on sets. Researchers are interested in understanding these modules, especially when they have special &quot;invertible&quot; properties. These invertible objects, called &quot;endotrivial complexes,&quot; are important because they reveal deep structures within the theory of these modules. Specifically, the question driving this work is to fully classify and understand the collection of all possible endotrivial complexes when working with integer coefficients (like whole numbers) for these permutation modules. This classification is crucial for understanding the underlying &quot;geometry&quot; of these mathematical structures.</p>
-<h3>What they did</h3><p>The paper tackles the classification of endotrivial complexes for permutation modules over any commutative Noetherian ring (a type of ring with nice properties, like the integers). They build upon existing work that studied these objects over fields of prime characteristic. A key strategy is to break down the problem by considering the structure of the ring itself. If the ring can be broken into simpler pieces (like a product of two rings), the problem can be split accordingly. They then use a powerful tool called &quot;tensor-triangular geometry&quot; to analyze these complexes. This involves studying categories of objects with specific properties related to tensor products and triangulations.</p><p>A significant part of their approach involves &quot;localization,&quot; which is like focusing on a specific part of the ring or its associated spectrum (a geometric object representing the ring's prime ideals). They also develop &quot;generalized modular fixed points,&quot; which are analogous to classical tools used over fields but adapted for more general rings. These generalized tools help them understand how endotrivial complexes behave when you &quot;reduce&quot; the ring modulo its prime ideals. They establish a crucial connection between the &quot;Picard group&quot; (the group of invertible objects) of the derived category of permutation modules and a combination of &quot;Borel-Smith functions&quot; and group homomorphisms. Borel-Smith functions are specific types of functions that capture certain arithmetic properties related to subgroups of the finite group.</p>
-<h3>What they found</h3><p>The main result is a concrete description of the group of endotrivial complexes for permutation modules over a connected commutative Noetherian ring $R$. This group, denoted $\text{Pic}(K(G; R))$, is shown to be isomorphic to a direct product: $\text{Pic}(R) \times \text{CFgl}^b(G; R) \times M(G; R)$. Here, $\text{Pic}(R)$ is the group of invertible elements in the ring $R$ itself. $\text{CFgl}^b(G; R)$ represents a collection of &quot;glued&quot; Borel-Smith functions, which are specialized functions capturing structural information about the group $G$. $M(G; R)$ is a subgroup of group homomorphisms from $G$ to the invertible elements of $R$, with a specific condition related to being a summand of a permutation module.</p><p>A particularly striking finding is that not all endotrivial complexes with integer coefficients arise from &quot;homotopy representations,&quot; which are invertible objects in a related category of topological spaces called equivariant spectra. This means that the world of endotrivial complexes is richer than what can be captured by these topological objects when working with integers. For the specific case of integer coefficients ($R = \mathbb{Z}$), they show that the Picard group is isomorphic to the group of Borel-Smith superclass functions valued on prime power subgroups of $G$.</p>
-<h3>Why it matters</h3><p>This work provides a complete classification of endotrivial complexes over a broad class of rings, extending previous results that were limited to fields. This is a significant step in understanding the intricate structure of permutation modules and their associated tensor-triangular geometry. The explicit decomposition of the Picard group offers a powerful tool for further research. The finding that not all integer endotrivial complexes come from homotopy representations highlights a subtle but important distinction between algebraic and topological approaches to these objects, suggesting that algebraic methods are essential for a full picture. The paper also establishes connections to other areas, such as the geometry of spectra and the theory of line bundles in this context, opening avenues for future investigations into twisted cohomology theories and deeper geometric interpretations.</p>
+      <h3>Background</h3><p>When we use powerful AI models, like those that understand images and text (called &quot;foundation models&quot;), for a new, specific job (like identifying different types of birds), we often &quot;adapt&quot; them. This adaptation process makes the model better at the new task. However, it's not entirely clear *how* this adaptation actually changes the way the AI &quot;thinks&quot; or processes information internally. What mechanisms are at play? This research aims to shed light on this by looking inside a popular image-text model called CLIP.</p>
+<h3>What they did</h3><p>The researchers developed a new tool called &quot;PatchSAE&quot; (Sparse Autoencoder for Patches) specifically designed to work with CLIP's image processing part, which is built using a &quot;Vision Transformer&quot; (ViT). A ViT breaks an image down into small pieces, or &quot;patches,&quot; and processes them. PatchSAE acts like a special lens that can identify and isolate &quot;concepts&quot; within these image patches. Think of these concepts as fundamental visual building blocks, like &quot;redness,&quot; &quot;roundness,&quot; or the &quot;semantics&quot; (meaning) of an object like a &quot;dog's nose.&quot;</p><p>SAEs, in general, are a technique from the field of &quot;mechanistic interpretability,&quot; which tries to understand how AI models work by breaking down their complex internal representations into simpler, more understandable parts. They do this by mapping the model's dense, hard-to-interpret internal signals into a &quot;sparse&quot; (meaning only a few components are active at a time) and hopefully &quot;monosemantic&quot; (each component represents a single, clear concept) space.</p><p>PatchSAE takes this further by not only identifying concepts but also pinpointing *where* in the image (which patch) those concepts are located. They trained PatchSAE on a large dataset of images (ImageNet) using a frozen CLIP model, meaning CLIP's internal workings weren't changed during this training. The goal was to learn what concepts CLIP's vision encoder was already sensitive to.</p><p>After training PatchSAE, they used it to analyze two scenarios:
+1.</p>
+<h3>Understanding CLIP's inherent concepts</h3><p>They looked at what concepts PatchSAE found in CLIP's standard, non-adapted version and how these concepts related to image classification. They found that by selectively activating certain &quot;concepts&quot; learned by PatchSAE, they could significantly influence CLIP's predictions, showing these concepts hold important class-discriminative information.
+2.</p>
+<h3>Understanding adaptation</h3><p>They then investigated how adaptation techniques, specifically &quot;prompt-based adaptation&quot; (which adds small, trainable &quot;prompt&quot; tokens to the model without changing its core weights), changed the way CLIP associated these learned concepts with specific classes. They compared a standard CLIP model with an adapted version (using a method called MaPLe) on various image classification tasks.</p>
+<h3>What they found</h3><p>The most striking finding is that</p>
+<h3>adaptation doesn't seem to introduce many entirely new visual concepts</h3><p>. Instead, the researchers found that the majority of performance gains from adaptation techniques like prompt-based learning can be explained by</p>
+<h3>re-wiring the connections</h3><p>between the concepts that were *already present* in the non-adapted model and the specific classes of the downstream task.</p><p>For example, when comparing a standard CLIP model to a MaPLe-adapted version on 11 different datasets, they observed that the set of &quot;top activating&quot; concepts (concepts strongly associated with a particular class) largely overlapped between the two models. While the adapted model (MaPLe) often achieved significantly higher accuracy (e.g., a 72.69% improvement rate on Flowers102, meaning it captured 72.69% of the remaining potential improvement), this improvement wasn't due to discovering new visual features. Instead, it was about learning to associate the *existing* concepts more effectively with the correct class labels. In one case (EuroSAT), there was a more notable shift in concepts being suppressed or introduced, but this was an exception.</p>
+<h3>Why it matters</h3><p>This research provides a valuable framework (PatchSAE) for peering into the &quot;black box&quot; of vision models, allowing us to understand what visual concepts they are learning and how these concepts are used. The key takeaway for a non-specialist is that when AI models are adapted for new tasks, they are often more like skilled students learning to apply their existing knowledge in new ways, rather than entirely new learners. They leverage the rich visual vocabulary they already possess and learn to better map that vocabulary to the specific requirements of the new job. This understanding is crucial for building more interpretable, reliable, and efficient AI systems, especially as foundation models become even more central to various applications. While this work focused on CLIP's vision encoder, future research could extend this to other models and explore how adaptation affects the interplay between vision and language components.</p>
     </div>
   </details>
 
   <div class="links">
-    <a href="https://arxiv.org/abs/2605.31128" target="_blank" rel="noopener">arXiv abstract <span class="arrow">→</span></a>
-    <a href="https://arxiv.org/pdf/2605.31128" target="_blank" rel="noopener">Full PDF <span class="arrow">→</span></a>
+    <a href="https://arxiv.org/abs/2412.05276" target="_blank" rel="noopener">arXiv abstract <span class="arrow">→</span></a>
+    <a href="https://arxiv.org/pdf/2412.05276" target="_blank" rel="noopener">Full PDF <span class="arrow">→</span></a>
     <a href="favorites.html" rel="noopener">Favorites <span class="arrow">→</span></a>
     <a href="archive/" rel="noopener">Archive <span class="arrow">→</span></a>
   </div>
 
   <footer class="colophon">
-    <span>Generated 2026-12-02 03:49 UTC</span>
+    <span>Generated 2026-12-03 08:32 UTC</span>
     <span>One paper a day · arXiv + Gemini</span>
   </footer>
 
@@ -468,11 +474,11 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2605.31128",
-    title:     "The classification of integral endotrivial complexes",
-    date:      "Wednesday, December 2, 2026",
-    publishedDate: "2026-05-29",
-    absUrl:    "https://arxiv.org/abs/2605.31128",
+    id:        "2412.05276",
+    title:     "Sparse autoencoders reveal selective remapping of visual concepts during adaptation",
+    date:      "Thursday, December 3, 2026",
+    publishedDate: "2024-12-06",
+    absUrl:    "https://arxiv.org/abs/2412.05276",
     audioUrl:  "today.mp3",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
