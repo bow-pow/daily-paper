@@ -930,6 +930,13 @@ def _strip_for_speech(text: str) -> str:
     s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", s)
     # Section dashes/em-dashes after a heading — keep but normalize
     s = s.replace("—", ", ")
+    # LaTeX maths: "$g$-factor" -> "g-factor", "\\alpha_{s}" -> "alpha s"
+    s = re.sub(r"\$\$(.+?)\$\$", r"\1", s, flags=re.S)
+    s = re.sub(r"\$(?!\s)([^$\n]*?[^$\s\\])\$(?!\d)", r"\1", s)
+    s = re.sub(r"\\[()\[\]]", "", s)
+    s = re.sub(r"\\(?:mathrm|mathbf|mathcal|text|operatorname)\{([^}]*)\}", r"\1", s)
+    s = re.sub(r"\\([a-zA-Z]+)", r" \1 ", s)
+    s = re.sub(r"[{}^_]", " ", s)
     # Collapse whitespace
     s = re.sub(r"[ \t]+", " ", s)
     s = re.sub(r"\n{2,}", "\n\n", s).strip()

@@ -127,6 +127,9 @@ def main() -> None:
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
 {LIST_CSS}
 </style></head><body>
@@ -146,6 +149,16 @@ def main() -> None:
 </div>
 {TABBAR}
 <script>
+// Draw $...$ maths in titles with KaTeX (prices like "$5" are left alone).
+function renderTitleMath(root) {{
+  if (!window.renderMathInElement) return;
+  const re = /\\$(?!\\s)([^$\\n<>]*?[^$\\s\\\\])\\$(?!\\d)/g;
+  root.querySelectorAll('.title').forEach(el => {{
+    el.innerHTML = el.innerHTML.replace(re, (m, t) => '\\\\(' + t + '\\\\)');
+    renderMathInElement(el, {{ delimiters: [{{ left: '\\\\(', right: '\\\\)', display: false }}], throwOnError: false }});
+  }});
+}}
+document.addEventListener('DOMContentLoaded', () => renderTitleMath(document));
 (function () {{
   const buttons = document.querySelectorAll('.filters button');
   const items = [...document.querySelectorAll('#list > li')];

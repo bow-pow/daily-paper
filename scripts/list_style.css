@@ -84,6 +84,7 @@
   .when { font-variant-numeric: tabular-nums; white-space: nowrap; }
   .title { font-size: 1.12rem; font-weight: 500; line-height: 1.32; letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
   li.paper > a:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .title .katex { font-size: 1em; }
   .hidden { display: none !important; }
 
   .empty { padding: 48px 0; text-align: left; }
