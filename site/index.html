@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Sparse autoencoders reveal selective remapping of visual concepts during adaptation — One Journal A Day by Abhijeet</title>
+<title>An algebraic quantization of gravity from the null cone — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -416,7 +416,7 @@
   }
 </style>
 </head>
-<body data-field="ai">
+<body data-field="hep">
 
 <header class="cover">
   <div class="wrap">
@@ -427,11 +427,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Thursday, December 3, 2026</div>
+      <div class="date">Friday, December 4, 2026</div>
     </div>
-    <div class="field-name" data-date="Thursday, December 3, 2026">AI and machine learning</div>
-    <h1 class="paper-title">Sparse autoencoders reveal selective remapping of visual concepts during adaptation</h1>
-    <div class="authors">Hyesu Lim, Jinho Choi, Jaegul Choo, Steffen Schneider</div>
+    <div class="field-name" data-date="Friday, December 4, 2026">Gravity and high-energy theory</div>
+    <h1 class="paper-title">An algebraic quantization of gravity from the null cone</h1>
+    <div class="authors">Venkatesa Chandrasekaran</div>
   </div>
 </header>
 
@@ -456,7 +456,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research investigates how large AI models, specifically those that understand images and text together like CLIP, change when they are fine-tuned for new tasks.</p><p>The core idea is using a special tool called a Sparse Autoencoder (SAE) to break down what the AI is &quot;seeing&quot; into fundamental visual concepts, like shapes or colors, and where these concepts appear in an image. They discovered that when these models are adapted for new jobs, the AI doesn't necessarily learn entirely new concepts; instead, it mostly reuses and reweights the existing visual concepts it already knows. The main improvements come from changing how the model pays attention to these existing concepts.</p><p>This is interesting because it demystifies the &quot;black box&quot; of AI adaptation, showing that often, we're just teaching the AI to better utilize its existing knowledge rather than building completely new understanding. This could lead to more efficient and understandable ways to train AI for various applications.</p>
+    <p>This research offers a novel way to quantize gravity, the theory describing gravity and spacetime, without relying on a pre-existing background spacetime.  The core idea involves solving the equations of gravity on specific geometric structures called null cones, which are like expanding light cones, to define a &quot;reduced phase space.&quot; This space then allows for the construction of a quantum theory of gravity where observables, quantities that can be measured, form a well-defined algebra.  This approach leads to a non-perturbative, meaning not an approximation, quantum description of gravity and even reproduces known results for black hole entropy.  This work is interesting because it provides a potential path towards a quantum theory of gravity that might unify gravity with other fundamental forces, a major goal in physics.</p>
   </article>
 
   <details class="deep">
@@ -468,33 +468,28 @@
       <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="deep-body">
-      <h3>Background</h3><p>When we use powerful AI models, like those that understand images and text (called &quot;foundation models&quot;), for a new, specific job (like identifying different types of birds), we often &quot;adapt&quot; them. This adaptation process makes the model better at the new task. However, it's not entirely clear *how* this adaptation actually changes the way the AI &quot;thinks&quot; or processes information internally. What mechanisms are at play? This research aims to shed light on this by looking inside a popular image-text model called CLIP.</p>
-<h3>What they did</h3><p>The researchers developed a new tool called &quot;PatchSAE&quot; (Sparse Autoencoder for Patches) specifically designed to work with CLIP's image processing part, which is built using a &quot;Vision Transformer&quot; (ViT). A ViT breaks an image down into small pieces, or &quot;patches,&quot; and processes them. PatchSAE acts like a special lens that can identify and isolate &quot;concepts&quot; within these image patches. Think of these concepts as fundamental visual building blocks, like &quot;redness,&quot; &quot;roundness,&quot; or the &quot;semantics&quot; (meaning) of an object like a &quot;dog's nose.&quot;</p><p>SAEs, in general, are a technique from the field of &quot;mechanistic interpretability,&quot; which tries to understand how AI models work by breaking down their complex internal representations into simpler, more understandable parts. They do this by mapping the model's dense, hard-to-interpret internal signals into a &quot;sparse&quot; (meaning only a few components are active at a time) and hopefully &quot;monosemantic&quot; (each component represents a single, clear concept) space.</p><p>PatchSAE takes this further by not only identifying concepts but also pinpointing *where* in the image (which patch) those concepts are located. They trained PatchSAE on a large dataset of images (ImageNet) using a frozen CLIP model, meaning CLIP's internal workings weren't changed during this training. The goal was to learn what concepts CLIP's vision encoder was already sensitive to.</p><p>After training PatchSAE, they used it to analyze two scenarios:
-1.</p>
-<h3>Understanding CLIP's inherent concepts</h3><p>They looked at what concepts PatchSAE found in CLIP's standard, non-adapted version and how these concepts related to image classification. They found that by selectively activating certain &quot;concepts&quot; learned by PatchSAE, they could significantly influence CLIP's predictions, showing these concepts hold important class-discriminative information.
-2.</p>
-<h3>Understanding adaptation</h3><p>They then investigated how adaptation techniques, specifically &quot;prompt-based adaptation&quot; (which adds small, trainable &quot;prompt&quot; tokens to the model without changing its core weights), changed the way CLIP associated these learned concepts with specific classes. They compared a standard CLIP model with an adapted version (using a method called MaPLe) on various image classification tasks.</p>
-<h3>What they found</h3><p>The most striking finding is that</p>
-<h3>adaptation doesn't seem to introduce many entirely new visual concepts</h3><p>. Instead, the researchers found that the majority of performance gains from adaptation techniques like prompt-based learning can be explained by</p>
-<h3>re-wiring the connections</h3><p>between the concepts that were *already present* in the non-adapted model and the specific classes of the downstream task.</p><p>For example, when comparing a standard CLIP model to a MaPLe-adapted version on 11 different datasets, they observed that the set of &quot;top activating&quot; concepts (concepts strongly associated with a particular class) largely overlapped between the two models. While the adapted model (MaPLe) often achieved significantly higher accuracy (e.g., a 72.69% improvement rate on Flowers102, meaning it captured 72.69% of the remaining potential improvement), this improvement wasn't due to discovering new visual features. Instead, it was about learning to associate the *existing* concepts more effectively with the correct class labels. In one case (EuroSAT), there was a more notable shift in concepts being suppressed or introduced, but this was an exception.</p>
-<h3>Why it matters</h3><p>This research provides a valuable framework (PatchSAE) for peering into the &quot;black box&quot; of vision models, allowing us to understand what visual concepts they are learning and how these concepts are used. The key takeaway for a non-specialist is that when AI models are adapted for new tasks, they are often more like skilled students learning to apply their existing knowledge in new ways, rather than entirely new learners. They leverage the rich visual vocabulary they already possess and learn to better map that vocabulary to the specific requirements of the new job. This understanding is crucial for building more interpretable, reliable, and efficient AI systems, especially as foundation models become even more central to various applications. While this work focused on CLIP's vision encoder, future research could extend this to other models and explore how adaptation affects the interplay between vision and language components.</p>
+      <p>Here's an explainer of the research paper, broken down into the requested sections:</p>
+<h3>Background</h3><p>— The fundamental challenge this research tackles is how to describe gravity, as described by Einstein's General Relativity, in a way that works at the smallest, quantum scales. Current theories of gravity are excellent at describing large-scale phenomena like planets and galaxies, but they break down when we try to apply them to the extreme conditions found inside black holes or at the very beginning of the universe. A key issue is &quot;background independence&quot; – meaning the theory shouldn't rely on a pre-existing, fixed stage (spacetime) on which events happen. Instead, spacetime itself should be a dynamic, quantum entity. This work aims to build a quantum theory of gravity that is inherently background-independent and can handle these extreme scenarios, potentially resolving long-standing problems like the infinities that arise in perturbative quantum gravity calculations.</p>
+<h3>What they did</h3><p>— This research proposes a novel approach to quantizing gravity by focusing on the geometry of &quot;null cones.&quot; Imagine a flash of light expanding outwards from a point. This expanding light front traces out a null cone. The researchers start with a formulation of gravity that uses &quot;first-order gravity,&quot; which involves describing spacetime using not just the metric (which tells us distances and times) but also a related quantity called the &quot;spin connection&quot; (which describes how to parallel transport vectors). They then focus on the &quot;constraints&quot; of gravity – essentially, the rules that the gravitational field must obey. By solving these constraints on intersecting null cones within a specific region of spacetime (a &quot;bulk subregion&quot;), they derive a &quot;reduced phase space.&quot; This phase space represents the fundamental degrees of freedom of gravity in that region. They then &quot;promote&quot; the classical relationships (Poisson brackets) between these degrees of freedom to quantum relationships (commutation relations), forming an &quot;algebra of observables.&quot; This algebra defines the fundamental quantities that can be measured in their theory. Using this algebra, they construct a non-perturbative &quot;Hilbert space,&quot; which is the mathematical space where all possible quantum states of gravity reside. They then develop a &quot;Lorentzian path integral&quot; – a way to calculate the probability of transitions between different gravitational states. This path integral is constructed such that sums over intermediate states converge absolutely, avoiding certain divergences.</p>
+<h3>What they found</h3><p>— The research reports several significant findings. Firstly, they demonstrate that their method of quantizing gravity leads to a finite result for graviton pair creation and annihilation on a null cone, even in the presence of potentially problematic logarithmic divergences that appear in traditional perturbative expansions. This suggests their approach tames these infinities. A crucial result is showing that a macroscopic &quot;causal diamond&quot; (a region of spacetime defined by the intersection of two null cones) with a given maximum size has a finite-dimensional Hilbert space. This is a powerful statement about the discreteness of quantum gravity at a macroscopic level. Furthermore, they derive the Bekenstein-Hawking entropy for &quot;marginally trapped surfaces&quot; (which are related to black hole horizons) and calculate its logarithmic correction for large Schwarzschild black holes, recovering a known result from Euclidean methods at &quot;one loop&quot; (a specific level of approximation). Finally, they show that the semiclassical Einstein equations, which describe gravity at scales where quantum effects are negligible but still present, can be derived as a low-energy limit of their theory.</p>
+<h3>Why it matters</h3><p>— This work offers a concrete, non-perturbative framework for quantum gravity that is background-independent and uses null surfaces as its fundamental building blocks. This is a significant departure from many existing approaches and offers a new perspective on how to quantize gravity. The ability to obtain finite results where perturbative methods yield divergences, particularly in the context of graviton interactions, is a major step forward. The finding of a finite-dimensional Hilbert space for macroscopic regions is particularly intriguing, suggesting a fundamental discreteness to spacetime at larger scales than previously thought possible. Moreover, the successful derivation of black hole entropy and its corrections, along with the semiclassical Einstein equations, provides strong evidence for the physical relevance and consistency of their algebraic quantization scheme. This research could pave the way for a more complete understanding of quantum gravity, black hole physics, and the very nature of spacetime.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2412.05276</span>
+      <span class="arxiv-id">arXiv:2611.34924</span>
       <span></span>
-      <span>Submitted 2024-12-06</span>
+      <span>Submitted 2026-11-25</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2412.05276" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2412.05276" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2611.34924" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2611.34924" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-03 08:32 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-04 05:10 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -504,7 +499,7 @@
   <button type="button" id="player-stop" aria-label="Stop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b>Playing the brief</b><span>Sparse autoencoders reveal selective remapping of visual concepts during adaptation</span></div>
+  <div class="p-text"><b>Playing the brief</b><span>An algebraic quantization of gravity from the null cone</span></div>
   <div class="p-time" id="player-time"></div>
   <div class="p-bar"><span id="player-bar"></span></div>
 </div>
@@ -526,14 +521,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2412.05276",
-    title:     "Sparse autoencoders reveal selective remapping of visual concepts during adaptation",
-    date:      "Thursday, December 3, 2026",
-    publishedDate: "2024-12-06",
-    absUrl:    "https://arxiv.org/abs/2412.05276",
+    id:        "2611.34924",
+    title:     "An algebraic quantization of gravity from the null cone",
+    date:      "Friday, December 4, 2026",
+    publishedDate: "2026-11-25",
+    absUrl:    "https://arxiv.org/abs/2611.34924",
     audioUrl:  "today.mp3",
-    field:     "AI and machine learning",
-    fieldKey:  "ai",
+    field:     "Gravity and high-energy theory",
+    fieldKey:  "hep",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
