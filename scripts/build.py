@@ -25,6 +25,9 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fields import field_for_label  # noqa: E402
+
 # --- Configuration -----------------------------------------------------------
 
 # Topic rotation: index by weekday (Monday=0). Tweak freely.
@@ -76,6 +79,14 @@ CACHE_DIR = ROOT / "candidates_cache"
 CACHE_MAX_AGE_DAYS = 7   # Reuse a cached candidate pool for up to a week.
 
 SEMANTIC_SCHOLAR_API = "https://api.semanticscholar.org/graph/v1/paper/batch"
+
+# New-paper days. Citation ranking never picks brand-new papers (they have no
+# citations yet), so on these days of the month we skip it and let Gemini pick
+# the strongest paper submitted in the last RECENT_WINDOW_DAYS instead.
+# Set FORCE_RECENT=1 in the environment to try it on any day.
+RECENT_DAYS_OF_MONTH = (1, 15)
+RECENT_WINDOW_DAYS = 30
+RECENT_POOL_SIZE = 60
 
 # How far back to look for candidates, per topic. CS fields move fast and
 # citations accumulate quickly, so 3 years is plenty. Math/physics/astro
@@ -626,6 +637,74 @@ def pick_paper(
     return rng.choice(pool), None
 
 
+def is_recent_day(now: datetime) -> bool:
+    if os.environ.get("FORCE_RECENT", "").strip() in ("1", "true", "yes"):
+        return True
+    return now.day in RECENT_DAYS_OF_MONTH
+
+
+def pick_recent_paper(
+    category_query: str,
+    pool: list[Paper],
+    seen: set[str],
+    api_key: str,
+    topic_label: str,
+    now: datetime,
+) -> Paper | None:
+    """Pick a paper submitted in the last RECENT_WINDOW_DAYS.
+
+    Candidates come from a fresh arXiv query, plus anything recent already in
+    the cached pool, plus the RSS feed as a last resort. Gemini reads the
+    titles and abstracts and names the strongest one. Returns None if there
+    are no unseen recent papers, so the caller can use the usual pick.
+    """
+    cutoff = (now - timedelta(days=RECENT_WINDOW_DAYS)).strftime("%Y-%m-%d")
+    recent: list[Paper] = []
+    try:
+        recent = _fetch_via_api(
+            category_query, RECENT_POOL_SIZE,
+            now - timedelta(days=RECENT_WINDOW_DAYS), now,
+        )
+        print(f"  fetched {len(recent)} papers from the last {RECENT_WINDOW_DAYS} days")
+    except Exception as e:
+        print(f"  recent fetch failed: {e!r}", file=sys.stderr)
+
+    ids = {p.arxiv_id for p in recent}
+    recent += [p for p in pool
+               if p.published and p.published[:10] >= cutoff and p.arxiv_id not in ids]
+    if not recent:
+        try:
+            recent = _fetch_via_rss(category_query)
+            print(f"  RSS gave {len(recent)} recent papers")
+        except Exception as e:
+            print(f"  RSS fallback failed: {e!r}", file=sys.stderr)
+
+    fresh = [p for p in recent if p.arxiv_id not in seen][:RECENT_POOL_SIZE]
+    if not fresh:
+        print("  no unseen recent papers", file=sys.stderr)
+        return None
+
+    listing = "\n\n".join(
+        f"[{p.arxiv_id}] {p.title}\n{p.abstract[:700]}" for p in fresh
+    )
+    reply = call_gemini(
+        RECENT_PICK_PROMPT.format(field=topic_label, count=len(fresh), papers=listing),
+        api_key,
+        required=False,
+    )
+    if reply:
+        by_id = {p.arxiv_id: p for p in fresh}
+        for found in re.findall(r"\d{4}\.\d{4,5}", reply):
+            if found in by_id:
+                print(f"  Gemini picked {found}")
+                return by_id[found]
+        print(f"  Gemini reply had no usable ID: {reply[:120]!r}", file=sys.stderr)
+
+    # Gemini unavailable: deterministic pick from the newest papers.
+    rng = random.Random(now.strftime("%Y-%m-%d"))
+    return rng.choice(fresh[:15])
+
+
 # --- PDF text extraction -----------------------------------------------------
 
 def fetch_pdf_text(pdf_url: str) -> str:
@@ -662,6 +741,16 @@ def fetch_pdf_text(pdf_url: str) -> str:
 
 
 # --- Gemini summarization ----------------------------------------------------
+
+RECENT_PICK_PROMPT = """You are choosing one new research paper for a curious, technically literate reader who reads one paper a day. Below are {count} papers submitted to arXiv ({field}) in the last month, each with its ID, title and abstract.
+
+Pick the single paper that is most likely to matter: a genuinely new result, method or observation that a thoughtful scientist in this field would want to know about, and that can be explained well to a non-specialist. Prefer substance over hype. Avoid incremental tweaks, narrow technical notes, errata, conference summaries and review articles.
+
+Reply with the arXiv ID of your pick on the first line, and nothing else.
+
+{papers}
+"""
+
 
 BRIEF_PROMPT = """You are explaining a research paper to a curious, intelligent reader who is NOT a specialist in this field.
 
@@ -888,12 +977,14 @@ def render_page(
     paper: Paper, brief: str, deep_html: str,
     generated_at: str, today_label: str, audio_url: str = "",
     root: str = "./",
+    topic_label: str = "",
 ) -> str:
     """root: relative path from this page to the site root ("./" for
     index.html, "../" for archive pages), used for app manifest/icons."""
     template = TEMPLATE_PATH.read_text(encoding="utf-8")
     authors_str = ", ".join(paper.authors[:6]) + (" et al." if len(paper.authors) > 6 else "")
     cats_str = ", ".join(paper.categories[:4])
+    field_name, field_key = field_for_label(topic_label)
 
     brief_paragraphs = "".join(
         f"<p>{escape(p.strip())}</p>"
@@ -915,6 +1006,8 @@ def render_page(
         .replace("{{GENERATED_AT}}", escape(generated_at))
         .replace("{{TODAY_LABEL}}", escape(today_label))
         .replace("{{AUDIO_URL}}", escape_js(audio_url))
+        .replace("{{FIELD}}", escape(field_name))
+        .replace("{{FIELD_KEY}}", field_key)
         .replace("{{ROOT}}", root)
     )
 
@@ -978,16 +1071,25 @@ def main() -> int:
         return 1
     print(f"Got {len(candidates)} candidates")
 
-    print("Scoring with Semantic Scholar...")
-    scores = score_with_semantic_scholar(candidates)
-    if scores:
-        scored = sum(1 for s in scores.values() if s.get("score", 0) > 0)
-        print(f"  scored {scored}/{len(candidates)} papers (others had no citations yet)")
-    else:
-        print("  scoring unavailable; will fall back to random pick")
-
     seen = load_seen()
-    paper, score_info = pick_paper(candidates, scores, seen, seed=today_iso)
+    paper: Paper | None = None
+    if is_recent_day(now):
+        print(f"New-paper day: picking from the last {RECENT_WINDOW_DAYS} days")
+        paper = pick_recent_paper(
+            category_query, candidates, seen, api_key, topic_label, now,
+        )
+        if paper is None:
+            print("  falling back to the usual well-cited pick", file=sys.stderr)
+
+    if paper is None:
+        print("Scoring with Semantic Scholar...")
+        scores = score_with_semantic_scholar(candidates)
+        if scores:
+            scored = sum(1 for s in scores.values() if s.get("score", 0) > 0)
+            print(f"  scored {scored}/{len(candidates)} papers (others had no citations yet)")
+        else:
+            print("  scoring unavailable; will fall back to random pick")
+        paper, _score_info = pick_paper(candidates, scores, seen, seed=today_iso)
     print(f"Picked: {paper.arxiv_id} — {paper.title}")
 
     # Record this pick so we don't repeat it next time
@@ -1076,6 +1178,7 @@ def main() -> int:
     html_index = render_page(
         paper, brief, deep_html, generated_at, today_label,
         audio_url="today.mp3" if audio_ok else "",
+        topic_label=topic_label,
     )
     (SITE_DIR / "index.html").write_text(html_index, encoding="utf-8")
 
@@ -1085,6 +1188,7 @@ def main() -> int:
         paper, brief, deep_html, generated_at, today_label,
         audio_url=f"{archive_stem}.mp3" if audio_ok else "",
         root="../",
+        topic_label=topic_label,
     )
     (ARCHIVE_DIR / f"{archive_stem}.html").write_text(html_archive, encoding="utf-8")
 
