@@ -1,18 +1,40 @@
 """
-Builds site/archive/index.html — a chronological listing of past daily pages.
+Builds site/archive/index.html — a chronological listing of past daily pages,
+grouped by month and filterable by research field.
 Run after build.py each day.
 """
 
 from __future__ import annotations
 
 import re
+from datetime import date
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 ARCHIVE_DIR = ROOT / "site" / "archive"
+LIST_CSS = (ROOT / "scripts" / "list_style.css").read_text(encoding="utf-8")
 
 TITLE_RE = re.compile(r'<h1 class="paper-title">(.*?)</h1>', re.S)
-CATS_RE  = re.compile(r'<span>([^<]+)</span>\s*<span>Submitted', re.S)
+FIELD_KEY_RE = re.compile(r'<body data-field="([^"]*)"')
+FIELD_NAME_RE = re.compile(r'<div class="field-name"[^>]*>(.*?)</div>', re.S)
+
+MONTHS = ["January", "February", "March", "April", "May", "June", "July",
+          "August", "September", "October", "November", "December"]
+FIELD_ORDER = ["physics", "astro", "math", "ai", "hep", "applied", "quantum", "condmat"]
+FIELD_SHORT = {
+    "physics": "Physics", "astro": "Astrophysics", "math": "Pure maths",
+    "ai": "AI and ML", "hep": "Gravity and HEP", "applied": "Applied maths",
+    "quantum": "Quantum", "condmat": "Condensed matter",
+}
+
+TABBAR = """<nav class="tabbar" aria-label="Sections">
+  <a href="../" data-tab="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Today</a>
+  <a href="./" data-tab="archive" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</a>
+  <a href="../favorites.html" data-tab="saved">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Saved</a>
+</nav>"""
 
 
 def extract_title(html: str) -> str:
@@ -20,22 +42,27 @@ def extract_title(html: str) -> str:
     return re.sub(r"\s+", " ", m.group(1)).strip() if m else "(untitled)"
 
 
-def extract_cats(html: str) -> str:
-    m = CATS_RE.search(html)
-    return m.group(1).strip() if m else ""
+def extract_field(html: str) -> tuple[str, str]:
+    k = FIELD_KEY_RE.search(html)
+    n = FIELD_NAME_RE.search(html)
+    key = k.group(1) if k else "default"
+    name = re.sub(r"\s+", " ", n.group(1)).strip() if n else ""
+    return key, name
+
+
+def _parse_stem(stem: str) -> date | None:
+    m = re.match(r"^(\d{4})-(\d{2})-(\d{2})", stem)
+    return date(int(m.group(1)), int(m.group(2)), int(m.group(3))) if m else None
 
 
 def _sort_key(p):
-    """Sort archive entries so the newest pick of the newest date comes first.
+    """Newest pick of the newest date first.
     Stem looks like '2026-05-15' or '2026-05-15-2' (suffix for same-day reruns).
     """
-    stem = p.stem
-    m = re.match(r"^(\d{4}-\d{2}-\d{2})(?:-(\d+))?$", stem)
+    m = re.match(r"^(\d{4}-\d{2}-\d{2})(?:-(\d+))?$", p.stem)
     if not m:
         return ("", 0)
-    date_str = m.group(1)
-    suffix = int(m.group(2)) if m.group(2) else 1
-    return (date_str, suffix)
+    return (m.group(1), int(m.group(2)) if m.group(2) else 1)
 
 
 def main() -> None:
@@ -46,76 +73,104 @@ def main() -> None:
         reverse=True,
     )
     rows = []
+    fields_seen = set()
+    current_month = None
+    first_date = None
     for f in files:
-        date = f.stem
+        d = _parse_stem(f.stem)
         html = f.read_text(encoding="utf-8", errors="ignore")
         title = extract_title(html)
-        cats = extract_cats(html)
+        key, name = extract_field(html)
+        fields_seen.add(key)
+        if d:
+            first_date = d
+            month = f"{MONTHS[d.month - 1]} {d.year}"
+            if month != current_month:
+                current_month = month
+                rows.append(f'<li class="month">{month}</li>')
+            when = f"{d.day} {MONTHS[d.month - 1][:3]}"
+        else:
+            when = f.stem
         rows.append(
-            f'<li><a href="{f.name}"><span class="d">{date}</span>'
-            f'<span class="t">{title}</span>'
-            f'<span class="c">{cats}</span></a></li>'
+            f'<li class="paper" data-field="{key}"><a href="{f.name}">'
+            f'<div class="row-top"><span class="field"><span class="swatch"></span>{name}</span>'
+            f'<span class="when">{when}</span></div>'
+            f'<div class="title">{title}</div></a></li>'
         )
+    count = len(files)
+
+    chips = ['<button type="button" data-filter="all" aria-pressed="true">All</button>']
+    for key in FIELD_ORDER:
+        if key in fields_seen:
+            chips.append(
+                f'<button type="button" data-filter="{key}" aria-pressed="false" data-field="{key}">'
+                f'<span class="swatch"></span>{FIELD_SHORT[key]}</button>'
+            )
+
+    since = f" since {MONTHS[first_date.month - 1]} {first_date.year}" if first_date else ""
+    body = ''.join(rows) if rows else (
+        '<li class="empty"><p>No papers yet.</p>'
+        '<p class="hint">The first one appears here after tomorrow morning’s build.</p></li>'
+    )
 
     page = f"""<!DOCTYPE html>
 <html lang="en"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <link rel="manifest" href="../manifest.webmanifest">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="../icon-192.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', {{ scope: '../' }});</script>
 <title>Archive — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
-  :root {{ --paper:#f4efe6; --ink:#1f1d1a; --ink-faded:#7a7468; --accent:#8a3324; --rule:#c9c1b0; }}
-  body {{ margin:0; background:var(--paper); color:var(--ink); font-family:'Fraunces',serif; }}
-  .page {{ max-width:760px; margin:0 auto; padding:56px 28px 96px; }}
-  header {{ border-bottom:1px solid var(--rule); padding-bottom:18px; margin-bottom:36px;
-            display:flex; justify-content:space-between; align-items:baseline; }}
-  .brand {{ font-weight:700; letter-spacing:.04em; text-transform:uppercase; }}
-  .brand .dot {{ color:var(--accent); margin:0 .2em; }}
-  .byline {{ font-family:'Inter',sans-serif; font-size:.72rem; color:var(--ink-faded);
-             font-style:italic; letter-spacing:.01em; margin-top:4px; }}
-  .byline a {{ color:#4a463f; text-decoration:none; border-bottom:1px dotted var(--ink-faded);
-               font-style:normal; transition:color .15s, border-color .15s; }}
-  .byline a:hover {{ color:var(--accent); border-bottom-color:var(--accent); }}
-  h1 {{ font-weight:600; font-size:2.2rem; letter-spacing:-.015em; margin:0 0 28px; }}
-  a.home {{ font-family:'Inter',sans-serif; font-size:.78rem; color:var(--ink-faded);
-            text-decoration:none; letter-spacing:.08em; text-transform:uppercase; }}
-  a.home:hover {{ color:var(--accent); }}
-  ul {{ list-style:none; padding:0; margin:0; }}
-  li {{ border-bottom:1px solid var(--rule); }}
-  li a {{ display:grid; grid-template-columns:120px 1fr auto; gap:18px; align-items:baseline;
-          padding:18px 4px; text-decoration:none; color:var(--ink); transition:background .15s; }}
-  li a:hover {{ background:rgba(138,51,36,.05); }}
-  .d {{ font-family:'JetBrains Mono',monospace; font-size:.78rem; color:var(--accent); letter-spacing:.04em; }}
-  .t {{ font-size:1.05rem; line-height:1.4; }}
-  .c {{ font-family:'Inter',sans-serif; font-size:.72rem; color:var(--ink-faded);
-        text-transform:uppercase; letter-spacing:.08em; }}
-  @media (max-width:520px) {{
-    li a {{ grid-template-columns:1fr; gap:4px; }}
-    .c {{ display:none; }}
-  }}
+{LIST_CSS}
 </style></head><body>
-<div class="page">
-  <header>
-    <div class="brand-group">
-      <div class="brand">One Journal<span class="dot">·</span>A Day</div>
-      <div class="byline">by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></div>
-    </div>
-    <a class="home" href="../">← today</a>
-  </header>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="../">One Journal A Day</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="../">Today</a>
+      <a href="./" aria-current="page">Archive</a>
+      <a href="../favorites.html">Saved</a>
+    </nav>
+  </div>
   <h1>Archive</h1>
-  <ul>
-    {''.join(rows) if rows else '<li style="padding:18px 4px;color:var(--ink-faded)">No entries yet.</li>'}
-  </ul>
-</div></body></html>"""
+  <p class="subtitle">{count} papers{since}.</p>
+  <div class="filters" role="group" aria-label="Filter by field">{''.join(chips)}</div>
+  <ul class="list" id="list">{body}</ul>
+</div>
+{TABBAR}
+<script>
+(function () {{
+  const buttons = document.querySelectorAll('.filters button');
+  const items = [...document.querySelectorAll('#list > li')];
+  buttons.forEach(b => b.addEventListener('click', () => {{
+    const f = b.dataset.filter;
+    buttons.forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    items.forEach(li => {{
+      if (li.classList.contains('paper')) li.classList.toggle('hidden', f !== 'all' && li.dataset.field !== f);
+    }});
+    // Hide month headings with nothing visible under them
+    items.forEach((li, i) => {{
+      if (!li.classList.contains('month')) return;
+      let any = false;
+      for (let j = i + 1; j < items.length && !items[j].classList.contains('month'); j++) {{
+        if (!items[j].classList.contains('hidden')) {{ any = true; break; }}
+      }}
+      li.classList.toggle('hidden', !any);
+    }});
+  }}));
+}})();
+</script>
+</body></html>"""
 
     (ARCHIVE_DIR / "index.html").write_text(page, encoding="utf-8")
-    print(f"Archive index written with {len(rows)} entries.")
+    print(f"Archive index written with {count} entries.")
 
 
 if __name__ == "__main__":
