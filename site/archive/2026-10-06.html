@@ -13,7 +13,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
+  .katex { font-size: 1.04em; }
+  h1.paper-title .katex { font-size: 0.95em; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   :root {
     --canvas: #ffffff;
     --ink:    #15171c;
@@ -614,6 +620,44 @@
     favBtn.setAttribute('aria-label', 'Remove from Saved');
   }
 
+  // ====== Maths: draw $...$ notation with KaTeX ======
+  // "$x$" becomes \\(x\\) only when the dollar signs hug the maths, so
+  // prices like "$5 million and $10" stay as plain text.
+  const INLINE_TEX = /\$(?!\s)([^$\n<>]*?[^$\s\\])\$(?!\d)/g;
+  function markTex(html) {
+    return html.replace(INLINE_TEX, (m, tex) => '\\(' + tex + '\\)');
+  }
+  function renderMath(root) {
+    if (!root || !window.renderMathInElement) return;
+    root.querySelectorAll('p, li, h3').forEach(el => { el.innerHTML = markTex(el.innerHTML); });
+    if (root.matches && root.matches('h1, p, span, div') && !root.querySelector('p')) {
+      root.innerHTML = markTex(root.innerHTML);
+    }
+    renderMathInElement(root, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+  // Read-aloud needs the original text, so keep it before drawing the maths.
+  document.querySelectorAll('#brief p').forEach(p => { p.dataset.src = p.textContent; });
+  function texToSpeech(t) {
+    return t.replace(/\$\$?|\\\(|\\\)|\\\[|\\\]/g, '')
+            .replace(/\\(?:mathrm|mathbf|mathcal|text|operatorname)\{([^}]*)\}/g, '$1')
+            .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+            .replace(/[{}^_]/g, ' ')
+            .replace(/\s+/g, ' ').trim();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMath(document.querySelector('h1.paper-title'));
+    renderMath(document.querySelector('.player .p-text span'));
+    renderMath(document.getElementById('brief'));
+    renderMath(document.querySelector('.deep-body'));
+  });
+
   // ====== Page chrome: active tab, cover colour, summary preview ======
   const inArchive = /\/archive\//.test(location.pathname);
   document.querySelectorAll('[data-tab]').forEach(a => {
@@ -787,7 +831,7 @@
   function buildSentenceQueue() {
     const queue = [];
     brief.querySelectorAll('p').forEach(p => {
-      const text = p.textContent.trim();
+      const text = (p.dataset.src || p.textContent).trim();
       if (!text) return;
       // Sentence split: keep the terminator, avoid splitting common abbreviations
       const parts = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
@@ -800,8 +844,9 @@
         span.textContent = s;
         p.appendChild(span);
         if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
-        queue.push({ text: s.trim(), node: span });
+        queue.push({ text: texToSpeech(s), node: span });
       });
+      renderMath(p);
     });
     return queue;
   }

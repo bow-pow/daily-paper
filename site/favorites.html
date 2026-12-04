@@ -14,6 +14,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
   :root {
     --canvas: #ffffff; --ink: #15171c; --ink-2: #464b55; --muted: #6b707b;
@@ -183,6 +186,15 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// Draw $...$ maths in titles with KaTeX (prices like "$5" are left alone).
+function renderTitleMath(root) {
+  if (!window.renderMathInElement) return;
+  const re = /\$(?!\s)([^$\n<>]*?[^$\s\\])\$(?!\d)/g;
+  root.querySelectorAll('.title').forEach(el => {
+    el.innerHTML = el.innerHTML.replace(re, (m, t) => '\\(' + t + '\\)');
+    renderMathInElement(el, { delimiters: [{ left: '\\(', right: '\\)', display: false }], throwOnError: false });
+  });
+}
 (function () {
   'use strict';
   const FAV_KEY = 'dailyPaper.favorites.v1';
@@ -241,6 +253,8 @@
         </button>
       </li>`).join('');
 
+    if (window.renderMathInElement) renderTitleMath(content);
+    else document.addEventListener('DOMContentLoaded', () => renderTitleMath(content));
     content.querySelectorAll('button.remove').forEach(btn => {
       btn.addEventListener('click', e => {
         e.preventDefault();

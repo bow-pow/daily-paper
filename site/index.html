@@ -9,11 +9,17 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Interfaces in Long Range CFT$_1$ — One Journal A Day by Abhijeet</title>
+<title>Signals from the early Universe: primordial features from the full-shape analysis of BOSS galaxies and eBOSS quasars in combination with Planck — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
 <style>
+  .katex { font-size: 1.04em; }
+  h1.paper-title .katex { font-size: 0.95em; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
   :root {
     --canvas: #ffffff;
     --ink:    #15171c;
@@ -440,8 +446,8 @@
       <div class="date">Friday, December 4, 2026</div>
     </div>
     <div class="field-name" data-date="Friday, December 4, 2026">Gravity and high-energy theory</div>
-    <h1 class="paper-title">Interfaces in Long Range CFT$_1$</h1>
-    <div class="authors">Bastien Girault, Miguel F. Paulos</div>
+    <h1 class="paper-title">Signals from the early Universe: primordial features from the full-shape analysis of BOSS galaxies and eBOSS quasars in combination with Planck</h1>
+    <div class="authors">Mario Ballardini, Nicola Barbieri, Antonio Raffaelli, Chiara Moretti, Oliver H. E. Philcox, Emiliano Sefusatti et al.</div>
   </div>
 </header>
 
@@ -466,7 +472,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research explores how to describe boundaries, called &quot;interfaces,&quot; within a specific type of theoretical physics model called a Conformal Field Theory (CFT) in two dimensions (CFT$_1$).  The core idea is to study how these interfaces, created by adding special terms to the theory along parts of the boundary, affect the system's behavior. They investigate how these interfaces change the &quot;scaling dimension,&quot; a measure of how properties of the system change with size, and a related quantity called the &quot;$g$-factor ratio.&quot;  The work also introduces efficient numerical methods and uses a powerful technique called &quot;bootstrap&quot; to find precise limits on these interface properties.  Understanding these interfaces could offer insights into how different physical systems can be smoothly joined together, potentially impacting areas like condensed matter physics or even the study of quantum gravity.</p>
+    <p>This research looks for subtle ripples in the fabric of the very early Universe, imprinted on the leftover light and the distribution of galaxies.</p><p>Scientists analyzed data from the Cosmic Microwave Background (CMB), the afterglow of the Big Bang, and from large-scale structures like galaxies and quasars observed by surveys like BOSS and eBOSS. They used a sophisticated method called &quot;full-shape analysis&quot; to examine the detailed patterns in how these structures are clustered, searching for specific oscillatory signals predicted by some theories of the early cosmos. Despite a thorough search, no definitive proof of these primordial features was found in the combined data.</p><p>This work is interesting because it probes the fundamental physics of the Universe's birth, potentially ruling out certain theoretical models and refining our understanding of cosmic evolution.</p>
   </article>
 
   <details class="deep">
@@ -478,27 +484,36 @@
       <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine you're studying the fundamental building blocks of the universe and how they interact. Physicists often use mathematical frameworks called Conformal Field Theories (CFTs) to describe these interactions, especially at very high energies or in situations where scale doesn't matter (conformal symmetry). These theories can be thought of as living on a &quot;line&quot; (a 1-dimensional space). Now, what if you want to study what happens when you have a &quot;defect&quot; or a &quot;boundary&quot; within this line? This paper explores these &quot;interfaces&quot; within a specific type of 1-dimensional CFT that arises from a simpler theory in a curved space called Anti-de Sitter space (AdS$_2$). The core question is: what kind of interfaces can exist in these theories, what are their properties, and how can we precisely calculate them?</p>
-<h3>What they did</h3><p>The researchers started with a very simple theory: a single free scalar field in AdS$_2$. Think of this like a basic wave that doesn't interact with itself. They then introduced &quot;interfaces&quot; by changing the rules (boundary conditions) for this field along different parts of the edge of the AdS$_2$ space.</p><p>First, they looked at interfaces between two types of simple boundary conditions: Neumann and Dirichlet. These are like different ways a wave can behave at an edge. They calculated the &quot;scaling dimension&quot; of these interfaces, which tells you how their properties change with scale, and a related quantity called the &quot;g-factor ratio,&quot; which measures how the theory behaves on either side of the interface. They also developed an efficient way to calculate more complex interactions involving these interfaces.</p><p>Next, they moved to more complicated scenarios. They considered interfaces between a simple free field and &quot;long-range interacting theories.&quot; These are theories where particles can interact over large distances, like the long-range Ising model (a model related to magnetism). For these more complex interfaces, they used a technique called &quot;perturbation theory,&quot; which is like making small, controlled approximations to understand how things change from the simple free field case.</p><p>Finally, they employed a powerful technique called the &quot;conformal bootstrap.&quot; This is a method that uses the fundamental symmetries of CFTs to set up mathematical constraints. By looking at how different ways of calculating the same interaction must agree, they could derive strict limits on the properties of these interfaces, specifically on the g-factor ratio as a function of the interface's scaling dimension.</p>
-<h3>What they found</h3><p>The paper presents several key findings. For the simple Neumann/Dirichlet interfaces, they derived exact formulas for the interface's scaling dimension and the ratio of g-factors. They found that for the Neumann/Dirichlet interface, the scaling dimension is given by $\Delta_{N/D} = \frac{1}{16}(1 - 2\Delta)^2$, where $\Delta$ is related to the properties of the free field. They also developed a method to efficiently compute correlation functions involving multiple such interfaces.</p><p>When considering interfaces between free fields and long-range interacting theories like the long-range Ising model, they were able to compute interface dimensions and g-factors using perturbation theory. For example, they derived expressions for the scaling dimension of a Neumann/Long Range Ising interface to a certain order in their approximation.</p><p>Using the conformal bootstrap, they were able to derive tight numerical bounds on the g-factor ratio for both Neumann/Dirichlet and Neumann/Long Range Ising interfaces. For the Neumann/Dirichlet case, these bounds were found to be very close to the exact, non-perturbative results, especially near specific values of the parameters. For the Neumann/Long Range Ising interface, the bounds provided constraints, though they were less sharp due to the approximate nature of the long-range theory's properties.</p>
-<h3>Why it matters</h3><p>This research is important because it provides a deeper understanding of &quot;defects&quot; or &quot;interfaces&quot; in theoretical physics. These interfaces are not just mathematical curiosities; they can represent physical phenomena like domain walls in materials or boundaries in quantum field theories. By studying these interfaces in a controlled theoretical setting (CFTs in AdS$_2$), the researchers are developing tools and techniques that can be applied to more complex and realistic physical systems. The development of efficient computational methods and the application of the conformal bootstrap are significant advancements. The ability to derive tight bounds on quantities like the g-factor ratio, even for interacting theories, is crucial for testing and developing our understanding of fundamental physics. While the specific theories studied are abstract, the methods developed are general and contribute to the broader goal of understanding the landscape of possible quantum field theories and their properties.</p>
+      <h3>Background</h3><p>The very early universe, just fractions of a second after the Big Bang, was a hot, dense soup of fundamental particles. As the universe expanded and cooled, these particles formed the seeds of all the structures we see today, like galaxies and galaxy clusters. The way these initial seeds were distributed is imprinted on two key cosmic relics: the Cosmic Microwave Background (CMB), which is the afterglow of the Big Bang, and the large-scale structure (LSS) of the universe, which is the cosmic web of galaxies and dark matter.</p><p>Standard models of the early universe, particularly those involving inflation (a period of rapid expansion), predict that these initial seeds should have a nearly uniform distribution across different scales. However, some more complex inflationary models suggest that there could have been &quot;wiggles&quot; or oscillations in this initial distribution. These primordial features, if detected, would offer a unique window into the physics of inflation itself, potentially revealing details about the energy scales and fundamental forces at play during that incredibly early epoch. The challenge is that these features are expected to be very subtle and difficult to distinguish from other cosmic signals.</p>
+<h3>What they did</h3><p>This research aimed to find evidence for these subtle primordial features by analyzing two primary types of cosmic data:
+1.</p>
+<h3>Cosmic Microwave Background (CMB) data</h3><p>from the Planck satellite. The CMB is like a snapshot of the universe when it was about 380,000 years old. Planck has provided incredibly detailed maps of tiny temperature variations across the sky, which contain information about the initial conditions.
+2.</p>
+<h3>Large-Scale Structure (LSS) data</h3><p>from the Baryon Oscillation Spectroscopic Survey (BOSS) and the extended Baryon Oscillation Spectroscopic Survey (eBOSS). These surveys have mapped the positions of millions of galaxies and quasars, revealing the cosmic web structure.</p><p>The researchers used a sophisticated statistical technique called &quot;full-shape analysis&quot; on the LSS data. This means they didn't just look at the broad patterns but analyzed the detailed &quot;power spectrum&quot; of galaxy clustering. The power spectrum describes how clumped together galaxies are at different scales. To model this accurately, especially on scales where gravity has caused structures to grow non-linearly (meaning they are no longer simple, smooth distributions), they employed the &quot;effective field theory of large-scale structure&quot; (EFTofLSS). This framework allows for a systematic way to account for the complex physics of structure formation.</p><p>Crucially, they incorporated specific theoretical &quot;templates&quot; for the expected patterns of primordial features. These templates described different ways oscillations could appear in the initial distribution, varying in their shape (linear or logarithmic) and how their amplitude might change with scale (constant, localized, or decaying). They then fitted these templates to both the CMB and LSS data, both separately and in combination, to see if any of them provided a significantly better explanation for the observed cosmic signals than a universe without such features.</p>
+<h3>What they found</h3><p>After a thorough analysis, the research found no statistically significant evidence for any of the primordial oscillatory features they searched for.</p><p>*</p>
+<h3>In the LSS data alone (BOSS and eBOSS)</h3><p>While some specific combinations of feature models and frequencies showed a slight improvement in the fit to the data (quantified as a reduction in the &quot;chi-squared&quot; value, denoted as $\Delta\chi^2$), these improvements were modest. The best-fitting features reduced the $\Delta\chi^2$ by about -6 to -10. However, when accounting for the &quot;look-elsewhere effect&quot; (the statistical penalty for searching across many frequencies and models), the significance of these potential signals dropped to at most 1.6 standard deviations ($\sigma$). This is well below the typical threshold of 5$\sigma$ needed to claim a discovery in cosmology.
+*</p>
+<h3>In the CMB data alone (Planck)</h3><p>The most significant potential feature found in the CMB data alone was reduced to about 2.6$\sigma$ after accounting for the look-elsewhere effect.
+*</p>
+<h3>Combining CMB and LSS data</h3><p>When they combined the Planck CMB data with the BOSS and eBOSS LSS data, the constraints on the primordial features from the CMB remained largely unchanged. This is because the LSS data did not show a preference for the specific frequencies where the CMB data hinted at potential features. The LSS data's constraints on the amplitude of these features were generally weaker than those from Planck.</p>
+<h3>Why it matters</h3><p>This study represents a significant effort to test fundamental theories of the early universe using the most precise cosmological data available. The lack of detection of primordial features, despite the sophisticated analysis, places strong constraints on certain models of inflation. It suggests that if these features exist, they are either much smaller than predicted by some theories or occur at frequencies that are not well-probed by current surveys.</p><p>For a non-specialist, the key takeaway is that our current understanding of the early universe, which assumes a smooth initial distribution of matter seeds, is strongly supported by this data. While the search for deviations from this standard picture continues, this research indicates that the universe, at its very beginning, was remarkably uniform on the scales that these surveys can probe. The findings don't rule out all models of inflation that predict features, but they do push those models to produce smaller or less detectable signals. Future, even more sensitive surveys will be needed to probe even fainter potential signals from the dawn of time.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2611.34705</span>
+      <span class="arxiv-id">arXiv:2611.34672</span>
       <span></span>
       <span>Submitted 2026-11-25</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2611.34705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2611.34705" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2611.34672" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2611.34672" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-04 05:21 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-04 05:29 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -508,7 +523,7 @@
   <button type="button" id="player-stop" aria-label="Stop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b>Playing the brief</b><span>Interfaces in Long Range CFT$_1$</span></div>
+  <div class="p-text"><b>Playing the brief</b><span>Signals from the early Universe: primordial features from the full-shape analysis of BOSS galaxies and eBOSS quasars in combination with Planck</span></div>
   <div class="p-time" id="player-time"></div>
   <div class="p-bar"><span id="player-bar"></span></div>
 </div>
@@ -530,11 +545,11 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2611.34705",
-    title:     "Interfaces in Long Range CFT$_1$",
+    id:        "2611.34672",
+    title:     "Signals from the early Universe: primordial features from the full-shape analysis of BOSS galaxies and eBOSS quasars in combination with Planck",
     date:      "Friday, December 4, 2026",
     publishedDate: "2026-11-25",
-    absUrl:    "https://arxiv.org/abs/2611.34705",
+    absUrl:    "https://arxiv.org/abs/2611.34672",
     audioUrl:  "today.mp3",
     field:     "Gravity and high-energy theory",
     fieldKey:  "hep",
@@ -596,6 +611,44 @@
     favBtn.setAttribute('aria-pressed', 'true');
     favBtn.setAttribute('aria-label', 'Remove from Saved');
   }
+
+  // ====== Maths: draw $...$ notation with KaTeX ======
+  // "$x$" becomes \\(x\\) only when the dollar signs hug the maths, so
+  // prices like "$5 million and $10" stay as plain text.
+  const INLINE_TEX = /\$(?!\s)([^$\n<>]*?[^$\s\\])\$(?!\d)/g;
+  function markTex(html) {
+    return html.replace(INLINE_TEX, (m, tex) => '\\(' + tex + '\\)');
+  }
+  function renderMath(root) {
+    if (!root || !window.renderMathInElement) return;
+    root.querySelectorAll('p, li, h3').forEach(el => { el.innerHTML = markTex(el.innerHTML); });
+    if (root.matches && root.matches('h1, p, span, div') && !root.querySelector('p')) {
+      root.innerHTML = markTex(root.innerHTML);
+    }
+    renderMathInElement(root, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+  // Read-aloud needs the original text, so keep it before drawing the maths.
+  document.querySelectorAll('#brief p').forEach(p => { p.dataset.src = p.textContent; });
+  function texToSpeech(t) {
+    return t.replace(/\$\$?|\\\(|\\\)|\\\[|\\\]/g, '')
+            .replace(/\\(?:mathrm|mathbf|mathcal|text|operatorname)\{([^}]*)\}/g, '$1')
+            .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+            .replace(/[{}^_]/g, ' ')
+            .replace(/\s+/g, ' ').trim();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMath(document.querySelector('h1.paper-title'));
+    renderMath(document.querySelector('.player .p-text span'));
+    renderMath(document.getElementById('brief'));
+    renderMath(document.querySelector('.deep-body'));
+  });
 
   // ====== Page chrome: active tab, cover colour, summary preview ======
   const inArchive = /\/archive\//.test(location.pathname);
@@ -770,7 +823,7 @@
   function buildSentenceQueue() {
     const queue = [];
     brief.querySelectorAll('p').forEach(p => {
-      const text = p.textContent.trim();
+      const text = (p.dataset.src || p.textContent).trim();
       if (!text) return;
       // Sentence split: keep the terminator, avoid splitting common abbreviations
       const parts = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
@@ -783,8 +836,9 @@
         span.textContent = s;
         p.appendChild(span);
         if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
-        queue.push({ text: s.trim(), node: span });
+        queue.push({ text: texToSpeech(s), node: span });
       });
+      renderMath(p);
     });
     return queue;
   }
