@@ -2,197 +2,183 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <link rel="manifest" href="./manifest.webmanifest">
-<meta name="theme-color" content="#f4efe6">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#111316" media="(prefers-color-scheme: dark)">
+<meta name="color-scheme" content="light dark">
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Favorites — One Journal A Day by Abhijeet</title>
+<title>Saved — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper: #f4efe6; --ink: #1f1d1a; --ink-soft: #4a463f;
-    --ink-faded: #7a7468; --accent: #8a3324; --rule: #c9c1b0;
+    --canvas: #ffffff; --ink: #15171c; --ink-2: #464b55; --muted: #6b707b;
+    --line: #e4e6ea; --wash: #f3f4f6;
+    --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --tabbar-h: 64px;
+    --f-physics: #2340b8; --f-astro: #1c2452; --f-math: #0b6a50; --f-ai: #7a2a6e;
+    --f-hep: #1f5460; --f-applied: #675710; --f-quantum: #4b2c8c; --f-condmat: #44505c;
+    --f-default: #8b909a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #111316; --ink: #e8eaed; --ink-2: #b6bbc4; --muted: #8b909a;
+      --line: #262a30; --wash: #1b1e23;
+      --f-physics: #6f8bff; --f-astro: #8c97d9; --f-math: #3fbf94; --f-ai: #d47ac4;
+      --f-hep: #5fb3c4; --f-applied: #c9b24a; --f-quantum: #a487e6; --f-condmat: #9aa8b5;
+    }
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--paper);
-    background-image:
-      radial-gradient(at 12% 8%,  rgba(138, 51, 36, 0.04), transparent 40%),
-      radial-gradient(at 88% 92%, rgba(31, 29, 26, 0.05), transparent 40%);
-    color: var(--ink);
-    font-family: 'Fraunces', Georgia, serif;
-    min-height: 100vh;
+    margin: 0; background: var(--canvas); color: var(--ink); font-family: var(--sans);
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
   }
-  .page { max-width: 760px; margin: 0 auto; padding: 56px 28px 96px; }
-  header.masthead {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 18px;
-    margin-bottom: 36px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+
+  .topbar {
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+    min-height: 40px; padding-top: calc(env(safe-area-inset-top) + 16px);
   }
-  .brand {
-    font-weight: 700; letter-spacing: 0.04em;
-    text-transform: uppercase; font-size: 1.05rem;
-  }
-  .brand .dot { color: var(--accent); margin: 0 0.2em; }
-  .byline {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
-    color: var(--ink-faded);
-    font-style: italic;
-    letter-spacing: 0.01em;
-    margin-top: 4px;
-  }
-  .byline a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--ink-faded);
-    font-style: normal;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .byline a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  a.home {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    color: var(--ink-faded);
-    text-decoration: none;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-  }
-  a.home:hover { color: var(--accent); }
+  .wordmark { font-weight: 600; font-size: .95rem; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+  .topnav { display: none; gap: 4px; }
+  .topnav a { font-size: .9rem; font-weight: 500; text-decoration: none; padding: 8px 12px; border-radius: 999px; color: var(--muted); }
+  .topnav a:hover { color: var(--ink); background: var(--wash); }
+  .topnav a[aria-current="page"] { color: var(--ink); background: var(--wash); }
+
   h1 {
-    font-weight: 600;
-    font-size: clamp(1.7rem, 4.5vw, 2.4rem);
-    letter-spacing: -0.015em;
-    margin: 0 0 8px;
+    font-weight: 600; font-stretch: 94%;
+    font-size: clamp(2.2rem, 8vw, 3.1rem); line-height: 1.04; letter-spacing: -.03em;
+    margin: 40px 0 8px;
   }
-  .subtitle {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.86rem;
-    color: var(--ink-faded);
-    font-style: italic;
-    margin-bottom: 36px;
+  .subtitle { font-size: 1rem; color: var(--muted); margin: 0 0 24px; line-height: 1.45; }
+
+  /* Field filter */
+  .filters {
+    display: flex; gap: 8px; overflow-x: auto; margin: 0 -22px 8px; padding: 2px 22px 10px;
+    scrollbar-width: none;
   }
-  ul.fav-list { list-style: none; padding: 0; margin: 0; }
-  ul.fav-list li {
-    border-bottom: 1px solid var(--rule);
-    display: grid;
-    grid-template-columns: 1fr auto;
-    align-items: start;
-    gap: 16px;
-    padding: 20px 4px;
+  .filters::-webkit-scrollbar { display: none; }
+  .filters button {
+    flex-shrink: 0; height: 36px; padding: 0 14px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--canvas); color: var(--ink-2);
+    font: 500 .88rem var(--sans); cursor: pointer; display: inline-flex; align-items: center; gap: 8px;
   }
-  ul.fav-list a.entry {
-    text-decoration: none;
-    color: var(--ink);
-    display: block;
+  .filters button:hover { background: var(--wash); }
+  .filters button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--canvas); }
+
+  /* Paper list */
+  ul.list { list-style: none; margin: 0; padding: 0; }
+  li.month {
+    font-size: .95rem; font-weight: 600; color: var(--ink);
+    padding: 28px 0 6px; border-bottom: 1px solid var(--line);
   }
-  ul.fav-list a.entry:hover .title { color: var(--accent); }
-  .entry .date {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--accent);
-    letter-spacing: 0.04em;
-    margin-bottom: 6px;
+  li.month:first-child { padding-top: 12px; }
+  li.paper { border-bottom: 1px solid var(--line); position: relative; }
+  li.paper > a {
+    display: block; padding: 16px 0 17px; text-decoration: none;
   }
-  .entry .title {
-    font-size: 1.08rem;
-    line-height: 1.4;
-    transition: color 0.15s ease;
+  .row-top {
+    display: flex; align-items: center; gap: 8px; justify-content: space-between;
+    font-size: .84rem; color: var(--muted); margin-bottom: 5px;
   }
-  .entry .arxiv {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--ink-faded);
-    margin-top: 6px;
+  .field { display: inline-flex; align-items: center; gap: 8px; color: var(--ink-2); font-weight: 500; }
+  .swatch { width: 10px; height: 10px; border-radius: 3px; background: var(--f-default); flex-shrink: 0; }
+  [data-field="physics"] .swatch { background: var(--f-physics); }
+  [data-field="astro"] .swatch   { background: var(--f-astro); }
+  [data-field="math"] .swatch    { background: var(--f-math); }
+  [data-field="ai"] .swatch      { background: var(--f-ai); }
+  [data-field="hep"] .swatch     { background: var(--f-hep); }
+  [data-field="applied"] .swatch { background: var(--f-applied); }
+  [data-field="quantum"] .swatch { background: var(--f-quantum); }
+  [data-field="condmat"] .swatch { background: var(--f-condmat); }
+  .when { font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .title { font-size: 1.12rem; font-weight: 500; line-height: 1.32; letter-spacing: -.012em; color: var(--ink); text-wrap: pretty; }
+  li.paper > a:hover .title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+  .hidden { display: none !important; }
+
+  .empty { padding: 48px 0; text-align: left; }
+  .empty p { margin: 0 0 6px; font-size: 1.1rem; font-weight: 500; }
+  .empty .hint { font-size: .98rem; font-weight: 400; color: var(--muted); line-height: 1.5; }
+  .empty a {
+    display: inline-flex; align-items: center; height: 46px; padding: 0 20px; margin-top: 18px;
+    border-radius: 14px; background: var(--ink); color: var(--canvas); text-decoration: none; font-weight: 600;
   }
-  button.remove {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--ink-faded);
-    width: 32px; height: 32px;
-    border-radius: 2px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'Fraunces', serif;
-    font-size: 1.2rem;
-    line-height: 1;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
+
+  /* Tab bar */
+  .tabbar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 20;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(180%); backdrop-filter: blur(16px) saturate(180%);
+    border-top: 1px solid var(--line); display: flex; justify-content: space-around;
   }
-  button.remove:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(255,255,255,0.5);
+  .tabbar a {
+    flex: 1; max-width: 160px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 4px; text-decoration: none; font-size: .74rem; font-weight: 500; color: var(--muted);
   }
-  .empty {
-    text-align: center;
-    padding: 60px 20px;
-    color: var(--ink-faded);
-  }
-  .empty .star {
-    font-size: 3rem;
-    color: var(--rule);
-    margin-bottom: 18px;
-    line-height: 1;
-  }
-  .empty p {
-    font-size: 1.04rem;
-    line-height: 1.6;
-    margin: 0 0 8px;
-  }
-  .empty .hint {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.86rem;
-    font-style: italic;
-  }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
   .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: var(--paper);
-    padding: 12px 22px;
-    border-radius: 2px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.84rem;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 10;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+    position: fixed; left: 50%; bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px);
+    transform: translate(-50%, 10px); background: var(--ink); color: var(--canvas);
+    padding: 11px 18px; border-radius: 12px; font-size: .9rem; font-weight: 500;
+    opacity: 0; pointer-events: none; transition: opacity .2s ease, transform .2s ease; z-index: 30;
   }
-  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-  @media (max-width: 520px) {
-    .page { padding: 36px 20px 72px; }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    .tabbar { display: none; }
+    body { padding-bottom: 56px; }
+    h1 { margin-top: 64px; }
+    .toast { bottom: 24px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  li.paper > a { padding-right: 52px; }
+  button.remove {
+    position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%; border: 0;
+    background: transparent; color: var(--muted); cursor: pointer;
+    display: grid; place-items: center;
+  }
+  button.remove:hover { background: var(--wash); color: var(--ink); }
+  button.remove svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
 </style>
 </head>
 <body>
-<div class="page">
-  <header class="masthead">
-    <div class="brand-group">
-      <div class="brand">One Journal<span class="dot">·</span>A Day</div>
-      <div class="byline">by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></div>
-    </div>
-    <a class="home" href="./">← today</a>
-  </header>
-
-  <h1>Favorites</h1>
-  <div class="subtitle">Briefs you've starred. Saved on this device only.</div>
-
-  <div id="content"></div>
+<div class="wrap">
+  <div class="topbar">
+    <a class="wordmark" href="./">One Journal A Day</a>
+    <nav class="topnav" aria-label="Sections">
+      <a href="./">Today</a>
+      <a href="./archive/">Archive</a>
+      <a href="./favorites.html" aria-current="page">Saved</a>
+    </nav>
+  </div>
+  <h1>Saved</h1>
+  <p class="subtitle" id="subtitle">Papers you starred. They're kept on this device only.</p>
+  <ul class="list" id="content"></ul>
 </div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="./" data-tab="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Today</a>
+  <a href="./archive/" data-tab="archive">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</a>
+  <a href="./favorites.html" data-tab="saved" aria-current="page">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Saved</a>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -201,6 +187,7 @@
   'use strict';
   const FAV_KEY = 'dailyPaper.favorites.v1';
   const content = document.getElementById('content');
+  const subtitle = document.getElementById('subtitle');
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
 
@@ -222,38 +209,45 @@
   function escapeHtml(s) {
     return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
   }
+  function shortDate(s) {
+    const d = new Date(s);
+    return isNaN(d) ? (s || '') : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+  }
 
   function render() {
     const favs = loadFavs();
     if (!favs.length) {
+      subtitle.textContent = "Papers you starred. They're kept on this device only.";
       content.innerHTML = `
-        <div class="empty">
-          <div class="star">☆</div>
-          <p>No favorites yet.</p>
-          <p class="hint">Tap the star on a brief you like to save it here.</p>
-        </div>`;
+        <li class="empty">
+          <p>Nothing saved yet</p>
+          <p class="hint">Tap the star under a paper's title to keep it here for later.</p>
+          <a href="./">Go to today's paper</a>
+        </li>`;
       return;
     }
-    const items = favs.map((f, i) => `
-      <li>
-        <a class="entry" href="${escapeHtml(f.pageUrl)}">
-          <div class="date">${escapeHtml(f.date || f.publishedDate || '')}</div>
+    subtitle.textContent = favs.length + (favs.length === 1 ? ' paper' : ' papers') + ", kept on this device only.";
+    content.innerHTML = favs.map((f, i) => `
+      <li class="paper" data-field="${escapeHtml(f.fieldKey || 'default')}">
+        <a href="${escapeHtml(f.pageUrl)}">
+          <div class="row-top">
+            <span class="field"><span class="swatch"></span>${escapeHtml(f.field || 'arXiv:' + f.id)}</span>
+            <span class="when">${escapeHtml(shortDate(f.date || f.publishedDate))}</span>
+          </div>
           <div class="title">${escapeHtml(f.title)}</div>
-          <div class="arxiv">arXiv:${escapeHtml(f.id)}</div>
         </a>
-        <button class="remove" data-idx="${i}" title="Remove" aria-label="Remove from favorites">×</button>
-      </li>
-    `).join('');
-    content.innerHTML = `<ul class="fav-list">${items}</ul>`;
+        <button class="remove" data-idx="${i}" title="Remove from Saved" aria-label="Remove from Saved">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </li>`).join('');
 
     content.querySelectorAll('button.remove').forEach(btn => {
       btn.addEventListener('click', e => {
         e.preventDefault();
-        const idx = parseInt(btn.dataset.idx, 10);
         const list = loadFavs();
-        list.splice(idx, 1);
+        list.splice(parseInt(btn.dataset.idx, 10), 1);
         saveFavs(list);
-        toast('Removed');
+        toast('Removed from Saved');
         render();
       });
     });
