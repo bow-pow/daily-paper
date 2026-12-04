@@ -791,6 +791,18 @@
     const mp3Url = '{{ROOT}}audio/summary-' + safeId + '.mp3';
     const REQ_KEY = 'dailyPaper.audioRequested.' + PAPER.id;
 
+    // "Make audio" is only shown on devices you've marked as yours, by opening
+    // any page once with ?owner=1 (and ?owner=0 to undo). This only tidies the
+    // page: the workflow itself ignores requests from anyone but the repo owner.
+    const OWNER_KEY = 'dailyPaper.owner';
+    let isOwner = false;
+    try {
+      const q = new URLSearchParams(location.search).get('owner');
+      if (q === '1') { localStorage.setItem(OWNER_KEY, '1'); toast('This device can now request audio'); }
+      if (q === '0') { localStorage.removeItem(OWNER_KEY); toast('Audio requests turned off on this device'); }
+      isOwner = localStorage.getItem(OWNER_KEY) === '1';
+    } catch (e) {}
+
     function setState(btn, playing) { btn.dataset.state = playing ? 'playing' : 'idle'; }
     function showNote(text) { note.textContent = text; note.hidden = !text; }
 
@@ -922,9 +934,11 @@
     function requestedAt() {
       try { return parseInt(localStorage.getItem(REQ_KEY) || '0', 10); } catch (e) { return 0; }
     }
+    // Tapping only opens GitHub; whether an issue was really created is
+    // unknown here. So the button stays until the audio actually exists.
     function showRequested() {
-      reqLink.hidden = true;
-      showNote("Audio requested. Once you've created the issue on GitHub, it's usually ready in about 5 minutes and will appear here.");
+      reqLink.hidden = !isOwner;
+      showNote("Once you create the issue on GitHub, the audio is usually ready in about 5 minutes and appears here. If you didn't create it, tap Make audio again.");
     }
 
     async function hasMp3() {
@@ -942,7 +956,6 @@
         if (await hasMp3()) { clearInterval(pollTimer); showMp3(); toast("Ava's reading is ready"); return; }
         if (Date.now() - started > 20 * 60 * 1000) {
           clearInterval(pollTimer);
-          reqLink.hidden = false;
           showNote("Still not ready. Check that the issue was created on GitHub, or try again.");
         }
       }, 30000);
@@ -950,6 +963,7 @@
 
     (async () => {
       if (await hasMp3()) { showMp3(); return; }
+      if (!isOwner) return;
       const t = requestedAt();
       if (t && Date.now() - t < 30 * 60 * 1000) { showRequested(); startPolling(); }
       else reqLink.hidden = false;
