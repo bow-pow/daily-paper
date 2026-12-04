@@ -2,436 +2,470 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2b2f36" id="theme-color">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' });</script>
 <title>Solid-that-flows picture of glass-forming liquids — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
 <style>
   :root {
-    --paper:        #f4efe6;
-    --paper-edge:   #e8e1d3;
-    --ink:          #1f1d1a;
-    --ink-soft:     #4a463f;
-    --ink-faded:    #7a7468;
-    --accent:       #8a3324;
-    --rule:         #c9c1b0;
+    --canvas: #ffffff;
+    --ink:    #15171c;
+    --ink-2:  #464b55;
+    --muted:  #6b707b;
+    --line:   #e4e6ea;
+    --wash:   #f3f4f6;
+    --field:  #2b2f36;
+    --sans:  'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --tabbar-h: 64px;
   }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #111316;
+      --ink:    #e8eaed;
+      --ink-2:  #b6bbc4;
+      --muted:  #8b909a;
+      --line:   #262a30;
+      --wash:   #1b1e23;
+    }
+  }
+  /* One colour per research field: the page's cover */
+  body[data-field="physics"] { --field: #2340b8; }
+  body[data-field="astro"]   { --field: #1c2452; }
+  body[data-field="math"]    { --field: #0b6a50; }
+  body[data-field="ai"]      { --field: #7a2a6e; }
+  body[data-field="hep"]     { --field: #1f5460; }
+  body[data-field="applied"] { --field: #675710; }
+  body[data-field="quantum"] { --field: #4b2c8c; }
+  body[data-field="condmat"] { --field: #44505c; }
 
   * { box-sizing: border-box; }
-
-  html, body {
-    margin: 0;
-    padding: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font-family: 'Fraunces', Georgia, serif;
-    font-weight: 400;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-    text-rendering: optimizeLegibility;
-  }
-
+  html { -webkit-text-size-adjust: 100%; }
   body {
-    background-image:
-      radial-gradient(at 12% 8%,  rgba(138, 51, 36, 0.04), transparent 40%),
-      radial-gradient(at 88% 92%, rgba(31, 29, 26, 0.05), transparent 40%);
-    min-height: 100vh;
-  }
-
-  .page {
-    max-width: 720px;
-    margin: 0 auto;
-    padding: 56px 28px 96px;
-  }
-
-  /* --- Masthead --- */
-  header.masthead {
-    border-bottom: 1px solid var(--rule);
-    padding-bottom: 18px;
-    margin-bottom: 36px;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-    gap: 16px;
-    flex-wrap: wrap;
-  }
-  .brand {
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    font-size: 1.05rem;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-  }
-  .brand .dot {
-    color: var(--accent);
-    margin: 0 0.2em;
-  }
-  .byline {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.72rem;
-    color: var(--ink-faded);
-    font-style: italic;
-    letter-spacing: 0.01em;
-    margin-top: 4px;
-  }
-  .byline a {
-    color: var(--ink-soft);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--ink-faded);
-    font-style: normal;
-    transition: color 0.15s, border-color 0.15s;
-  }
-  .byline a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-  .date {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.78rem;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faded);
-  }
-
-  /* --- Meta strip --- */
-  .meta {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-    color: var(--ink-faded);
-    text-transform: uppercase;
-    margin-bottom: 14px;
-    display: flex;
-    gap: 18px;
-    flex-wrap: wrap;
-  }
-  .meta span { white-space: nowrap; }
-  .meta .arxiv-id { color: var(--accent); }
-
-  /* --- Title --- */
-  h1.paper-title {
-    font-family: 'Fraunces', serif;
-    font-weight: 600;
-    font-size: clamp(1.7rem, 4.5vw, 2.5rem);
-    line-height: 1.18;
-    letter-spacing: -0.015em;
-    margin: 0 0 18px;
+    margin: 0;
+    background: var(--canvas);
     color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
   }
-  .authors {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.92rem;
-    color: var(--ink-soft);
-    margin-bottom: 36px;
-    font-style: italic;
-  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--field); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
 
-  /* --- Section labels --- */
-  .section-label {
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 0.7rem;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin-bottom: 14px;
+  /* ---------- Cover ---------- */
+  .cover {
+    background: var(--field);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top) + 16px) 0 76px;
+  }
+  .cover a:focus-visible { outline-color: #fff; }
+  .topbar {
     display: flex;
     align-items: center;
-    gap: 12px;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 40px;
   }
-  .section-label::after {
-    content: '';
-    flex: 1;
-    height: 1px;
-    background: var(--rule);
+  .wordmark {
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .topnav { display: none; gap: 4px; }
+  .topnav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: rgba(255,255,255,.78);
+  }
+  .topnav a:hover { color: #fff; background: rgba(255,255,255,.12); }
+  .topnav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.16); }
+  .date {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,.78);
+    font-variant-numeric: tabular-nums;
+  }
+  .field-name {
+    margin-top: 48px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255,255,255,.82);
+  }
+  h1.paper-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-stretch: 94%;
+    font-size: clamp(2rem, 7.4vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    margin: 10px 0 20px;
+    text-wrap: balance;
+  }
+  .authors {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: rgba(255,255,255,.82);
   }
 
-  /* --- Brief --- */
+  /* ---------- Actions (overlap the cover edge) ---------- */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: -30px;
+    margin-bottom: 36px;
+  }
+  .btn-listen, .btn-round {
+    height: 60px;
+    border: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    border-radius: 30px;
+    box-shadow: 0 1px 0 var(--line), 0 10px 30px -8px rgba(10, 14, 30, .28);
+    cursor: pointer;
+    font-family: var(--sans);
+    display: inline-flex;
+    align-items: center;
+    transition: transform .12s ease;
+  }
+  .btn-listen:active, .btn-round:active { transform: scale(.97); }
+  .btn-listen {
+    flex: 1;
+    max-width: 320px;
+    gap: 14px;
+    padding: 0 22px 0 8px;
+    text-align: left;
+  }
+  .btn-listen .disc {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--field);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .btn-listen .disc svg { width: 16px; height: 16px; }
+  .btn-listen .play-icon { margin-left: 2px; }
+  .btn-listen .txt { display: flex; flex-direction: column; line-height: 1.2; }
+  .btn-listen .txt b { font-weight: 600; font-size: 1rem; }
+  .btn-listen .txt small { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .btn-round {
+    width: 60px;
+    justify-content: center;
+    color: var(--ink-2);
+  }
+  .btn-round svg {
+    width: 22px; height: 22px;
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+  .btn-round[aria-pressed="true"] { color: var(--field); }
+  .btn-round[aria-pressed="true"] svg { fill: currentColor; }
+  @media (prefers-color-scheme: dark) {
+    .btn-listen, .btn-round { background: var(--wash); box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
+    .btn-round[aria-pressed="true"] { color: #fff; }
+  }
+
+  /* ---------- Brief ---------- */
   .brief {
-    font-size: 1.12rem;
-    line-height: 1.75;
-    margin-bottom: 44px;
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 62ch;
   }
   .brief p { margin: 0 0 1em; }
-  .brief p:first-child::first-letter {
-    font-family: 'Fraunces', serif;
-    font-weight: 700;
-    font-size: 3.4em;
-    float: left;
-    line-height: 0.85;
-    margin: 0.08em 0.08em 0 0;
-    color: var(--accent);
+  .brief p:first-child {
+    font-size: 1.36rem;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+  .brief .speaking-now {
+    background: color-mix(in srgb, var(--field) 16%, transparent);
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--field) 16%, transparent);
   }
 
-  /* --- Deep dive --- */
+  /* ---------- Full summary ---------- */
   details.deep {
-    border-top: 1px solid var(--rule);
-    border-bottom: 1px solid var(--rule);
-    padding: 24px 0;
-    margin: 0 0 36px;
+    margin: 36px 0 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
   }
   details.deep summary {
     list-style: none;
     cursor: pointer;
-    font-family: 'Inter', sans-serif;
-    font-weight: 600;
-    font-size: 0.86rem;
-    letter-spacing: 0.04em;
-    color: var(--ink);
+    padding: 22px 0;
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    user-select: none;
   }
   details.deep summary::-webkit-details-marker { display: none; }
-  details.deep summary .label-text { display: flex; flex-direction: column; gap: 4px; }
-  details.deep summary .label-text .sub {
-    font-weight: 400;
-    color: var(--ink-faded);
-    font-size: 0.78rem;
-    font-style: italic;
+  .label-text { display: flex; flex-direction: column; gap: 4px; }
+  .label-text .main { font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; }
+  .label-text .sub { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+  .chev {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--wash);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform .25s ease, background .15s ease;
   }
-  details.deep summary .chev {
-    font-family: 'Fraunces', serif;
-    font-size: 1.6rem;
-    line-height: 1;
-    color: var(--accent);
-    transition: transform 0.25s ease;
-  }
-  details.deep[open] summary .chev { transform: rotate(45deg); }
-  details.deep .deep-body {
-    margin-top: 28px;
-    animation: fadein 0.4s ease;
-  }
-  @keyframes fadein {
-    from { opacity: 0; transform: translateY(4px); }
-    to   { opacity: 1; transform: translateY(0); }
-  }
+  .chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  details.deep summary:hover .chev { background: var(--line); }
+  details.deep[open] .chev { transform: rotate(180deg); }
+  .deep-body { padding: 4px 0 18px; max-width: 62ch; }
+  details.deep[open] .deep-body { animation: reveal .3s ease; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   details.deep h3 {
-    font-family: 'Inter', sans-serif;
+    font-family: var(--sans);
     font-weight: 600;
-    font-size: 0.74rem;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--accent);
-    margin: 28px 0 10px;
-  }
-  details.deep h3:first-child { margin-top: 4px; }
-  details.deep p {
-    margin: 0 0 0.95em;
-    font-size: 1.04rem;
-    line-height: 1.72;
-  }
-
-  /* --- Footer links --- */
-  .links {
-    display: flex;
-    gap: 10px;
-    flex-wrap: wrap;
-    margin-bottom: 40px;
-  }
-  .links a {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.84rem;
-    font-weight: 500;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
     color: var(--ink);
-    text-decoration: none;
-    border: 1px solid var(--rule);
-    padding: 9px 16px;
-    border-radius: 2px;
-    background: rgba(255,255,255,0.4);
-    transition: all 0.15s ease;
-  }
-  .links a:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(255,255,255,0.7);
-  }
-  .links a .arrow {
-    margin-left: 6px;
-    font-family: 'Fraunces', serif;
-  }
-
-  footer.colophon {
-    border-top: 1px solid var(--rule);
-    padding-top: 18px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--ink-faded);
-    letter-spacing: 0.04em;
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    flex-wrap: wrap;
-  }
-  footer.colophon a {
-    color: var(--ink-faded);
-    text-decoration: none;
-    border-bottom: 1px dotted var(--ink-faded);
-  }
-  footer.colophon a:hover { color: var(--accent); border-bottom-color: var(--accent); }
-
-  /* --- Favorite + Listen controls --- */
-  .brief-section-head {
+    margin: 30px 0 8px;
     display: flex;
     align-items: center;
-    gap: 12px;
-    margin-bottom: 14px;
+    gap: 10px;
   }
-  .brief-section-head .section-label {
-    margin: 0;
-    flex: 1;
-  }
-  .brief-actions {
-    display: flex;
-    gap: 6px;
+  details.deep h3::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--field);
     flex-shrink: 0;
   }
-  button.icon-btn {
-    background: transparent;
-    border: 1px solid var(--rule);
-    color: var(--ink-soft);
-    width: 36px;
-    height: 36px;
-    border-radius: 2px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.15s ease;
-    font-family: inherit;
-    padding: 0;
+  @media (prefers-color-scheme: dark) {
+    details.deep h3::before { background: color-mix(in srgb, var(--field) 50%, #fff); }
   }
-  button.icon-btn:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(255,255,255,0.5);
-  }
-  button.icon-btn svg {
-    width: 16px;
-    height: 16px;
-    fill: none;
-    stroke: currentColor;
-    stroke-width: 1.6;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-  }
-  button.fav-btn[aria-pressed="true"] {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: rgba(138, 51, 36, 0.08);
-  }
-  button.fav-btn[aria-pressed="true"] svg {
-    fill: var(--accent);
-  }
-  button.listen-btn[data-state="playing"] {
-    color: var(--accent);
-    border-color: var(--accent);
-    background: rgba(138, 51, 36, 0.08);
-  }
-  /* Pulse the listen button when active */
-  button.listen-btn[data-state="playing"]::after {
-    content: '';
-    position: absolute;
-    inset: -3px;
-    border: 1px solid var(--accent);
-    border-radius: 2px;
-    opacity: 0;
-    animation: pulse 1.6s ease-out infinite;
-  }
-  button.listen-btn { position: relative; }
-  @keyframes pulse {
-    0%   { opacity: 0.5; transform: scale(1); }
-    100% { opacity: 0;   transform: scale(1.2); }
-  }
-  /* Highlight currently-spoken sentence */
-  .brief .speaking-now {
-    background: rgba(138, 51, 36, 0.12);
-    border-radius: 2px;
-    box-shadow: 0 0 0 2px rgba(138, 51, 36, 0.12);
-    transition: background 0.2s ease;
-  }
-  /* Toast for "Added to favorites" feedback */
-  .toast {
-    position: fixed;
-    bottom: 24px;
-    left: 50%;
-    transform: translateX(-50%) translateY(20px);
-    background: var(--ink);
-    color: var(--paper);
-    padding: 12px 22px;
-    border-radius: 2px;
-    font-family: 'Inter', sans-serif;
-    font-size: 0.84rem;
-    letter-spacing: 0.02em;
-    opacity: 0;
-    pointer-events: none;
-    transition: all 0.25s ease;
-    z-index: 10;
-    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
-  }
-  .toast.show {
-    opacity: 1;
-    transform: translateX(-50%) translateY(0);
+  details.deep h3:first-child { margin-top: 10px; }
+  details.deep p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.64;
+    color: var(--ink-2);
+    margin: 0 0 1em;
   }
 
-  @media (max-width: 520px) {
-    .page { padding: 36px 20px 72px; }
-    .brief { font-size: 1.04rem; }
-    .brief p:first-child::first-letter { font-size: 2.8em; }
+  /* ---------- Source ---------- */
+  .source { margin: 32px 0 0; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta span:empty { display: none; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .links a:hover { background: var(--wash); }
+  .links a.primary { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+  .links a.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+  .links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  footer.colophon {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  footer.colophon p { margin: 0 0 4px; }
+  footer.colophon a { color: var(--ink-2); text-underline-offset: 3px; }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+  }
+  .tabbar a {
+    flex: 1;
+    max-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Mini player ---------- */
+  .player {
+    position: fixed;
+    left: 12px; right: 12px;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+    z-index: 19;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--field);
+    color: #fff;
+    border-radius: 18px;
+    padding: 10px 16px 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px -10px rgba(0,0,0,.45);
+    transform: translateY(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  }
+  body.is-playing .player { transform: none; opacity: 1; pointer-events: auto; }
+  .player button {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .player button svg { width: 14px; height: 14px; }
+  .player .p-text { flex: 1; min-width: 0; line-height: 1.25; }
+  .player .p-text b { display: block; font-size: 0.92rem; font-weight: 600; }
+  .player .p-text span { display: block; font-size: 0.8rem; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player .p-time { font-size: 0.82rem; opacity: .85; font-variant-numeric: tabular-nums; }
+  .player .p-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.18); }
+  .player .p-bar span { display: block; height: 100%; width: 0; background: #fff; transition: width .25s linear; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px);
+    transform: translate(-50%, 10px);
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  body.is-playing .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 90px); }
+
+  /* ---------- Larger screens ---------- */
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    .date { display: none; }
+    .cover { padding-bottom: 88px; }
+    .field-name { margin-top: 72px; }
+    .tabbar { display: none; }
+    body { padding-bottom: 56px; }
+    .player { bottom: 20px; }
+    .toast { bottom: 24px; }
+    body.is-playing .toast { bottom: 100px; }
+    .field-name::after { content: ', ' attr(data-date); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
-<body>
-<div class="page">
+<body data-field="condmat">
 
-  <header class="masthead">
-    <div class="brand-group">
-      <div class="brand">One Journal<span class="dot">·</span>A Day</div>
-      <div class="byline">by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></div>
+<header class="cover">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="wordmark" href="../">One Journal A Day</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../" data-tab="today">Today</a>
+        <a href="../archive/" data-tab="archive">Archive</a>
+        <a href="../favorites.html" data-tab="saved">Saved</a>
+      </nav>
+      <div class="date">Sunday, November 8, 2026</div>
     </div>
-    <div class="date">Sunday, November 8, 2026</div>
-  </header>
+    <div class="field-name" data-date="Sunday, November 8, 2026">Condensed matter</div>
+    <h1 class="paper-title">Solid-that-flows picture of glass-forming liquids</h1>
+    <div class="authors">Jeppe C. Dyre</div>
+  </div>
+</header>
 
-  <div class="meta">
-    <span class="arxiv-id">arXiv:2311.14460</span>
-    <span></span>
-    <span>Submitted 2023-11-24</span>
+<main class="wrap">
+
+  <div class="actions">
+    <button class="btn-listen listen-btn" id="listen-btn" type="button"
+            data-state="idle" aria-label="Listen to the brief">
+      <span class="disc">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+      </span>
+      <span class="txt">
+        <b class="listen-label">Listen to the brief</b>
+        <small id="listen-sub">Read aloud</small>
+      </span>
+    </button>
+    <button class="btn-round fav-btn" id="fav-btn" type="button"
+            aria-pressed="false" aria-label="Save" title="Save">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+    </button>
   </div>
 
-  <h1 class="paper-title">Solid-that-flows picture of glass-forming liquids</h1>
-  <div class="authors">Jeppe C. Dyre</div>
-
-  <div class="brief-section-head">
-    <div class="section-label">The Brief</div>
-    <div class="brief-actions">
-      <button class="icon-btn fav-btn" id="fav-btn" type="button"
-              aria-pressed="false" aria-label="Add to favorites" title="Favorite">
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <polygon points="12,3 14.8,9.3 21.6,10 16.4,14.6 18,21.4 12,17.8 6,21.4 7.6,14.6 2.4,10 9.2,9.3"/>
-        </svg>
-      </button>
-      <button class="icon-btn listen-btn" id="listen-btn" type="button"
-              data-state="idle" aria-label="Read aloud" title="Read aloud">
-        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true">
-          <polygon points="6,4 20,12 6,20" fill="currentColor" stroke="none"/>
-        </svg>
-        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true" style="display:none">
-          <rect x="6" y="6" width="12" height="12" fill="currentColor" stroke="none"/>
-        </svg>
-      </button>
-    </div>
-  </div>
-  <div class="brief" id="brief">
+  <article class="brief" id="brief">
     <p>This paper proposes a new way to understand how liquids that can form glasses behave as they cool down.</p><p>The core idea is that as these liquids get very cold and thick, approaching the &quot;glass transition&quot; where they solidify, they start acting more like solids than typical liquids. This &quot;solidity&quot; isn't about being rigid at the atomic level, but rather about how large groups of molecules move together over distances of about a micron (a millionth of a meter). This is a significant departure from standard liquid theories that describe faster, more fluid materials.</p><p>This perspective is interesting because it offers a simpler, more intuitive picture for a common phenomenon: why everyday materials like window glass go from liquid to solid without crystallizing, and it could help explain their unique properties.</p>
-  </div>
+  </article>
 
   <details class="deep">
     <summary>
       <span class="label-text">
-        <span>Read the full-paper summary</span>
-        <span class="sub">A deeper section-by-section walkthrough</span>
+        <span class="main">Full summary</span>
+        <span class="sub" id="deep-sub">A section-by-section walkthrough of the paper</span>
       </span>
-      <span class="chev">+</span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="deep-body">
       <h3>Background</h3><p>The everyday understanding of liquids is that they flow freely, while solids resist deformation. However, when certain liquids are cooled down significantly, they become incredibly viscous, flowing only at an imperceptible rate. This state, just before they solidify into a glass, presents a puzzle: are these ultra-viscous liquids just liquids with extremely high viscosity, or are they fundamentally behaving more like solids? This research explores this question, particularly focusing on the transition to the glassy state, where viscosity can increase by a staggering factor of $10^{12}$ to $10^{15}$ compared to ordinary liquids.</p>
@@ -441,19 +475,42 @@
     </div>
   </details>
 
-  <div class="links">
-    <a href="https://arxiv.org/abs/2311.14460" target="_blank" rel="noopener">arXiv abstract <span class="arrow">→</span></a>
-    <a href="https://arxiv.org/pdf/2311.14460" target="_blank" rel="noopener">Full PDF <span class="arrow">→</span></a>
-    <a href="favorites.html" rel="noopener">Favorites <span class="arrow">→</span></a>
-    <a href="archive/" rel="noopener">Archive <span class="arrow">→</span></a>
-  </div>
+  <section class="source" aria-label="Original paper">
+    <div class="meta">
+      <span class="arxiv-id">arXiv:2311.14460</span>
+      <span></span>
+      <span>Submitted 2023-11-24</span>
+    </div>
+    <div class="links">
+      <a class="primary" href="https://arxiv.org/pdf/2311.14460" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2311.14460" target="_blank" rel="noopener">View on arXiv</a>
+    </div>
+  </section>
 
   <footer class="colophon">
-    <span>Generated 2026-11-08 13:58 UTC</span>
-    <span>One paper a day · arXiv + Gemini</span>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-11-08 13:58 UTC</span></p>
+    <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
+</main>
+
+<div class="player" id="player" aria-hidden="true">
+  <button type="button" id="player-stop" aria-label="Stop">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+  </button>
+  <div class="p-text"><b>Playing the brief</b><span>Solid-that-flows picture of glass-forming liquids</span></div>
+  <div class="p-time" id="player-time"></div>
+  <div class="p-bar"><span id="player-bar"></span></div>
 </div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="../" data-tab="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Today</a>
+  <a href="../archive/" data-tab="archive">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</a>
+  <a href="../favorites.html" data-tab="saved">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Saved</a>
+</nav>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -469,6 +526,8 @@
     publishedDate: "2023-11-24",
     absUrl:    "https://arxiv.org/abs/2311.14460",
     audioUrl:  "2026-11-08.mp3",
+    field:     "Condensed matter",
+    fieldKey:  "condmat",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
@@ -502,7 +561,8 @@
       favs.splice(idx, 1);
       saveFavs(favs);
       favBtn.setAttribute('aria-pressed', 'false');
-      toast('Removed from favorites');
+      favBtn.setAttribute('aria-label', 'Save');
+      toast('Removed from Saved');
     } else {
       favs.unshift({
         id: PAPER.id,
@@ -510,16 +570,54 @@
         date: PAPER.date,
         publishedDate: PAPER.publishedDate,
         absUrl: PAPER.absUrl,
+        field: PAPER.field,
+        fieldKey: PAPER.fieldKey,
         pageUrl: PAPER.pageUrl,
         savedAt: new Date().toISOString()
       });
       saveFavs(favs);
       favBtn.setAttribute('aria-pressed', 'true');
-      toast('Added to favorites ★');
+      favBtn.setAttribute('aria-label', 'Remove from Saved');
+      toast('Saved');
     }
   }
   const favBtn = document.getElementById('fav-btn');
-  if (isFavorited(PAPER.id)) favBtn.setAttribute('aria-pressed', 'true');
+  if (isFavorited(PAPER.id)) {
+    favBtn.setAttribute('aria-pressed', 'true');
+    favBtn.setAttribute('aria-label', 'Remove from Saved');
+  }
+
+  // ====== Page chrome: active tab, cover colour, summary preview ======
+  const inArchive = /\/archive\//.test(location.pathname);
+  document.querySelectorAll('[data-tab]').forEach(a => {
+    if (a.dataset.tab === (inArchive ? 'archive' : 'today')) a.setAttribute('aria-current', 'page');
+  });
+  const dateEl = document.querySelector('.topbar .date');
+  const d = new Date(PAPER.date);
+  if (dateEl && !isNaN(d)) {
+    dateEl.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  const field = getComputedStyle(document.body).getPropertyValue('--field').trim();
+  if (field) document.getElementById('theme-color').setAttribute('content', field);
+
+  (function summaryPreview() {
+    const body = document.querySelector('.deep-body');
+    const sub = document.getElementById('deep-sub');
+    if (!body || !sub) return;
+    const heads = [...body.querySelectorAll('h3')].map(h => {
+      const t = h.textContent.trim().toLowerCase();
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    });
+    const words = body.textContent.trim().split(/\s+/).length;
+    const mins = Math.max(1, Math.round(words / 230));
+    if (heads.length > 1) {
+      const list = heads.length > 4 ? heads.slice(0, 3).join(', ') + ' and more'
+                 : heads.slice(0, -1).join(', ') + ' and ' + heads[heads.length - 1];
+      sub.textContent = list + '. ' + mins + ' min read.';
+    } else {
+      sub.textContent = mins + ' min read';
+    }
+  })();
   favBtn.addEventListener('click', toggleFavorite);
 
   // ====== Read-aloud ======
@@ -527,12 +625,27 @@
   const playIcon  = listenBtn.querySelector('.play-icon');
   const stopIcon  = listenBtn.querySelector('.stop-icon');
   const brief     = document.getElementById('brief');
+  const listenLabel = listenBtn.querySelector('.listen-label');
+  const listenSub   = document.getElementById('listen-sub');
+  const playerEl    = document.getElementById('player');
+  const playerBar   = document.getElementById('player-bar');
+  const playerTime  = document.getElementById('player-time');
+  document.getElementById('player-stop').addEventListener('click', () => listenBtn.click());
+  function fmt(t) {
+    if (!isFinite(t)) return '';
+    const m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
 
   function setPlayingUI(playing) {
     listenBtn.setAttribute('data-state', playing ? 'playing' : 'idle');
-    listenBtn.setAttribute('aria-label', playing ? 'Stop reading' : 'Read aloud');
+    listenBtn.setAttribute('aria-label', playing ? 'Stop listening' : 'Listen to the brief');
     playIcon.style.display = playing ? 'none' : '';
     stopIcon.style.display = playing ? '' : 'none';
+    listenLabel.textContent = playing ? 'Stop listening' : 'Listen to the brief';
+    document.body.classList.toggle('is-playing', playing);
+    playerEl.setAttribute('aria-hidden', playing ? 'false' : 'true');
+    if (!playing) { playerBar.style.width = '0'; }
   }
 
   // ====== MP3 playback (primary path: pre-rendered edge-tts audio) ======
@@ -541,6 +654,18 @@
     audio.preload = 'metadata';
     let mp3Working = true;
 
+    audio.addEventListener('loadedmetadata', () => {
+      if (isFinite(audio.duration)) {
+        const mins = Math.max(1, Math.round(audio.duration / 60));
+        listenSub.textContent = mins + ' min, read by Ava';
+        playerTime.textContent = fmt(audio.duration);
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      playerBar.style.width = (100 * audio.currentTime / audio.duration) + '%';
+      playerTime.textContent = fmt(audio.duration - audio.currentTime);
+    });
     audio.addEventListener('play',  () => setPlayingUI(true));
     audio.addEventListener('pause', () => setPlayingUI(false));
     audio.addEventListener('ended', () => setPlayingUI(false));
@@ -586,6 +711,7 @@
       listenBtn.style.opacity = '0.4';
       return;
     }
+    listenSub.textContent = 'Read by your device';
     setupBrowserTTS();
   }
 
