@@ -152,3 +152,14 @@ It opens like a native app and works offline once cached.
 ---
 
 Built by [Abhijeet Sharma](https://www.linkedin.com/in/abhijeet-and-data/).
+
+## Listening to the full summary
+
+Each page's full summary has two audio options:
+
+- **Listen now** reads it straight away with the phone's own voice.
+- **Make audio** opens a GitHub issue titled `Audio: <arXiv ID>`. Create the
+  issue and the *Full-summary audio* workflow voices the summary with Ava,
+  saves it as `site/audio/summary-<id>.mp3`, closes the issue and redeploys.
+  The page then shows **Play Ava's reading**. It only acts on issues you open.
+  To retry a failed request, reopen its issue or run the workflow by hand.
