@@ -162,4 +162,7 @@ Each page's full summary has two audio options:
   issue and the *Full-summary audio* workflow voices the summary with Ava,
   saves it as `site/audio/summary-<id>.mp3`, closes the issue and redeploys.
   The page then shows **Play Ava's reading**. It only acts on issues you open.
+  The **Make audio** button only appears on devices you've marked as yours:
+  open the site once on that device with `?owner=1` at the end of the address
+  (`?owner=0` undoes it). Anyone can still play audio that already exists.
   To retry a failed request, reopen its issue or run the workflow by hand.
