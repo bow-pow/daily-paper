@@ -166,6 +166,9 @@
   }
   .btn-listen .disc svg { width: 16px; height: 16px; }
   .btn-listen .play-icon { margin-left: 2px; }
+  .btn-listen .pause-icon { display: none; }
+  .btn-listen[data-state="playing"] .play-icon { display: none; }
+  .btn-listen[data-state="playing"] .pause-icon { display: block; }
   .btn-listen .txt { display: flex; flex-direction: column; line-height: 1.2; }
   .btn-listen .txt b { font-weight: 600; font-size: 1rem; }
   .btn-listen .txt small { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
@@ -273,9 +276,11 @@
   .sum-btn.ava .t small { color: rgba(255,255,255,.8); }
   .sum-btn[data-state="playing"] .ico { background: var(--field); color: #fff; }
   .sum-btn.ava[data-state="playing"] .ico { background: #fff; color: var(--field); }
-  .sum-btn .stop { display: none; }
+  .sum-btn .pause { display: none; }
   .sum-btn[data-state="playing"] .play { display: none; }
-  .sum-btn[data-state="playing"] .stop { display: block; }
+  .sum-btn[data-state="playing"] .pause { display: block; }
+  .sum-btn[data-state="paused"] .ico { background: var(--field); color: #fff; }
+  .sum-btn.ava[data-state="paused"] .ico { background: #fff; color: var(--field); }
   .sum-note { flex-basis: 100%; margin: 2px 0 0; font-size: .88rem; line-height: 1.45; color: var(--muted); }
   .sum-note[hidden] { display: none; }
   details.deep .deep-body .speaking-now {
@@ -422,6 +427,12 @@
     flex-shrink: 0;
   }
   .player button svg { width: 14px; height: 14px; }
+  .player .i-play { display: none; margin-left: 2px; }
+  .player[data-state="paused"] .i-play { display: block; }
+  .player[data-state="paused"] .i-pause { display: none; }
+  .player button.p-close { width: 34px; height: 34px; background: transparent; margin-right: -6px; }
+  .player button.p-close:hover { background: rgba(255,255,255,.14); }
+  .player button.p-close svg { width: 18px; height: 18px; }
   .player .p-text { flex: 1; min-width: 0; line-height: 1.25; }
   .player .p-text b { display: block; font-size: 0.92rem; font-weight: 600; }
   .player .p-text span { display: block; font-size: 0.8rem; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -497,7 +508,7 @@
             data-state="idle" aria-label="Listen to the brief">
       <span class="disc">
         <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
-        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
       </span>
       <span class="txt">
         <b class="listen-label">Listen to the brief</b>
@@ -526,16 +537,16 @@
       <button type="button" class="sum-btn" id="sum-tts" data-state="idle">
         <span class="ico">
           <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
-          <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
         </span>
-        <span class="t"><b>Listen now</b><small>Your device's voice</small></span>
+        <span class="t"><b class="lbl">Listen now</b><small>Your device's voice</small></span>
       </button>
       <button type="button" class="sum-btn ava" id="sum-mp3" data-state="idle" hidden>
         <span class="ico">
           <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
-          <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
         </span>
-        <span class="t"><b>Play Ava's reading</b><small id="sum-mp3-sub">Natural voice</small></span>
+        <span class="t"><b class="lbl">Play Ava's reading</b><small id="sum-mp3-sub">Natural voice</small></span>
       </button>
       <a class="sum-btn" id="sum-request" href="#" target="_blank" rel="noopener" hidden>
         <span class="ico"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span>
@@ -581,11 +592,15 @@
 </main>
 
 <div class="player" id="player" aria-hidden="true">
-  <button type="button" id="player-stop" aria-label="Stop">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+  <button type="button" id="player-toggle" aria-label="Pause">
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
   <div class="p-text"><b id="player-label">Playing the brief</b><span>Information geometry approach to quantum stochastic thermodynamics</span></div>
   <div class="p-time" id="player-time"></div>
+  <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
   <div class="p-bar"><span id="player-bar"></span></div>
 </div>
 
@@ -744,49 +759,285 @@
   })();
   favBtn.addEventListener('click', toggleFavorite);
 
-  // ====== Mini player (shared by the brief and the full summary) ======
-  // Only one thing plays at a time: whoever starts claims the player, and
-  // the previous owner is stopped.
-  const playerEl    = document.getElementById('player');
-  const playerBar   = document.getElementById('player-bar');
-  const playerTime  = document.getElementById('player-time');
-  const playerLabel = document.getElementById('player-label');
-  let activeStop = null;
-  document.getElementById('player-stop').addEventListener('click', () => { if (activeStop) activeStop(); });
+  // ====== Audio ======
+  // The brief and the full summary are each a "track" with play(), pause()
+  // and stop(), and a state of 'idle', 'playing' or 'paused'. Only one track
+  // is active at a time; the mini player at the bottom controls whichever is.
+
   function fmt(t) {
     if (!isFinite(t)) return '';
     const m = Math.floor(t / 60), s = Math.floor(t % 60);
     return m + ':' + String(s).padStart(2, '0');
   }
-  const player = {
-    claim(label, stopFn) {
-      if (activeStop && activeStop !== stopFn) {
-        const prev = activeStop;
-        activeStop = null;
-        prev();
-      }
-      activeStop = stopFn;
-      playerLabel.textContent = label;
-      playerBar.style.width = '0';
-      playerTime.textContent = '';
-      document.body.classList.add('is-playing');
-      playerEl.setAttribute('aria-hidden', 'false');
-    },
-    release(stopFn) {
-      if (activeStop !== stopFn) return;
-      activeStop = null;
-      document.body.classList.remove('is-playing');
-      playerEl.setAttribute('aria-hidden', 'true');
-      playerBar.style.width = '0';
-    },
-    progress(stopFn, fraction, timeText) {
-      if (activeStop !== stopFn) return;
-      playerBar.style.width = (100 * fraction) + '%';
-      if (timeText != null) playerTime.textContent = timeText;
-    },
-  };
 
-  // ====== Full summary audio ======
+  // ---- Mini player ----
+  const Player = (() => {
+    const el     = document.getElementById('player');
+    const bar    = document.getElementById('player-bar');
+    const time   = document.getElementById('player-time');
+    const label  = document.getElementById('player-label');
+    const toggle = document.getElementById('player-toggle');
+    let active = null;
+    toggle.addEventListener('click', () => {
+      if (!active) return;
+      if (active.state === 'playing') active.pause(); else active.play();
+    });
+    document.getElementById('player-stop').addEventListener('click', () => { if (active) active.stop(); });
+    function render() {
+      const on = !!active && active.state !== 'idle';
+      document.body.classList.toggle('is-playing', on);
+      el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      el.dataset.state = on ? active.state : 'idle';
+      if (!on) { bar.style.width = '0'; time.textContent = ''; return; }
+      label.textContent = active.state === 'paused' ? active.labels.paused : active.labels.playing;
+      toggle.setAttribute('aria-label', active.state === 'paused' ? 'Resume' : 'Pause');
+    }
+    return {
+      // Make this track the active one, stopping any other.
+      activate(track) {
+        if (active === track) return;
+        const prev = active;
+        active = track;
+        if (prev) prev.stop();
+        bar.style.width = '0';
+        time.textContent = '';
+        render();
+      },
+      changed(track) {
+        if (track !== active) return;
+        if (track.state === 'idle') active = null;
+        render();
+      },
+      progress(track, fraction, timeText) {
+        if (track !== active) return;
+        bar.style.width = (100 * fraction) + '%';
+        if (timeText != null) time.textContent = timeText;
+      },
+    };
+  })();
+
+  function makeTrack(labels, onState) {
+    const t = { state: 'idle', labels };
+    t.set = state => { t.state = state; if (onState) onState(state); Player.changed(t); };
+    return t;
+  }
+
+  // Lock-screen and notification controls for Ava's audio, so it can be
+  // paused, resumed and skipped while the phone is locked or in another app.
+  function useMediaSession(audio, label) {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: String(PAPER.title).replace(/\$/g, ''),
+        artist: label,
+        album: 'One Journal A Day',
+        artwork: [{ src: new URL('../icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' }],
+      });
+      const ms = navigator.mediaSession;
+      const skip = d => { audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + d)); };
+      ms.setActionHandler('play', () => audio.play());
+      ms.setActionHandler('pause', () => audio.pause());
+      ms.setActionHandler('stop', () => { audio.pause(); audio.currentTime = 0; });
+      ms.setActionHandler('seekbackward', () => skip(-15));
+      ms.setActionHandler('seekforward', () => skip(15));
+      try { ms.setActionHandler('seekto', e => { audio.currentTime = e.seekTime; }); } catch (e) {}
+    } catch (e) { /* controls are optional */ }
+  }
+
+  // ---- Ava's recordings (MP3) ----
+  function mp3Track(url, labels, mediaLabel, onState) {
+    const audio = new Audio(url);
+    audio.preload = 'metadata';
+    const t = makeTrack(labels, onState);
+    t.audio = audio;
+    t.onError = null;
+    t.play = () => {
+      Player.activate(t);
+      audio.play().catch(err => { t.stop(); if (t.onError) t.onError(true); });
+    };
+    t.pause = () => audio.pause();
+    t.stop = () => {
+      const wasIdle = t.state === 'idle';
+      audio.pause();
+      try { audio.currentTime = 0; } catch (e) {}
+      if (!wasIdle) t.set('idle');
+    };
+    // Follow the audio itself, so the lock-screen controls update the page too.
+    audio.addEventListener('play', () => {
+      Player.activate(t);
+      t.set('playing');
+      useMediaSession(audio, mediaLabel);
+    });
+    audio.addEventListener('pause', () => {
+      if (t.state === 'idle' || audio.ended) return;
+      t.set('paused');
+    });
+    audio.addEventListener('ended', () => t.stop());
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) Player.progress(t, audio.currentTime / audio.duration, fmt(audio.duration - audio.currentTime));
+    });
+    audio.addEventListener('error', () => { t.stop(); if (t.onError) t.onError(false); });
+    return t;
+  }
+
+  // ---- The device's own voice ----
+  const synth = ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined')
+    ? window.speechSynthesis : null;
+  if (synth) synth.getVoices();   // starts loading voices early on some browsers
+  window.addEventListener('pagehide', () => { if (synth) synth.cancel(); });
+
+  function pickVoice() {
+    const voices = synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+    const score = v => {
+      const n = v.name.toLowerCase();
+      let s = 0;
+      if (/natural|neural|premium/.test(n)) s += 40;
+      if (/enhanced|online/.test(n)) s += 20;
+      if (/(samantha|ava|allison|joanna|kate|serena|tessa|moira|fiona|nicky)/.test(n)) s += 30;
+      if (/(google|microsoft)/.test(n)) s += 10;
+      if (/compact|eloquence/.test(n)) s -= 20;
+      if (v.lang === 'en-US' || v.lang === 'en-GB') s += 5;
+      return s;
+    };
+    return voices.sort((a, b) => score(b) - score(a))[0] || null;
+  }
+
+  // getQueue() returns [{ text, node }]; node is highlighted while spoken.
+  // Pausing stops at once and resumes from the start of that sentence:
+  // speechSynthesis.pause() is unreliable on Android.
+  function ttsTrack(getQueue, root, labels, onState) {
+    const t = makeTrack(labels, onState);
+    let queue = [], index = 0, utter = null, keepAlive = null;
+    function clearHighlight() {
+      root.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+    }
+    function halt() {
+      utter = null;
+      synth.cancel();
+      clearInterval(keepAlive);
+    }
+    function speak() {
+      if (t.state !== 'playing') return;
+      if (index >= queue.length) { t.stop(); return; }
+      const item = queue[index];
+      if (!item.node.classList.contains('speaking-now')) {
+        clearHighlight();
+        item.node.classList.add('speaking-now');
+        item.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      Player.progress(t, index / queue.length, null);
+      const u = new SpeechSynthesisUtterance(item.text);
+      const v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+      u.rate = 0.95;
+      u.onend = () => { if (utter !== u) return; index++; speak(); };
+      u.onerror = () => { if (utter !== u) return; t.stop(); };
+      utter = u;
+      synth.speak(u);
+    }
+    t.play = () => {
+      if (t.state === 'idle') {
+        queue = getQueue();
+        index = 0;
+        if (!queue.length) { toast('Nothing to read'); return; }
+      }
+      Player.activate(t);
+      halt();
+      t.set('playing');
+      speak();
+      // Chrome can go quiet after ~15s; a pause/resume nudge keeps it going.
+      keepAlive = setInterval(() => {
+        if (synth.speaking && !synth.paused) { synth.pause(); synth.resume(); }
+      }, 10000);
+    };
+    t.pause = () => { if (t.state !== 'playing') return; halt(); t.set('paused'); };
+    t.stop = () => {
+      const wasIdle = t.state === 'idle';
+      halt();
+      clearHighlight();
+      index = 0;
+      if (!wasIdle) t.set('idle');
+    };
+    return t;
+  }
+
+  // A play/pause button for a track: tap to play, pause or resume.
+  function buttonState(btn, labelEl, texts) {
+    return state => {
+      btn.dataset.state = state;
+      if (labelEl) labelEl.textContent = texts[state];
+      btn.setAttribute('aria-label', texts[state]);
+    };
+  }
+  function toggleTrack(track) {
+    if (track.state === 'playing') track.pause(); else track.play();
+  }
+
+  // ====== The brief ======
+  (function briefAudio() {
+    const btn   = document.getElementById('listen-btn');
+    const label = btn.querySelector('.listen-label');
+    const sub   = document.getElementById('listen-sub');
+    const brief = document.getElementById('brief');
+    const labels = { playing: 'Playing the brief', paused: 'Brief paused' };
+    const onState = buttonState(btn, label, { idle: 'Listen to the brief', playing: 'Pause', paused: 'Resume' });
+
+    // Split the brief into sentences, each in its own span, so the device
+    // voice can highlight the sentence it is reading. Built once.
+    let sentences = null;
+    function briefQueue() {
+      if (sentences) return sentences;
+      sentences = [];
+      brief.querySelectorAll('p').forEach(p => {
+        const text = (p.dataset.src || p.textContent).trim();
+        if (!text) return;
+        const parts = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
+        p.innerHTML = '';
+        parts.forEach((s, i) => {
+          const span = document.createElement('span');
+          span.className = 'sentence';
+          span.textContent = s;
+          p.appendChild(span);
+          if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
+          sentences.push({ text: texToSpeech(s), node: span });
+        });
+        renderMath(p);
+      });
+      return sentences;
+    }
+
+    function deviceVoiceTrack() {
+      if (!synth) {
+        btn.disabled = true;
+        btn.style.opacity = '0.4';
+        sub.textContent = "Audio isn't available in this browser";
+        return null;
+      }
+      sub.textContent = 'Read by your device';
+      return ttsTrack(briefQueue, brief, labels, onState);
+    }
+
+    let track;
+    if (PAPER.audioUrl) {
+      track = mp3Track(PAPER.audioUrl, labels, 'The brief, read by Ava', onState);
+      track.audio.addEventListener('loadedmetadata', () => {
+        if (isFinite(track.audio.duration)) {
+          sub.textContent = Math.max(1, Math.round(track.audio.duration / 60)) + ' min, read by Ava';
+        }
+      });
+      // If the recording can't be loaded or played, use the device voice.
+      track.onError = (wasPlayRequest) => {
+        console.warn('Brief audio unavailable; using the device voice');
+        track = deviceVoiceTrack();
+        if (track && wasPlayRequest) track.play();
+      };
+    } else {
+      track = deviceVoiceTrack();
+    }
+    btn.addEventListener('click', () => { if (track) toggleTrack(track); });
+  })();
+
+  // ====== Full summary ======
   // "Listen now" reads the summary with the phone's own voice, straight away.
   // "Make audio" opens a GitHub issue; a workflow then voices the summary with
   // Ava and saves it as audio/summary-<id>.mp3, which this page looks for.
@@ -803,120 +1054,63 @@
     const safeId = String(PAPER.id).replace(/[^A-Za-z0-9.\-]/g, '_');
     const mp3Url = '../audio/summary-' + safeId + '.mp3';
     const REQ_KEY = 'dailyPaper.audioRequested.' + PAPER.id;
+    const labels = { playing: 'Playing the full summary', paused: 'Summary paused' };
 
-    function setState(btn, playing) { btn.dataset.state = playing ? 'playing' : 'idle'; }
+    // "Make audio" is only shown on devices you've marked as yours, by opening
+    // any page once with ?owner=1 (and ?owner=0 to undo). This only tidies the
+    // page: the workflow itself ignores requests from anyone but the repo owner.
+    const OWNER_KEY = 'dailyPaper.owner';
+    let isOwner = false;
+    try {
+      const q = new URLSearchParams(location.search).get('owner');
+      if (q === '1') { localStorage.setItem(OWNER_KEY, '1'); toast('This device can now request audio'); }
+      if (q === '0') { localStorage.removeItem(OWNER_KEY); toast('Audio requests turned off on this device'); }
+      isOwner = localStorage.getItem(OWNER_KEY) === '1';
+    } catch (e) {}
+
     function showNote(text) { note.textContent = text; note.hidden = !text; }
 
-    // ---- Phone voice ----
-    const synth = window.speechSynthesis;
-    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+    // ---- Listen now: the device's voice ----
+    if (!synth) {
       ttsBtn.hidden = true;
-    }
-    let ttsQueue = [], ttsIndex = 0, ttsUtter = null, ttsTimer = null;
-
-    function pickVoice() {
-      const voices = synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
-      const score = v => {
-        const n = v.name.toLowerCase();
-        let s = 0;
-        if (/natural|neural|premium/.test(n)) s += 40;
-        if (/enhanced|online/.test(n)) s += 20;
-        if (/(samantha|ava|allison|joanna|kate|serena|tessa|moira|fiona)/.test(n)) s += 30;
-        if (/(google|microsoft)/.test(n)) s += 10;
-        if (v.lang === 'en-US' || v.lang === 'en-GB') s += 5;
-        return s;
+    } else {
+      const summaryQueue = () => {
+        const q = [];
+        deepBody.querySelectorAll('h3, p').forEach(el => {
+          let text = (el.dataset.src || el.textContent).trim();
+          if (!text) return;
+          if (el.tagName === 'H3') {
+            text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+            if (!/[.!?]$/.test(text)) text += '.';
+          }
+          // Sentence by sentence: Chrome cuts long utterances short.
+          (text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text])
+            .forEach(s => q.push({ text: texToSpeech(s), node: el }));
+        });
+        return q;
       };
-      return voices.sort((a, b) => score(b) - score(a))[0] || null;
+      const ttsLabel = ttsBtn.querySelector('.lbl');
+      const tts = ttsTrack(summaryQueue, deepBody, labels,
+        buttonState(ttsBtn, ttsLabel, { idle: 'Listen now', playing: 'Pause', paused: 'Resume' }));
+      ttsBtn.addEventListener('click', () => toggleTrack(tts));
     }
-    function buildQueue() {
-      const q = [];
-      deepBody.querySelectorAll('h3, p').forEach(el => {
-        let text = (el.dataset.src || el.textContent).trim();
-        if (!text) return;
-        if (el.tagName === 'H3') {
-          text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
-          if (!/[.!?]$/.test(text)) text += '.';
-        }
-        // Speak sentence by sentence: Chrome cuts long utterances short.
-        (text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text])
-          .forEach(s => q.push({ text: texToSpeech(s), node: el }));
-      });
-      return q;
-    }
-    function clearTtsHighlight() {
-      deepBody.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
-    }
-    function stopTts() {
-      ttsUtter = null;
-      synth.cancel();
-      clearInterval(ttsTimer);
-      clearTtsHighlight();
-      setState(ttsBtn, false);
-      player.release(stopTts);
-    }
-    function speakNext() {
-      if (ttsIndex >= ttsQueue.length) { stopTts(); return; }
-      const item = ttsQueue[ttsIndex];
-      if (!item.node.classList.contains('speaking-now')) {
-        clearTtsHighlight();
-        item.node.classList.add('speaking-now');
-        item.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }
-      player.progress(stopTts, ttsIndex / ttsQueue.length, null);
-      const u = new SpeechSynthesisUtterance(item.text);
-      const v = pickVoice();
-      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
-      u.rate = 0.95;
-      u.onend = () => { if (ttsUtter !== u) return; ttsIndex++; speakNext(); };
-      u.onerror = () => { if (ttsUtter !== u) return; stopTts(); };
-      ttsUtter = u;
-      synth.speak(u);
-    }
-    ttsBtn.addEventListener('click', () => {
-      if (ttsBtn.dataset.state === 'playing') { stopTts(); return; }
-      ttsQueue = buildQueue();
-      if (!ttsQueue.length) { toast('Nothing to read'); return; }
-      player.claim('Reading the full summary', stopTts);
-      synth.cancel();
-      ttsIndex = 0;
-      setState(ttsBtn, true);
-      speakNext();
-      // Chrome can go quiet after ~15s; a pause/resume nudge keeps it going.
-      ttsTimer = setInterval(() => {
-        if (synth.speaking && !synth.paused) { synth.pause(); synth.resume(); }
-      }, 10000);
-    });
 
-    // ---- Ava's reading (MP3, made on request) ----
-    let audio = null;
-    function stopMp3() {
-      if (audio && !audio.paused) { audio.pause(); audio.currentTime = 0; }
-      setState(mp3Btn, false);
-      player.release(stopMp3);
-    }
+    // ---- Ava's reading (made on request) ----
+    let ava = null;
     function showMp3() {
       reqLink.hidden = true;
       showNote('');
       try { localStorage.removeItem(REQ_KEY); } catch (e) {}
-      if (audio) return;
-      audio = new Audio(mp3Url);
-      audio.preload = 'metadata';
+      if (ava) return;
+      const avaLabel = mp3Btn.querySelector('.lbl');
+      ava = mp3Track(mp3Url, labels, 'Full summary, read by Ava',
+        buttonState(mp3Btn, avaLabel, { idle: "Play Ava's reading", playing: 'Pause', paused: 'Resume' }));
+      ava.onError = () => toast("Couldn't play the audio");
+      ava.audio.addEventListener('loadedmetadata', () => {
+        if (isFinite(ava.audio.duration)) mp3Sub.textContent = Math.max(1, Math.round(ava.audio.duration / 60)) + ' min, read by Ava';
+      });
       mp3Btn.hidden = false;
-      audio.addEventListener('loadedmetadata', () => {
-        if (isFinite(audio.duration)) mp3Sub.textContent = Math.max(1, Math.round(audio.duration / 60)) + ' min, read by Ava';
-      });
-      audio.addEventListener('timeupdate', () => {
-        if (audio.duration) player.progress(stopMp3, audio.currentTime / audio.duration, fmt(audio.duration - audio.currentTime));
-      });
-      audio.addEventListener('ended', stopMp3);
-      audio.addEventListener('error', () => { stopMp3(); toast("Couldn't load the audio"); });
-      mp3Btn.addEventListener('click', () => {
-        if (mp3Btn.dataset.state === 'playing') { stopMp3(); return; }
-        player.claim('Playing the full summary', stopMp3);
-        setState(mp3Btn, true);
-        audio.play().catch(() => { stopMp3(); toast("Couldn't play the audio"); });
-      });
-      document.addEventListener('visibilitychange', () => { if (document.hidden && audio && !audio.paused) audio.pause(); });
+      mp3Btn.addEventListener('click', () => toggleTrack(ava));
     }
 
     // ---- Request flow ----
@@ -935,9 +1129,11 @@
     function requestedAt() {
       try { return parseInt(localStorage.getItem(REQ_KEY) || '0', 10); } catch (e) { return 0; }
     }
+    // Tapping only opens GitHub; whether an issue was really created is
+    // unknown here. So the button stays until the audio actually exists.
     function showRequested() {
-      reqLink.hidden = true;
-      showNote("Audio requested. Once you've created the issue on GitHub, it's usually ready in about 5 minutes and will appear here.");
+      reqLink.hidden = !isOwner;
+      showNote("Once you create the issue on GitHub, the audio is usually ready in about 5 minutes and appears here. If you didn't create it, tap Make audio again.");
     }
 
     async function hasMp3() {
@@ -955,7 +1151,6 @@
         if (await hasMp3()) { clearInterval(pollTimer); showMp3(); toast("Ava's reading is ready"); return; }
         if (Date.now() - started > 20 * 60 * 1000) {
           clearInterval(pollTimer);
-          reqLink.hidden = false;
           showNote("Still not ready. Check that the issue was created on GitHub, or try again.");
         }
       }, 30000);
@@ -963,251 +1158,12 @@
 
     (async () => {
       if (await hasMp3()) { showMp3(); return; }
+      if (!isOwner) return;
       const t = requestedAt();
       if (t && Date.now() - t < 30 * 60 * 1000) { showRequested(); startPolling(); }
       else reqLink.hidden = false;
     })();
   })();
-
-  // ====== Read-aloud (the brief) ======
-  const listenBtn = document.getElementById('listen-btn');
-  const playIcon  = listenBtn.querySelector('.play-icon');
-  const stopIcon  = listenBtn.querySelector('.stop-icon');
-  const brief     = document.getElementById('brief');
-  const listenLabel = listenBtn.querySelector('.listen-label');
-  const listenSub   = document.getElementById('listen-sub');
-  const stopBrief = () => { if (listenBtn.dataset.state === 'playing') listenBtn.click(); };
-
-  function setPlayingUI(playing) {
-    listenBtn.setAttribute('data-state', playing ? 'playing' : 'idle');
-    listenBtn.setAttribute('aria-label', playing ? 'Stop listening' : 'Listen to the brief');
-    playIcon.style.display = playing ? 'none' : '';
-    stopIcon.style.display = playing ? '' : 'none';
-    listenLabel.textContent = playing ? 'Stop listening' : 'Listen to the brief';
-    if (playing) player.claim('Playing the brief', stopBrief);
-    else player.release(stopBrief);
-  }
-
-  // ====== MP3 playback (primary path: pre-rendered edge-tts audio) ======
-  if (PAPER.audioUrl) {
-    const audio = new Audio(PAPER.audioUrl);
-    audio.preload = 'metadata';
-    let mp3Working = true;
-
-    audio.addEventListener('loadedmetadata', () => {
-      if (isFinite(audio.duration)) {
-        const mins = Math.max(1, Math.round(audio.duration / 60));
-        listenSub.textContent = mins + ' min, read by Ava';
-      }
-    });
-    audio.addEventListener('timeupdate', () => {
-      if (!audio.duration) return;
-      player.progress(stopBrief, audio.currentTime / audio.duration, fmt(audio.duration - audio.currentTime));
-    });
-    audio.addEventListener('play',  () => setPlayingUI(true));
-    audio.addEventListener('pause', () => setPlayingUI(false));
-    audio.addEventListener('ended', () => setPlayingUI(false));
-    audio.addEventListener('error', () => {
-      // 404 / decode error / etc. — fall back to browser TTS by failing closed.
-      mp3Working = false;
-      console.warn('MP3 audio unavailable, falling back to browser TTS');
-      setPlayingUI(false);
-      wireBrowserTTS();
-    });
-
-    listenBtn.addEventListener('click', () => {
-      if (!mp3Working) return;   // fallback path will have replaced this handler
-      if (audio.paused) {
-        audio.play().catch(err => {
-          console.warn('MP3 play failed:', err);
-          mp3Working = false;
-          wireBrowserTTS();
-        });
-      } else {
-        audio.pause();
-        audio.currentTime = 0;
-      }
-    });
-
-    // Stop on navigation away
-    window.addEventListener('beforeunload', () => audio.pause());
-    document.addEventListener('visibilitychange', () => {
-      if (document.hidden && !audio.paused) audio.pause();
-    });
-
-    return;   // MP3 path is wired; skip browser TTS setup entirely
-  }
-
-  // ====== Browser TTS fallback ======
-  wireBrowserTTS();
-
-  function wireBrowserTTS() {
-    // Bail gracefully on unsupported browsers
-    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-      listenBtn.disabled = true;
-      listenBtn.title = 'Speech not supported in this browser';
-      listenBtn.style.opacity = '0.4';
-      return;
-    }
-    listenSub.textContent = 'Read by your device';
-    setupBrowserTTS();
-  }
-
-  function setupBrowserTTS() {
-
-  // Pick the most natural-sounding English voice available
-  function pickVoice() {
-    const voices = window.speechSynthesis.getVoices();
-    if (!voices.length) return null;
-    // Prefer English voices, and rank by quality hints in the name
-    const en = voices.filter(v => /^en[-_]/i.test(v.lang) || v.lang === 'en');
-    const ranked = en.sort((a, b) => score(b) - score(a));
-    return ranked[0] || voices[0];
-
-    function score(v) {
-      const n = v.name.toLowerCase();
-      let s = 0;
-      // High-quality neural voices on various platforms
-      if (n.includes('natural') || n.includes('neural') || n.includes('premium')) s += 40;
-      if (n.includes('enhanced') || n.includes('online')) s += 20;
-      // Known good voice names
-      if (/(samantha|ava|allison|joanna|kate|serena|tessa|moira|fiona|nicky)/.test(n)) s += 30;
-      if (/(google|microsoft)/.test(n)) s += 10;
-      // Penalize low-quality fallbacks
-      if (n.includes('compact') || n.includes('eloquence')) s -= 20;
-      if (v.localService === false) s += 5;
-      // Prefer en-US/en-GB over rarer English variants
-      if (v.lang === 'en-US' || v.lang === 'en-GB') s += 5;
-      return s;
-    }
-  }
-
-  // Some browsers populate voices asynchronously
-  let cachedVoice = null;
-  function ensureVoice(cb) {
-    cachedVoice = pickVoice();
-    if (cachedVoice) return cb();
-    speechSynthesis.onvoiceschanged = () => {
-      cachedVoice = pickVoice();
-      cb();
-    };
-  }
-
-  // Split brief into sentence-sized chunks while keeping references to the
-  // original DOM nodes so we can highlight the current sentence.
-  function buildSentenceQueue() {
-    const queue = [];
-    brief.querySelectorAll('p').forEach(p => {
-      const text = (p.dataset.src || p.textContent).trim();
-      if (!text) return;
-      // Sentence split: keep the terminator, avoid splitting common abbreviations
-      const parts = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
-      // Wrap each sentence in its own span inside the paragraph so we can
-      // highlight one at a time without disturbing layout.
-      p.innerHTML = '';
-      parts.forEach((s, i) => {
-        const span = document.createElement('span');
-        span.className = 'sentence';
-        span.textContent = s;
-        p.appendChild(span);
-        if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
-        queue.push({ text: texToSpeech(s), node: span });
-      });
-      renderMath(p);
-    });
-    return queue;
-  }
-
-  let queue = null;          // Built lazily on first play
-  let currentIndex = 0;
-  let isPlaying = false;
-  let currentUtter = null;
-
-  function setTTSPlaying(playing) {
-    isPlaying = playing;
-    setPlayingUI(playing);
-  }
-
-  function clearHighlight() {
-    brief.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
-  }
-
-  function speakNext() {
-    if (!isPlaying || currentIndex >= queue.length) {
-      stopReading();
-      return;
-    }
-    const item = queue[currentIndex];
-    clearHighlight();
-    item.node.classList.add('speaking-now');
-    item.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-    const u = new SpeechSynthesisUtterance(item.text);
-    if (cachedVoice) u.voice = cachedVoice;
-    u.lang = (cachedVoice && cachedVoice.lang) || 'en-US';
-    u.rate = 0.95;   // very slightly slower than default — easier to follow
-    u.pitch = 1.0;
-    u.volume = 1.0;
-    u.onend = () => {
-      if (currentUtter !== u) return;   // stale: reading was stopped
-      currentIndex++;
-      speakNext();
-    };
-    u.onerror = (e) => {
-      // Common case: user navigated away or hit stop. Just clean up.
-      if (currentUtter !== u) return;
-      stopReading();
-    };
-    currentUtter = u;
-    window.speechSynthesis.speak(u);
-  }
-
-  function startReading() {
-    if (!queue) queue = buildSentenceQueue();
-    if (!queue.length) { toast('Nothing to read'); return; }
-    currentIndex = 0;
-    setTTSPlaying(true);
-    ensureVoice(() => {
-      // Some browsers (Chrome) cut off after ~15s; nudge with pause/resume.
-      window.speechSynthesis.cancel();
-      speakNext();
-      keepAlive();
-    });
-  }
-
-  function stopReading() {
-    setTTSPlaying(false);
-    window.speechSynthesis.cancel();
-    clearHighlight();
-    currentUtter = null;
-    if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
-  }
-
-  // Chrome workaround: speechSynthesis can pause silently after ~15 seconds.
-  // Periodically pause + resume to keep it talking.
-  let keepAliveTimer = null;
-  function keepAlive() {
-    keepAliveTimer = setInterval(() => {
-      if (!isPlaying) return;
-      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
-        window.speechSynthesis.pause();
-        window.speechSynthesis.resume();
-      }
-    }, 10000);
-  }
-
-  listenBtn.addEventListener('click', () => {
-    if (isPlaying) stopReading();
-    else startReading();
-  });
-
-  // Stop reading if user navigates away
-  window.addEventListener('beforeunload', stopReading);
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden && isPlaying) stopReading();
-  });
-
-  } // end setupBrowserTTS
 
 })();
 </script>
