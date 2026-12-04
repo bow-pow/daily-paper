@@ -188,6 +188,12 @@
     color: var(--ink);
     max-width: 62ch;
   }
+  .brief p, details.deep p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 2 2;
+  }
   .brief p { margin: 0 0 1em; }
   .brief p:first-child {
     font-size: 1.36rem;
@@ -410,6 +416,10 @@
     .toast { bottom: 24px; }
     body.is-playing .toast { bottom: 100px; }
     .field-name::after { content: ', ' attr(data-date); }
+  }
+  @media (max-width: 520px) {
+    .brief { font-size: 1.14rem; }
+    .brief p:first-child { font-size: 1.24rem; line-height: 1.5; }
   }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }

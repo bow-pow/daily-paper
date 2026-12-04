@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2b2f36" id="theme-color">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' });</script>
+<title>Interfaces in Long Range CFT$_1$ — One Journal A Day by Abhijeet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --canvas: #ffffff;
+    --ink:    #15171c;
+    --ink-2:  #464b55;
+    --muted:  #6b707b;
+    --line:   #e4e6ea;
+    --wash:   #f3f4f6;
+    --field:  #2b2f36;
+    --sans:  'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --tabbar-h: 64px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #111316;
+      --ink:    #e8eaed;
+      --ink-2:  #b6bbc4;
+      --muted:  #8b909a;
+      --line:   #262a30;
+      --wash:   #1b1e23;
+    }
+  }
+  /* One colour per research field: the page's cover */
+  body[data-field="physics"] { --field: #2340b8; }
+  body[data-field="astro"]   { --field: #1c2452; }
+  body[data-field="math"]    { --field: #0b6a50; }
+  body[data-field="ai"]      { --field: #7a2a6e; }
+  body[data-field="hep"]     { --field: #1f5460; }
+  body[data-field="applied"] { --field: #675710; }
+  body[data-field="quantum"] { --field: #4b2c8c; }
+  body[data-field="condmat"] { --field: #44505c; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--field); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    background: var(--field);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top) + 16px) 0 76px;
+  }
+  .cover a:focus-visible { outline-color: #fff; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 40px;
+  }
+  .wordmark {
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .topnav { display: none; gap: 4px; }
+  .topnav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: rgba(255,255,255,.78);
+  }
+  .topnav a:hover { color: #fff; background: rgba(255,255,255,.12); }
+  .topnav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.16); }
+  .date {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,.78);
+    font-variant-numeric: tabular-nums;
+  }
+  .field-name {
+    margin-top: 48px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255,255,255,.82);
+  }
+  h1.paper-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-stretch: 94%;
+    font-size: clamp(2rem, 7.4vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    margin: 10px 0 20px;
+    text-wrap: balance;
+  }
+  .authors {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: rgba(255,255,255,.82);
+  }
+
+  /* ---------- Actions (overlap the cover edge) ---------- */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: -30px;
+    margin-bottom: 36px;
+  }
+  .btn-listen, .btn-round {
+    height: 60px;
+    border: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    border-radius: 30px;
+    box-shadow: 0 1px 0 var(--line), 0 10px 30px -8px rgba(10, 14, 30, .28);
+    cursor: pointer;
+    font-family: var(--sans);
+    display: inline-flex;
+    align-items: center;
+    transition: transform .12s ease;
+  }
+  .btn-listen:active, .btn-round:active { transform: scale(.97); }
+  .btn-listen {
+    flex: 1;
+    max-width: 320px;
+    gap: 14px;
+    padding: 0 22px 0 8px;
+    text-align: left;
+  }
+  .btn-listen .disc {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--field);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .btn-listen .disc svg { width: 16px; height: 16px; }
+  .btn-listen .play-icon { margin-left: 2px; }
+  .btn-listen .txt { display: flex; flex-direction: column; line-height: 1.2; }
+  .btn-listen .txt b { font-weight: 600; font-size: 1rem; }
+  .btn-listen .txt small { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .btn-round {
+    width: 60px;
+    justify-content: center;
+    color: var(--ink-2);
+  }
+  .btn-round svg {
+    width: 22px; height: 22px;
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+  .btn-round[aria-pressed="true"] { color: var(--field); }
+  .btn-round[aria-pressed="true"] svg { fill: currentColor; }
+  @media (prefers-color-scheme: dark) {
+    .btn-listen, .btn-round { background: var(--wash); box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
+    .btn-round[aria-pressed="true"] { color: #fff; }
+  }
+
+  /* ---------- Brief ---------- */
+  .brief {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 62ch;
+  }
+  .brief p, details.deep p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 2 2;
+  }
+  .brief p { margin: 0 0 1em; }
+  .brief p:first-child {
+    font-size: 1.36rem;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+  .brief .speaking-now {
+    background: color-mix(in srgb, var(--field) 16%, transparent);
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--field) 16%, transparent);
+  }
+
+  /* ---------- Full summary ---------- */
+  details.deep {
+    margin: 36px 0 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  details.deep summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  details.deep summary::-webkit-details-marker { display: none; }
+  .label-text { display: flex; flex-direction: column; gap: 4px; }
+  .label-text .main { font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; }
+  .label-text .sub { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+  .chev {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--wash);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform .25s ease, background .15s ease;
+  }
+  .chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  details.deep summary:hover .chev { background: var(--line); }
+  details.deep[open] .chev { transform: rotate(180deg); }
+  .deep-body { padding: 4px 0 18px; max-width: 62ch; }
+  details.deep[open] .deep-body { animation: reveal .3s ease; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  details.deep h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 30px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  details.deep h3::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--field);
+    flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    details.deep h3::before { background: color-mix(in srgb, var(--field) 50%, #fff); }
+  }
+  details.deep h3:first-child { margin-top: 10px; }
+  details.deep p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.64;
+    color: var(--ink-2);
+    margin: 0 0 1em;
+  }
+
+  /* ---------- Source ---------- */
+  .source { margin: 32px 0 0; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta span:empty { display: none; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .links a:hover { background: var(--wash); }
+  .links a.primary { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+  .links a.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+  .links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  footer.colophon {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  footer.colophon p { margin: 0 0 4px; }
+  footer.colophon a { color: var(--ink-2); text-underline-offset: 3px; }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+  }
+  .tabbar a {
+    flex: 1;
+    max-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Mini player ---------- */
+  .player {
+    position: fixed;
+    left: 12px; right: 12px;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+    z-index: 19;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--field);
+    color: #fff;
+    border-radius: 18px;
+    padding: 10px 16px 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px -10px rgba(0,0,0,.45);
+    transform: translateY(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  }
+  body.is-playing .player { transform: none; opacity: 1; pointer-events: auto; }
+  .player button {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .player button svg { width: 14px; height: 14px; }
+  .player .p-text { flex: 1; min-width: 0; line-height: 1.25; }
+  .player .p-text b { display: block; font-size: 0.92rem; font-weight: 600; }
+  .player .p-text span { display: block; font-size: 0.8rem; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player .p-time { font-size: 0.82rem; opacity: .85; font-variant-numeric: tabular-nums; }
+  .player .p-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.18); }
+  .player .p-bar span { display: block; height: 100%; width: 0; background: #fff; transition: width .25s linear; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px);
+    transform: translate(-50%, 10px);
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  body.is-playing .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 90px); }
+
+  /* ---------- Larger screens ---------- */
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    .date { display: none; }
+    .cover { padding-bottom: 88px; }
+    .field-name { margin-top: 72px; }
+    .tabbar { display: none; }
+    body { padding-bottom: 56px; }
+    .player { bottom: 20px; }
+    .toast { bottom: 24px; }
+    body.is-playing .toast { bottom: 100px; }
+    .field-name::after { content: ', ' attr(data-date); }
+  }
+  @media (max-width: 520px) {
+    .brief { font-size: 1.14rem; }
+    .brief p:first-child { font-size: 1.24rem; line-height: 1.5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body data-field="hep">
+
+<header class="cover">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="wordmark" href="../">One Journal A Day</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../" data-tab="today">Today</a>
+        <a href="../archive/" data-tab="archive">Archive</a>
+        <a href="../favorites.html" data-tab="saved">Saved</a>
+      </nav>
+      <div class="date">Friday, December 4, 2026</div>
+    </div>
+    <div class="field-name" data-date="Friday, December 4, 2026">Gravity and high-energy theory</div>
+    <h1 class="paper-title">Interfaces in Long Range CFT$_1$</h1>
+    <div class="authors">Bastien Girault, Miguel F. Paulos</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="actions">
+    <button class="btn-listen listen-btn" id="listen-btn" type="button"
+            data-state="idle" aria-label="Listen to the brief">
+      <span class="disc">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+        <svg class="stop-icon" viewBox="0 0 24 24" aria-hidden="true" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+      </span>
+      <span class="txt">
+        <b class="listen-label">Listen to the brief</b>
+        <small id="listen-sub">Read aloud</small>
+      </span>
+    </button>
+    <button class="btn-round fav-btn" id="fav-btn" type="button"
+            aria-pressed="false" aria-label="Save" title="Save">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+    </button>
+  </div>
+
+  <article class="brief" id="brief">
+    <p>This research explores how to describe boundaries, called &quot;interfaces,&quot; within a specific type of theoretical physics model called a Conformal Field Theory (CFT) in two dimensions (CFT$_1$).  The core idea is to study how these interfaces, created by adding special terms to the theory along parts of the boundary, affect the system's behavior. They investigate how these interfaces change the &quot;scaling dimension,&quot; a measure of how properties of the system change with size, and a related quantity called the &quot;$g$-factor ratio.&quot;  The work also introduces efficient numerical methods and uses a powerful technique called &quot;bootstrap&quot; to find precise limits on these interface properties.  Understanding these interfaces could offer insights into how different physical systems can be smoothly joined together, potentially impacting areas like condensed matter physics or even the study of quantum gravity.</p>
+  </article>
+
+  <details class="deep">
+    <summary>
+      <span class="label-text">
+        <span class="main">Full summary</span>
+        <span class="sub" id="deep-sub">A section-by-section walkthrough of the paper</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+    </summary>
+    <div class="deep-body">
+      <h3>Background</h3><p>Imagine you're studying the fundamental building blocks of the universe and how they interact. Physicists often use mathematical frameworks called Conformal Field Theories (CFTs) to describe these interactions, especially at very high energies or in situations where scale doesn't matter (conformal symmetry). These theories can be thought of as living on a &quot;line&quot; (a 1-dimensional space). Now, what if you want to study what happens when you have a &quot;defect&quot; or a &quot;boundary&quot; within this line? This paper explores these &quot;interfaces&quot; within a specific type of 1-dimensional CFT that arises from a simpler theory in a curved space called Anti-de Sitter space (AdS$_2$). The core question is: what kind of interfaces can exist in these theories, what are their properties, and how can we precisely calculate them?</p>
+<h3>What they did</h3><p>The researchers started with a very simple theory: a single free scalar field in AdS$_2$. Think of this like a basic wave that doesn't interact with itself. They then introduced &quot;interfaces&quot; by changing the rules (boundary conditions) for this field along different parts of the edge of the AdS$_2$ space.</p><p>First, they looked at interfaces between two types of simple boundary conditions: Neumann and Dirichlet. These are like different ways a wave can behave at an edge. They calculated the &quot;scaling dimension&quot; of these interfaces, which tells you how their properties change with scale, and a related quantity called the &quot;g-factor ratio,&quot; which measures how the theory behaves on either side of the interface. They also developed an efficient way to calculate more complex interactions involving these interfaces.</p><p>Next, they moved to more complicated scenarios. They considered interfaces between a simple free field and &quot;long-range interacting theories.&quot; These are theories where particles can interact over large distances, like the long-range Ising model (a model related to magnetism). For these more complex interfaces, they used a technique called &quot;perturbation theory,&quot; which is like making small, controlled approximations to understand how things change from the simple free field case.</p><p>Finally, they employed a powerful technique called the &quot;conformal bootstrap.&quot; This is a method that uses the fundamental symmetries of CFTs to set up mathematical constraints. By looking at how different ways of calculating the same interaction must agree, they could derive strict limits on the properties of these interfaces, specifically on the g-factor ratio as a function of the interface's scaling dimension.</p>
+<h3>What they found</h3><p>The paper presents several key findings. For the simple Neumann/Dirichlet interfaces, they derived exact formulas for the interface's scaling dimension and the ratio of g-factors. They found that for the Neumann/Dirichlet interface, the scaling dimension is given by $\Delta_{N/D} = \frac{1}{16}(1 - 2\Delta)^2$, where $\Delta$ is related to the properties of the free field. They also developed a method to efficiently compute correlation functions involving multiple such interfaces.</p><p>When considering interfaces between free fields and long-range interacting theories like the long-range Ising model, they were able to compute interface dimensions and g-factors using perturbation theory. For example, they derived expressions for the scaling dimension of a Neumann/Long Range Ising interface to a certain order in their approximation.</p><p>Using the conformal bootstrap, they were able to derive tight numerical bounds on the g-factor ratio for both Neumann/Dirichlet and Neumann/Long Range Ising interfaces. For the Neumann/Dirichlet case, these bounds were found to be very close to the exact, non-perturbative results, especially near specific values of the parameters. For the Neumann/Long Range Ising interface, the bounds provided constraints, though they were less sharp due to the approximate nature of the long-range theory's properties.</p>
+<h3>Why it matters</h3><p>This research is important because it provides a deeper understanding of &quot;defects&quot; or &quot;interfaces&quot; in theoretical physics. These interfaces are not just mathematical curiosities; they can represent physical phenomena like domain walls in materials or boundaries in quantum field theories. By studying these interfaces in a controlled theoretical setting (CFTs in AdS$_2$), the researchers are developing tools and techniques that can be applied to more complex and realistic physical systems. The development of efficient computational methods and the application of the conformal bootstrap are significant advancements. The ability to derive tight bounds on quantities like the g-factor ratio, even for interacting theories, is crucial for testing and developing our understanding of fundamental physics. While the specific theories studied are abstract, the methods developed are general and contribute to the broader goal of understanding the landscape of possible quantum field theories and their properties.</p>
+    </div>
+  </details>
+
+  <section class="source" aria-label="Original paper">
+    <div class="meta">
+      <span class="arxiv-id">arXiv:2611.34705</span>
+      <span></span>
+      <span>Submitted 2026-11-25</span>
+    </div>
+    <div class="links">
+      <a class="primary" href="https://arxiv.org/pdf/2611.34705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2611.34705" target="_blank" rel="noopener">View on arXiv</a>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-04 05:21 UTC</span></p>
+    <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
+  </footer>
+
+</main>
+
+<div class="player" id="player" aria-hidden="true">
+  <button type="button" id="player-stop" aria-label="Stop">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+  </button>
+  <div class="p-text"><b>Playing the brief</b><span>Interfaces in Long Range CFT$_1$</span></div>
+  <div class="p-time" id="player-time"></div>
+  <div class="p-bar"><span id="player-bar"></span></div>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="../" data-tab="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Today</a>
+  <a href="../archive/" data-tab="archive">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</a>
+  <a href="../favorites.html" data-tab="saved">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Saved</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ====== Paper metadata (injected from template) ======
+  const PAPER = {
+    id:        "2611.34705",
+    title:     "Interfaces in Long Range CFT$_1$",
+    date:      "Friday, December 4, 2026",
+    publishedDate: "2026-11-25",
+    absUrl:    "https://arxiv.org/abs/2611.34705",
+    audioUrl:  "2026-12-04-2.mp3",
+    field:     "Gravity and high-energy theory",
+    fieldKey:  "hep",
+    pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
+  };
+
+  const FAV_KEY = 'dailyPaper.favorites.v1';
+
+  // ====== Toast helper ======
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  // ====== Favorites ======
+  function loadFavs() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }
+    catch { return []; }
+  }
+  function saveFavs(list) {
+    localStorage.setItem(FAV_KEY, JSON.stringify(list));
+  }
+  function isFavorited(id) {
+    return loadFavs().some(f => f.id === id);
+  }
+  function toggleFavorite() {
+    const favs = loadFavs();
+    const idx = favs.findIndex(f => f.id === PAPER.id);
+    if (idx >= 0) {
+      favs.splice(idx, 1);
+      saveFavs(favs);
+      favBtn.setAttribute('aria-pressed', 'false');
+      favBtn.setAttribute('aria-label', 'Save');
+      toast('Removed from Saved');
+    } else {
+      favs.unshift({
+        id: PAPER.id,
+        title: PAPER.title,
+        date: PAPER.date,
+        publishedDate: PAPER.publishedDate,
+        absUrl: PAPER.absUrl,
+        field: PAPER.field,
+        fieldKey: PAPER.fieldKey,
+        pageUrl: PAPER.pageUrl,
+        savedAt: new Date().toISOString()
+      });
+      saveFavs(favs);
+      favBtn.setAttribute('aria-pressed', 'true');
+      favBtn.setAttribute('aria-label', 'Remove from Saved');
+      toast('Saved');
+    }
+  }
+  const favBtn = document.getElementById('fav-btn');
+  if (isFavorited(PAPER.id)) {
+    favBtn.setAttribute('aria-pressed', 'true');
+    favBtn.setAttribute('aria-label', 'Remove from Saved');
+  }
+
+  // ====== Page chrome: active tab, cover colour, summary preview ======
+  const inArchive = /\/archive\//.test(location.pathname);
+  document.querySelectorAll('[data-tab]').forEach(a => {
+    if (a.dataset.tab === (inArchive ? 'archive' : 'today')) a.setAttribute('aria-current', 'page');
+  });
+  const dateEl = document.querySelector('.topbar .date');
+  const d = new Date(PAPER.date);
+  if (dateEl && !isNaN(d)) {
+    dateEl.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  const field = getComputedStyle(document.body).getPropertyValue('--field').trim();
+  if (field) document.getElementById('theme-color').setAttribute('content', field);
+
+  (function summaryPreview() {
+    const body = document.querySelector('.deep-body');
+    const sub = document.getElementById('deep-sub');
+    if (!body || !sub) return;
+    const heads = [...body.querySelectorAll('h3')].map(h => {
+      const t = h.textContent.trim().toLowerCase();
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    });
+    const words = body.textContent.trim().split(/\s+/).length;
+    const mins = Math.max(1, Math.round(words / 230));
+    if (heads.length > 1) {
+      const list = heads.length > 4 ? heads.slice(0, 3).join(', ') + ' and more'
+                 : heads.slice(0, -1).join(', ') + ' and ' + heads[heads.length - 1];
+      sub.textContent = list + '. ' + mins + ' min read.';
+    } else {
+      sub.textContent = mins + ' min read';
+    }
+  })();
+  favBtn.addEventListener('click', toggleFavorite);
+
+  // ====== Read-aloud ======
+  const listenBtn = document.getElementById('listen-btn');
+  const playIcon  = listenBtn.querySelector('.play-icon');
+  const stopIcon  = listenBtn.querySelector('.stop-icon');
+  const brief     = document.getElementById('brief');
+  const listenLabel = listenBtn.querySelector('.listen-label');
+  const listenSub   = document.getElementById('listen-sub');
+  const playerEl    = document.getElementById('player');
+  const playerBar   = document.getElementById('player-bar');
+  const playerTime  = document.getElementById('player-time');
+  document.getElementById('player-stop').addEventListener('click', () => listenBtn.click());
+  function fmt(t) {
+    if (!isFinite(t)) return '';
+    const m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  function setPlayingUI(playing) {
+    listenBtn.setAttribute('data-state', playing ? 'playing' : 'idle');
+    listenBtn.setAttribute('aria-label', playing ? 'Stop listening' : 'Listen to the brief');
+    playIcon.style.display = playing ? 'none' : '';
+    stopIcon.style.display = playing ? '' : 'none';
+    listenLabel.textContent = playing ? 'Stop listening' : 'Listen to the brief';
+    document.body.classList.toggle('is-playing', playing);
+    playerEl.setAttribute('aria-hidden', playing ? 'false' : 'true');
+    if (!playing) { playerBar.style.width = '0'; }
+  }
+
+  // ====== MP3 playback (primary path: pre-rendered edge-tts audio) ======
+  if (PAPER.audioUrl) {
+    const audio = new Audio(PAPER.audioUrl);
+    audio.preload = 'metadata';
+    let mp3Working = true;
+
+    audio.addEventListener('loadedmetadata', () => {
+      if (isFinite(audio.duration)) {
+        const mins = Math.max(1, Math.round(audio.duration / 60));
+        listenSub.textContent = mins + ' min, read by Ava';
+        playerTime.textContent = fmt(audio.duration);
+      }
+    });
+    audio.addEventListener('timeupdate', () => {
+      if (!audio.duration) return;
+      playerBar.style.width = (100 * audio.currentTime / audio.duration) + '%';
+      playerTime.textContent = fmt(audio.duration - audio.currentTime);
+    });
+    audio.addEventListener('play',  () => setPlayingUI(true));
+    audio.addEventListener('pause', () => setPlayingUI(false));
+    audio.addEventListener('ended', () => setPlayingUI(false));
+    audio.addEventListener('error', () => {
+      // 404 / decode error / etc. — fall back to browser TTS by failing closed.
+      mp3Working = false;
+      console.warn('MP3 audio unavailable, falling back to browser TTS');
+      setPlayingUI(false);
+      wireBrowserTTS();
+    });
+
+    listenBtn.addEventListener('click', () => {
+      if (!mp3Working) return;   // fallback path will have replaced this handler
+      if (audio.paused) {
+        audio.play().catch(err => {
+          console.warn('MP3 play failed:', err);
+          mp3Working = false;
+          wireBrowserTTS();
+        });
+      } else {
+        audio.pause();
+        audio.currentTime = 0;
+      }
+    });
+
+    // Stop on navigation away
+    window.addEventListener('beforeunload', () => audio.pause());
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && !audio.paused) audio.pause();
+    });
+
+    return;   // MP3 path is wired; skip browser TTS setup entirely
+  }
+
+  // ====== Browser TTS fallback ======
+  wireBrowserTTS();
+
+  function wireBrowserTTS() {
+    // Bail gracefully on unsupported browsers
+    if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+      listenBtn.disabled = true;
+      listenBtn.title = 'Speech not supported in this browser';
+      listenBtn.style.opacity = '0.4';
+      return;
+    }
+    listenSub.textContent = 'Read by your device';
+    setupBrowserTTS();
+  }
+
+  function setupBrowserTTS() {
+
+  // Pick the most natural-sounding English voice available
+  function pickVoice() {
+    const voices = window.speechSynthesis.getVoices();
+    if (!voices.length) return null;
+    // Prefer English voices, and rank by quality hints in the name
+    const en = voices.filter(v => /^en[-_]/i.test(v.lang) || v.lang === 'en');
+    const ranked = en.sort((a, b) => score(b) - score(a));
+    return ranked[0] || voices[0];
+
+    function score(v) {
+      const n = v.name.toLowerCase();
+      let s = 0;
+      // High-quality neural voices on various platforms
+      if (n.includes('natural') || n.includes('neural') || n.includes('premium')) s += 40;
+      if (n.includes('enhanced') || n.includes('online')) s += 20;
+      // Known good voice names
+      if (/(samantha|ava|allison|joanna|kate|serena|tessa|moira|fiona|nicky)/.test(n)) s += 30;
+      if (/(google|microsoft)/.test(n)) s += 10;
+      // Penalize low-quality fallbacks
+      if (n.includes('compact') || n.includes('eloquence')) s -= 20;
+      if (v.localService === false) s += 5;
+      // Prefer en-US/en-GB over rarer English variants
+      if (v.lang === 'en-US' || v.lang === 'en-GB') s += 5;
+      return s;
+    }
+  }
+
+  // Some browsers populate voices asynchronously
+  let cachedVoice = null;
+  function ensureVoice(cb) {
+    cachedVoice = pickVoice();
+    if (cachedVoice) return cb();
+    speechSynthesis.onvoiceschanged = () => {
+      cachedVoice = pickVoice();
+      cb();
+    };
+  }
+
+  // Split brief into sentence-sized chunks while keeping references to the
+  // original DOM nodes so we can highlight the current sentence.
+  function buildSentenceQueue() {
+    const queue = [];
+    brief.querySelectorAll('p').forEach(p => {
+      const text = p.textContent.trim();
+      if (!text) return;
+      // Sentence split: keep the terminator, avoid splitting common abbreviations
+      const parts = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
+      // Wrap each sentence in its own span inside the paragraph so we can
+      // highlight one at a time without disturbing layout.
+      p.innerHTML = '';
+      parts.forEach((s, i) => {
+        const span = document.createElement('span');
+        span.className = 'sentence';
+        span.textContent = s;
+        p.appendChild(span);
+        if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
+        queue.push({ text: s.trim(), node: span });
+      });
+    });
+    return queue;
+  }
+
+  let queue = null;          // Built lazily on first play
+  let currentIndex = 0;
+  let isPlaying = false;
+  let currentUtter = null;
+
+  function setTTSPlaying(playing) {
+    isPlaying = playing;
+    setPlayingUI(playing);
+  }
+
+  function clearHighlight() {
+    brief.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+  }
+
+  function speakNext() {
+    if (!isPlaying || currentIndex >= queue.length) {
+      stopReading();
+      return;
+    }
+    const item = queue[currentIndex];
+    clearHighlight();
+    item.node.classList.add('speaking-now');
+    item.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+    const u = new SpeechSynthesisUtterance(item.text);
+    if (cachedVoice) u.voice = cachedVoice;
+    u.lang = (cachedVoice && cachedVoice.lang) || 'en-US';
+    u.rate = 0.95;   // very slightly slower than default — easier to follow
+    u.pitch = 1.0;
+    u.volume = 1.0;
+    u.onend = () => {
+      currentIndex++;
+      speakNext();
+    };
+    u.onerror = (e) => {
+      // Common case: user navigated away or hit stop. Just clean up.
+      stopReading();
+    };
+    currentUtter = u;
+    window.speechSynthesis.speak(u);
+  }
+
+  function startReading() {
+    if (!queue) queue = buildSentenceQueue();
+    if (!queue.length) { toast('Nothing to read'); return; }
+    currentIndex = 0;
+    setTTSPlaying(true);
+    ensureVoice(() => {
+      // Some browsers (Chrome) cut off after ~15s; nudge with pause/resume.
+      window.speechSynthesis.cancel();
+      speakNext();
+      keepAlive();
+    });
+  }
+
+  function stopReading() {
+    setTTSPlaying(false);
+    window.speechSynthesis.cancel();
+    clearHighlight();
+    currentUtter = null;
+    if (keepAliveTimer) { clearInterval(keepAliveTimer); keepAliveTimer = null; }
+  }
+
+  // Chrome workaround: speechSynthesis can pause silently after ~15 seconds.
+  // Periodically pause + resume to keep it talking.
+  let keepAliveTimer = null;
+  function keepAlive() {
+    keepAliveTimer = setInterval(() => {
+      if (!isPlaying) return;
+      if (window.speechSynthesis.speaking && !window.speechSynthesis.paused) {
+        window.speechSynthesis.pause();
+        window.speechSynthesis.resume();
+      }
+    }, 10000);
+  }
+
+  listenBtn.addEventListener('click', () => {
+    if (isPlaying) stopReading();
+    else startReading();
+  });
+
+  // Stop reading if user navigates away
+  window.addEventListener('beforeunload', stopReading);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && isPlaying) stopReading();
+  });
+
+  } // end setupBrowserTTS
+
+})();
+</script>
+</body>
+</html>

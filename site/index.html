@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>An algebraic quantization of gravity from the null cone — One Journal A Day by Abhijeet</title>
+<title>Interfaces in Long Range CFT$_1$ — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -187,6 +187,12 @@
     line-height: 1.62;
     color: var(--ink);
     max-width: 62ch;
+  }
+  .brief p, details.deep p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 2 2;
   }
   .brief p { margin: 0 0 1em; }
   .brief p:first-child {
@@ -411,6 +417,10 @@
     body.is-playing .toast { bottom: 100px; }
     .field-name::after { content: ', ' attr(data-date); }
   }
+  @media (max-width: 520px) {
+    .brief { font-size: 1.14rem; }
+    .brief p:first-child { font-size: 1.24rem; line-height: 1.5; }
+  }
   @media (prefers-reduced-motion: reduce) {
     *, *::before, *::after { animation: none !important; transition: none !important; }
   }
@@ -430,8 +440,8 @@
       <div class="date">Friday, December 4, 2026</div>
     </div>
     <div class="field-name" data-date="Friday, December 4, 2026">Gravity and high-energy theory</div>
-    <h1 class="paper-title">An algebraic quantization of gravity from the null cone</h1>
-    <div class="authors">Venkatesa Chandrasekaran</div>
+    <h1 class="paper-title">Interfaces in Long Range CFT$_1$</h1>
+    <div class="authors">Bastien Girault, Miguel F. Paulos</div>
   </div>
 </header>
 
@@ -456,7 +466,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research offers a novel way to quantize gravity, the theory describing gravity and spacetime, without relying on a pre-existing background spacetime.  The core idea involves solving the equations of gravity on specific geometric structures called null cones, which are like expanding light cones, to define a &quot;reduced phase space.&quot; This space then allows for the construction of a quantum theory of gravity where observables, quantities that can be measured, form a well-defined algebra.  This approach leads to a non-perturbative, meaning not an approximation, quantum description of gravity and even reproduces known results for black hole entropy.  This work is interesting because it provides a potential path towards a quantum theory of gravity that might unify gravity with other fundamental forces, a major goal in physics.</p>
+    <p>This research explores how to describe boundaries, called &quot;interfaces,&quot; within a specific type of theoretical physics model called a Conformal Field Theory (CFT) in two dimensions (CFT$_1$).  The core idea is to study how these interfaces, created by adding special terms to the theory along parts of the boundary, affect the system's behavior. They investigate how these interfaces change the &quot;scaling dimension,&quot; a measure of how properties of the system change with size, and a related quantity called the &quot;$g$-factor ratio.&quot;  The work also introduces efficient numerical methods and uses a powerful technique called &quot;bootstrap&quot; to find precise limits on these interface properties.  Understanding these interfaces could offer insights into how different physical systems can be smoothly joined together, potentially impacting areas like condensed matter physics or even the study of quantum gravity.</p>
   </article>
 
   <details class="deep">
@@ -468,28 +478,27 @@
       <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
     <div class="deep-body">
-      <p>Here's an explainer of the research paper, broken down into the requested sections:</p>
-<h3>Background</h3><p>— The fundamental challenge this research tackles is how to describe gravity, as described by Einstein's General Relativity, in a way that works at the smallest, quantum scales. Current theories of gravity are excellent at describing large-scale phenomena like planets and galaxies, but they break down when we try to apply them to the extreme conditions found inside black holes or at the very beginning of the universe. A key issue is &quot;background independence&quot; – meaning the theory shouldn't rely on a pre-existing, fixed stage (spacetime) on which events happen. Instead, spacetime itself should be a dynamic, quantum entity. This work aims to build a quantum theory of gravity that is inherently background-independent and can handle these extreme scenarios, potentially resolving long-standing problems like the infinities that arise in perturbative quantum gravity calculations.</p>
-<h3>What they did</h3><p>— This research proposes a novel approach to quantizing gravity by focusing on the geometry of &quot;null cones.&quot; Imagine a flash of light expanding outwards from a point. This expanding light front traces out a null cone. The researchers start with a formulation of gravity that uses &quot;first-order gravity,&quot; which involves describing spacetime using not just the metric (which tells us distances and times) but also a related quantity called the &quot;spin connection&quot; (which describes how to parallel transport vectors). They then focus on the &quot;constraints&quot; of gravity – essentially, the rules that the gravitational field must obey. By solving these constraints on intersecting null cones within a specific region of spacetime (a &quot;bulk subregion&quot;), they derive a &quot;reduced phase space.&quot; This phase space represents the fundamental degrees of freedom of gravity in that region. They then &quot;promote&quot; the classical relationships (Poisson brackets) between these degrees of freedom to quantum relationships (commutation relations), forming an &quot;algebra of observables.&quot; This algebra defines the fundamental quantities that can be measured in their theory. Using this algebra, they construct a non-perturbative &quot;Hilbert space,&quot; which is the mathematical space where all possible quantum states of gravity reside. They then develop a &quot;Lorentzian path integral&quot; – a way to calculate the probability of transitions between different gravitational states. This path integral is constructed such that sums over intermediate states converge absolutely, avoiding certain divergences.</p>
-<h3>What they found</h3><p>— The research reports several significant findings. Firstly, they demonstrate that their method of quantizing gravity leads to a finite result for graviton pair creation and annihilation on a null cone, even in the presence of potentially problematic logarithmic divergences that appear in traditional perturbative expansions. This suggests their approach tames these infinities. A crucial result is showing that a macroscopic &quot;causal diamond&quot; (a region of spacetime defined by the intersection of two null cones) with a given maximum size has a finite-dimensional Hilbert space. This is a powerful statement about the discreteness of quantum gravity at a macroscopic level. Furthermore, they derive the Bekenstein-Hawking entropy for &quot;marginally trapped surfaces&quot; (which are related to black hole horizons) and calculate its logarithmic correction for large Schwarzschild black holes, recovering a known result from Euclidean methods at &quot;one loop&quot; (a specific level of approximation). Finally, they show that the semiclassical Einstein equations, which describe gravity at scales where quantum effects are negligible but still present, can be derived as a low-energy limit of their theory.</p>
-<h3>Why it matters</h3><p>— This work offers a concrete, non-perturbative framework for quantum gravity that is background-independent and uses null surfaces as its fundamental building blocks. This is a significant departure from many existing approaches and offers a new perspective on how to quantize gravity. The ability to obtain finite results where perturbative methods yield divergences, particularly in the context of graviton interactions, is a major step forward. The finding of a finite-dimensional Hilbert space for macroscopic regions is particularly intriguing, suggesting a fundamental discreteness to spacetime at larger scales than previously thought possible. Moreover, the successful derivation of black hole entropy and its corrections, along with the semiclassical Einstein equations, provides strong evidence for the physical relevance and consistency of their algebraic quantization scheme. This research could pave the way for a more complete understanding of quantum gravity, black hole physics, and the very nature of spacetime.</p>
+      <h3>Background</h3><p>Imagine you're studying the fundamental building blocks of the universe and how they interact. Physicists often use mathematical frameworks called Conformal Field Theories (CFTs) to describe these interactions, especially at very high energies or in situations where scale doesn't matter (conformal symmetry). These theories can be thought of as living on a &quot;line&quot; (a 1-dimensional space). Now, what if you want to study what happens when you have a &quot;defect&quot; or a &quot;boundary&quot; within this line? This paper explores these &quot;interfaces&quot; within a specific type of 1-dimensional CFT that arises from a simpler theory in a curved space called Anti-de Sitter space (AdS$_2$). The core question is: what kind of interfaces can exist in these theories, what are their properties, and how can we precisely calculate them?</p>
+<h3>What they did</h3><p>The researchers started with a very simple theory: a single free scalar field in AdS$_2$. Think of this like a basic wave that doesn't interact with itself. They then introduced &quot;interfaces&quot; by changing the rules (boundary conditions) for this field along different parts of the edge of the AdS$_2$ space.</p><p>First, they looked at interfaces between two types of simple boundary conditions: Neumann and Dirichlet. These are like different ways a wave can behave at an edge. They calculated the &quot;scaling dimension&quot; of these interfaces, which tells you how their properties change with scale, and a related quantity called the &quot;g-factor ratio,&quot; which measures how the theory behaves on either side of the interface. They also developed an efficient way to calculate more complex interactions involving these interfaces.</p><p>Next, they moved to more complicated scenarios. They considered interfaces between a simple free field and &quot;long-range interacting theories.&quot; These are theories where particles can interact over large distances, like the long-range Ising model (a model related to magnetism). For these more complex interfaces, they used a technique called &quot;perturbation theory,&quot; which is like making small, controlled approximations to understand how things change from the simple free field case.</p><p>Finally, they employed a powerful technique called the &quot;conformal bootstrap.&quot; This is a method that uses the fundamental symmetries of CFTs to set up mathematical constraints. By looking at how different ways of calculating the same interaction must agree, they could derive strict limits on the properties of these interfaces, specifically on the g-factor ratio as a function of the interface's scaling dimension.</p>
+<h3>What they found</h3><p>The paper presents several key findings. For the simple Neumann/Dirichlet interfaces, they derived exact formulas for the interface's scaling dimension and the ratio of g-factors. They found that for the Neumann/Dirichlet interface, the scaling dimension is given by $\Delta_{N/D} = \frac{1}{16}(1 - 2\Delta)^2$, where $\Delta$ is related to the properties of the free field. They also developed a method to efficiently compute correlation functions involving multiple such interfaces.</p><p>When considering interfaces between free fields and long-range interacting theories like the long-range Ising model, they were able to compute interface dimensions and g-factors using perturbation theory. For example, they derived expressions for the scaling dimension of a Neumann/Long Range Ising interface to a certain order in their approximation.</p><p>Using the conformal bootstrap, they were able to derive tight numerical bounds on the g-factor ratio for both Neumann/Dirichlet and Neumann/Long Range Ising interfaces. For the Neumann/Dirichlet case, these bounds were found to be very close to the exact, non-perturbative results, especially near specific values of the parameters. For the Neumann/Long Range Ising interface, the bounds provided constraints, though they were less sharp due to the approximate nature of the long-range theory's properties.</p>
+<h3>Why it matters</h3><p>This research is important because it provides a deeper understanding of &quot;defects&quot; or &quot;interfaces&quot; in theoretical physics. These interfaces are not just mathematical curiosities; they can represent physical phenomena like domain walls in materials or boundaries in quantum field theories. By studying these interfaces in a controlled theoretical setting (CFTs in AdS$_2$), the researchers are developing tools and techniques that can be applied to more complex and realistic physical systems. The development of efficient computational methods and the application of the conformal bootstrap are significant advancements. The ability to derive tight bounds on quantities like the g-factor ratio, even for interacting theories, is crucial for testing and developing our understanding of fundamental physics. While the specific theories studied are abstract, the methods developed are general and contribute to the broader goal of understanding the landscape of possible quantum field theories and their properties.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2611.34924</span>
+      <span class="arxiv-id">arXiv:2611.34705</span>
       <span></span>
       <span>Submitted 2026-11-25</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2611.34924" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2611.34924" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2611.34705" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2611.34705" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-04 05:10 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-04 05:21 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -499,7 +508,7 @@
   <button type="button" id="player-stop" aria-label="Stop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b>Playing the brief</b><span>An algebraic quantization of gravity from the null cone</span></div>
+  <div class="p-text"><b>Playing the brief</b><span>Interfaces in Long Range CFT$_1$</span></div>
   <div class="p-time" id="player-time"></div>
   <div class="p-bar"><span id="player-bar"></span></div>
 </div>
@@ -521,11 +530,11 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2611.34924",
-    title:     "An algebraic quantization of gravity from the null cone",
+    id:        "2611.34705",
+    title:     "Interfaces in Long Range CFT$_1$",
     date:      "Friday, December 4, 2026",
     publishedDate: "2026-11-25",
-    absUrl:    "https://arxiv.org/abs/2611.34924",
+    absUrl:    "https://arxiv.org/abs/2611.34705",
     audioUrl:  "today.mp3",
     field:     "Gravity and high-energy theory",
     fieldKey:  "hep",
