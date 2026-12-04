@@ -244,6 +244,45 @@
   details.deep summary:hover .chev { background: var(--line); }
   details.deep[open] .chev { transform: rotate(180deg); }
   .deep-body { padding: 4px 0 18px; max-width: 62ch; }
+
+  /* Summary audio controls (shown when the summary is open) */
+  .sum-audio { display: flex; flex-wrap: wrap; gap: 10px; padding: 2px 0 8px; }
+  .sum-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 52px; padding: 8px 18px 8px 8px;
+    border-radius: 26px; border: 1px solid var(--line);
+    background: var(--canvas); color: var(--ink);
+    font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .sum-btn:hover { background: var(--wash); }
+  .sum-btn:active { transform: scale(.97); }
+  .sum-btn[hidden] { display: none; }
+  .sum-btn .ico {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; background: var(--wash); color: var(--ink);
+  }
+  .sum-btn .ico svg { width: 14px; height: 14px; }
+  .sum-btn .ico svg.line { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sum-btn .t { display: flex; flex-direction: column; line-height: 1.2; }
+  .sum-btn .t b { font-weight: 600; font-size: .95rem; }
+  .sum-btn .t small { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .sum-btn.ava { border-color: transparent; background: var(--field); color: #fff; }
+  .sum-btn.ava:hover { background: color-mix(in srgb, var(--field) 88%, #000); }
+  .sum-btn.ava .ico { background: rgba(255,255,255,.18); color: #fff; }
+  .sum-btn.ava .t small { color: rgba(255,255,255,.8); }
+  .sum-btn[data-state="playing"] .ico { background: var(--field); color: #fff; }
+  .sum-btn.ava[data-state="playing"] .ico { background: #fff; color: var(--field); }
+  .sum-btn .stop { display: none; }
+  .sum-btn[data-state="playing"] .play { display: none; }
+  .sum-btn[data-state="playing"] .stop { display: block; }
+  .sum-note { flex-basis: 100%; margin: 2px 0 0; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+  .sum-note[hidden] { display: none; }
+  details.deep .deep-body .speaking-now {
+    background: color-mix(in srgb, var(--field) 10%, transparent);
+    box-shadow: -12px 0 0 color-mix(in srgb, var(--field) 10%, transparent), 12px 0 0 color-mix(in srgb, var(--field) 10%, transparent);
+    border-radius: 4px;
+  }
   details.deep[open] .deep-body { animation: reveal .3s ease; }
   @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
   details.deep h3 {
@@ -483,6 +522,27 @@
       </span>
       <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
     </summary>
+    <div class="sum-audio" id="sum-audio">
+      <button type="button" class="sum-btn" id="sum-tts" data-state="idle">
+        <span class="ico">
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+          <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+        </span>
+        <span class="t"><b>Listen now</b><small>Your device's voice</small></span>
+      </button>
+      <button type="button" class="sum-btn ava" id="sum-mp3" data-state="idle" hidden>
+        <span class="ico">
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+          <svg class="stop" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
+        </span>
+        <span class="t"><b>Play Ava's reading</b><small id="sum-mp3-sub">Natural voice</small></span>
+      </button>
+      <a class="sum-btn" id="sum-request" href="#" target="_blank" rel="noopener" hidden>
+        <span class="ico"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span>
+        <span class="t"><b>Make audio</b><small>Ava's voice, ready in about 5 min</small></span>
+      </a>
+      <p class="sum-note" id="sum-note" hidden></p>
+    </div>
     <div class="deep-body">
       <h3>Background</h3><p>Cosmologists are trying to understand the universe's expansion and how structures like galaxies and galaxy clusters formed over time. One way to do this is by studying &quot;weak gravitational lensing.&quot; This is where the gravity of massive objects, like dark matter, bends the light from distant galaxies, subtly distorting their shapes. By analyzing these distortions across millions of galaxies, scientists can map out the distribution of matter and constrain fundamental cosmological parameters. A key parameter is $S_8$, which tells us about the amplitude of matter fluctuations in the universe. However, measurements of $S_8$ from weak lensing surveys have consistently been a bit lower than expected based on observations of the early universe (like the Cosmic Microwave Background, or CMB). This &quot;S8 tension&quot; could point to unknown errors in the weak lensing measurements or perhaps new physics beyond our current understanding. A major source of uncertainty in weak lensing is accurately knowing the distances to the galaxies being lensed, which is crucial for interpreting the distortion.</p>
 <h3>What they did</h3><p>This research re-examines data from the Hyper Suprime-Cam (HSC) Year 3 weak lensing survey. The core of their work is improving the accuracy of the &quot;redshift distributions&quot; for the galaxies in the survey. Think of redshift as a proxy for distance: the more a galaxy's light is stretched to longer, redder wavelengths, the farther away it is. To get these redshift distributions right, they used a new method called &quot;clustering redshifts.&quot; This method leverages extensive spectroscopic data from the Dark Energy Spectroscopic Instrument (DESI). Spectroscopic data provides very precise redshift measurements for a large number of galaxies. By looking at how the HSC galaxies (whose distances are estimated photometrically, i.e., from their colors) cluster spatially with the DESI galaxies (whose distances are measured spectroscopically), they can much more accurately determine the true redshift distribution of the HSC galaxies. They then used these improved redshift distributions to re-analyze the HSC weak lensing data, both by re-running the full analysis and by &quot;importance sampling&quot; (a statistical technique to efficiently re-evaluate results from previous analyses).</p>
@@ -514,7 +574,7 @@
   <button type="button" id="player-stop" aria-label="Stop">
     <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b>Playing the brief</b><span>Cosmic Shear constraints from HSC Year 3 with clustering calibration of the tomographic redshift distributions from DESI</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Cosmic Shear constraints from HSC Year 3 with clustering calibration of the tomographic redshift distributions from DESI</span></div>
   <div class="p-time" id="player-time"></div>
   <div class="p-bar"><span id="player-bar"></span></div>
 </div>
@@ -626,7 +686,7 @@
     });
   }
   // Read-aloud needs the original text, so keep it before drawing the maths.
-  document.querySelectorAll('#brief p').forEach(p => { p.dataset.src = p.textContent; });
+  document.querySelectorAll('#brief p, .deep-body p, .deep-body h3').forEach(p => { p.dataset.src = p.textContent; });
   function texToSpeech(t) {
     return t.replace(/\$\$?|\\\(|\\\)|\\\[|\\\]/g, '')
             .replace(/\\(?:mathrm|mathbf|mathcal|text|operatorname)\{([^}]*)\}/g, '$1')
@@ -674,22 +734,239 @@
   })();
   favBtn.addEventListener('click', toggleFavorite);
 
-  // ====== Read-aloud ======
+  // ====== Mini player (shared by the brief and the full summary) ======
+  // Only one thing plays at a time: whoever starts claims the player, and
+  // the previous owner is stopped.
+  const playerEl    = document.getElementById('player');
+  const playerBar   = document.getElementById('player-bar');
+  const playerTime  = document.getElementById('player-time');
+  const playerLabel = document.getElementById('player-label');
+  let activeStop = null;
+  document.getElementById('player-stop').addEventListener('click', () => { if (activeStop) activeStop(); });
+  function fmt(t) {
+    if (!isFinite(t)) return '';
+    const m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+  const player = {
+    claim(label, stopFn) {
+      if (activeStop && activeStop !== stopFn) {
+        const prev = activeStop;
+        activeStop = null;
+        prev();
+      }
+      activeStop = stopFn;
+      playerLabel.textContent = label;
+      playerBar.style.width = '0';
+      playerTime.textContent = '';
+      document.body.classList.add('is-playing');
+      playerEl.setAttribute('aria-hidden', 'false');
+    },
+    release(stopFn) {
+      if (activeStop !== stopFn) return;
+      activeStop = null;
+      document.body.classList.remove('is-playing');
+      playerEl.setAttribute('aria-hidden', 'true');
+      playerBar.style.width = '0';
+    },
+    progress(stopFn, fraction, timeText) {
+      if (activeStop !== stopFn) return;
+      playerBar.style.width = (100 * fraction) + '%';
+      if (timeText != null) playerTime.textContent = timeText;
+    },
+  };
+
+  // ====== Full summary audio ======
+  // "Listen now" reads the summary with the phone's own voice, straight away.
+  // "Make audio" opens a GitHub issue; a workflow then voices the summary with
+  // Ava and saves it as audio/summary-<id>.mp3, which this page looks for.
+  (function summaryAudio() {
+    const REPO = 'bow-pow/daily-paper';
+    const deepBody = document.querySelector('.deep-body');
+    const ttsBtn   = document.getElementById('sum-tts');
+    const mp3Btn   = document.getElementById('sum-mp3');
+    const mp3Sub   = document.getElementById('sum-mp3-sub');
+    const reqLink  = document.getElementById('sum-request');
+    const note     = document.getElementById('sum-note');
+    if (!deepBody || !ttsBtn) return;
+
+    const safeId = String(PAPER.id).replace(/[^A-Za-z0-9.\-]/g, '_');
+    const mp3Url = '../audio/summary-' + safeId + '.mp3';
+    const REQ_KEY = 'dailyPaper.audioRequested.' + PAPER.id;
+
+    function setState(btn, playing) { btn.dataset.state = playing ? 'playing' : 'idle'; }
+    function showNote(text) { note.textContent = text; note.hidden = !text; }
+
+    // ---- Phone voice ----
+    const synth = window.speechSynthesis;
+    if (!synth || typeof SpeechSynthesisUtterance === 'undefined') {
+      ttsBtn.hidden = true;
+    }
+    let ttsQueue = [], ttsIndex = 0, ttsUtter = null, ttsTimer = null;
+
+    function pickVoice() {
+      const voices = synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+      const score = v => {
+        const n = v.name.toLowerCase();
+        let s = 0;
+        if (/natural|neural|premium/.test(n)) s += 40;
+        if (/enhanced|online/.test(n)) s += 20;
+        if (/(samantha|ava|allison|joanna|kate|serena|tessa|moira|fiona)/.test(n)) s += 30;
+        if (/(google|microsoft)/.test(n)) s += 10;
+        if (v.lang === 'en-US' || v.lang === 'en-GB') s += 5;
+        return s;
+      };
+      return voices.sort((a, b) => score(b) - score(a))[0] || null;
+    }
+    function buildQueue() {
+      const q = [];
+      deepBody.querySelectorAll('h3, p').forEach(el => {
+        let text = (el.dataset.src || el.textContent).trim();
+        if (!text) return;
+        if (el.tagName === 'H3') {
+          text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+          if (!/[.!?]$/.test(text)) text += '.';
+        }
+        // Speak sentence by sentence: Chrome cuts long utterances short.
+        (text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text])
+          .forEach(s => q.push({ text: texToSpeech(s), node: el }));
+      });
+      return q;
+    }
+    function clearTtsHighlight() {
+      deepBody.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+    }
+    function stopTts() {
+      ttsUtter = null;
+      synth.cancel();
+      clearInterval(ttsTimer);
+      clearTtsHighlight();
+      setState(ttsBtn, false);
+      player.release(stopTts);
+    }
+    function speakNext() {
+      if (ttsIndex >= ttsQueue.length) { stopTts(); return; }
+      const item = ttsQueue[ttsIndex];
+      if (!item.node.classList.contains('speaking-now')) {
+        clearTtsHighlight();
+        item.node.classList.add('speaking-now');
+        item.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      player.progress(stopTts, ttsIndex / ttsQueue.length, null);
+      const u = new SpeechSynthesisUtterance(item.text);
+      const v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+      u.rate = 0.95;
+      u.onend = () => { if (ttsUtter !== u) return; ttsIndex++; speakNext(); };
+      u.onerror = () => { if (ttsUtter !== u) return; stopTts(); };
+      ttsUtter = u;
+      synth.speak(u);
+    }
+    ttsBtn.addEventListener('click', () => {
+      if (ttsBtn.dataset.state === 'playing') { stopTts(); return; }
+      ttsQueue = buildQueue();
+      if (!ttsQueue.length) { toast('Nothing to read'); return; }
+      player.claim('Reading the full summary', stopTts);
+      synth.cancel();
+      ttsIndex = 0;
+      setState(ttsBtn, true);
+      speakNext();
+      // Chrome can go quiet after ~15s; a pause/resume nudge keeps it going.
+      ttsTimer = setInterval(() => {
+        if (synth.speaking && !synth.paused) { synth.pause(); synth.resume(); }
+      }, 10000);
+    });
+
+    // ---- Ava's reading (MP3, made on request) ----
+    let audio = null;
+    function stopMp3() {
+      if (audio && !audio.paused) { audio.pause(); audio.currentTime = 0; }
+      setState(mp3Btn, false);
+      player.release(stopMp3);
+    }
+    function showMp3() {
+      reqLink.hidden = true;
+      showNote('');
+      try { localStorage.removeItem(REQ_KEY); } catch (e) {}
+      if (audio) return;
+      audio = new Audio(mp3Url);
+      audio.preload = 'metadata';
+      mp3Btn.hidden = false;
+      audio.addEventListener('loadedmetadata', () => {
+        if (isFinite(audio.duration)) mp3Sub.textContent = Math.max(1, Math.round(audio.duration / 60)) + ' min, read by Ava';
+      });
+      audio.addEventListener('timeupdate', () => {
+        if (audio.duration) player.progress(stopMp3, audio.currentTime / audio.duration, fmt(audio.duration - audio.currentTime));
+      });
+      audio.addEventListener('ended', stopMp3);
+      audio.addEventListener('error', () => { stopMp3(); toast("Couldn't load the audio"); });
+      mp3Btn.addEventListener('click', () => {
+        if (mp3Btn.dataset.state === 'playing') { stopMp3(); return; }
+        player.claim('Playing the full summary', stopMp3);
+        setState(mp3Btn, true);
+        audio.play().catch(() => { stopMp3(); toast("Couldn't play the audio"); });
+      });
+      document.addEventListener('visibilitychange', () => { if (document.hidden && audio && !audio.paused) audio.pause(); });
+    }
+
+    // ---- Request flow ----
+    const title = (document.querySelector('h1.paper-title') || {}).textContent || '';
+    reqLink.href = 'https://github.com/' + REPO + '/issues/new?title=' +
+      encodeURIComponent('Audio: ' + PAPER.id) + '&body=' +
+      encodeURIComponent('Make full-summary audio for "' + title.trim() + '".\n\n' +
+        'Page: ' + location.href + '\n\n' +
+        'Tap "Create" (or "Submit new issue") and the audio is usually ready in about 5 minutes. ' +
+        'This issue closes itself when it is done.');
+    reqLink.addEventListener('click', () => {
+      try { localStorage.setItem(REQ_KEY, String(Date.now())); } catch (e) {}
+      showRequested();
+      startPolling();
+    });
+    function requestedAt() {
+      try { return parseInt(localStorage.getItem(REQ_KEY) || '0', 10); } catch (e) { return 0; }
+    }
+    function showRequested() {
+      reqLink.hidden = true;
+      showNote("Audio requested. Once you've created the issue on GitHub, it's usually ready in about 5 minutes and will appear here.");
+    }
+
+    async function hasMp3() {
+      try {
+        const r = await fetch(mp3Url, { method: 'HEAD', cache: 'no-store' });
+        return r.ok;
+      } catch (e) { return false; }
+    }
+    let pollTimer = null;
+    function startPolling() {
+      clearInterval(pollTimer);
+      const started = Date.now();
+      pollTimer = setInterval(async () => {
+        if (document.hidden) return;
+        if (await hasMp3()) { clearInterval(pollTimer); showMp3(); toast("Ava's reading is ready"); return; }
+        if (Date.now() - started > 20 * 60 * 1000) {
+          clearInterval(pollTimer);
+          reqLink.hidden = false;
+          showNote("Still not ready. Check that the issue was created on GitHub, or try again.");
+        }
+      }, 30000);
+    }
+
+    (async () => {
+      if (await hasMp3()) { showMp3(); return; }
+      const t = requestedAt();
+      if (t && Date.now() - t < 30 * 60 * 1000) { showRequested(); startPolling(); }
+      else reqLink.hidden = false;
+    })();
+  })();
+
+  // ====== Read-aloud (the brief) ======
   const listenBtn = document.getElementById('listen-btn');
   const playIcon  = listenBtn.querySelector('.play-icon');
   const stopIcon  = listenBtn.querySelector('.stop-icon');
   const brief     = document.getElementById('brief');
   const listenLabel = listenBtn.querySelector('.listen-label');
   const listenSub   = document.getElementById('listen-sub');
-  const playerEl    = document.getElementById('player');
-  const playerBar   = document.getElementById('player-bar');
-  const playerTime  = document.getElementById('player-time');
-  document.getElementById('player-stop').addEventListener('click', () => listenBtn.click());
-  function fmt(t) {
-    if (!isFinite(t)) return '';
-    const m = Math.floor(t / 60), s = Math.floor(t % 60);
-    return m + ':' + String(s).padStart(2, '0');
-  }
+  const stopBrief = () => { if (listenBtn.dataset.state === 'playing') listenBtn.click(); };
 
   function setPlayingUI(playing) {
     listenBtn.setAttribute('data-state', playing ? 'playing' : 'idle');
@@ -697,9 +974,8 @@
     playIcon.style.display = playing ? 'none' : '';
     stopIcon.style.display = playing ? '' : 'none';
     listenLabel.textContent = playing ? 'Stop listening' : 'Listen to the brief';
-    document.body.classList.toggle('is-playing', playing);
-    playerEl.setAttribute('aria-hidden', playing ? 'false' : 'true');
-    if (!playing) { playerBar.style.width = '0'; }
+    if (playing) player.claim('Playing the brief', stopBrief);
+    else player.release(stopBrief);
   }
 
   // ====== MP3 playback (primary path: pre-rendered edge-tts audio) ======
@@ -712,13 +988,11 @@
       if (isFinite(audio.duration)) {
         const mins = Math.max(1, Math.round(audio.duration / 60));
         listenSub.textContent = mins + ' min, read by Ava';
-        playerTime.textContent = fmt(audio.duration);
       }
     });
     audio.addEventListener('timeupdate', () => {
       if (!audio.duration) return;
-      playerBar.style.width = (100 * audio.currentTime / audio.duration) + '%';
-      playerTime.textContent = fmt(audio.duration - audio.currentTime);
+      player.progress(stopBrief, audio.currentTime / audio.duration, fmt(audio.duration - audio.currentTime));
     });
     audio.addEventListener('play',  () => setPlayingUI(true));
     audio.addEventListener('pause', () => setPlayingUI(false));
@@ -865,11 +1139,13 @@
     u.pitch = 1.0;
     u.volume = 1.0;
     u.onend = () => {
+      if (currentUtter !== u) return;   // stale: reading was stopped
       currentIndex++;
       speakNext();
     };
     u.onerror = (e) => {
       // Common case: user navigated away or hit stop. Just clean up.
+      if (currentUtter !== u) return;
       stopReading();
     };
     currentUtter = u;
