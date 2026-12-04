@@ -3,7 +3,7 @@
 // online; the last copy is kept so the app still opens offline.
 // Fonts: cache first, since they never change.
 
-const CACHE = "ojad-v1";
+const CACHE = "ojad-v2";
 const PRECACHE = [
   "./",
   "./favorites.html",
