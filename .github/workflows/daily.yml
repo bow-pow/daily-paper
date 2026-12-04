@@ -37,6 +37,11 @@ jobs:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python scripts/build.py
 
+      # Redraw past pages with the current template, so a design change in
+      # scripts/template.html reaches every archived page, not just new ones.
+      - name: Re-render past pages
+        run: python scripts/restyle_existing.py
+
       - name: Rebuild archive index
         run: python scripts/build_archive_index.py
 
