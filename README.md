@@ -25,6 +25,11 @@ that topic, scores every candidate by citation impact via Semantic Scholar,
 filters out papers I've already been shown, and picks the highest-rated one
 that's new to me.
 
+Brand-new papers have no citations yet, so twice a month (on the 1st and
+15th) the site picks a fresh one instead: it pulls that day's topic from the
+last 30 days of arXiv and asks Gemini to choose the strongest paper. To try
+this on another day, run the build with `FORCE_RECENT=1`.
+
 Then it asks Google Gemini to write two summaries — a 150-word brief for the
 landing page, and a deeper section-by-section explainer based on the full PDF —
 and generates an MP3 narration using Microsoft's Ava neural voice via edge-tts.
