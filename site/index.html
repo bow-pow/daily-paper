@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Explicit Control Barrier Function-based Safety Filters and their Resource-Aware Computation — One Journal A Day by Abhijeet</title>
+<title>Estimating Detector Error Models on Google's Willow — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="applied">
+<body data-field="quantum">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Saturday, December 5, 2026</div>
+      <div class="date">Sunday, December 6, 2026</div>
     </div>
-    <div class="field-name" data-date="Saturday, December 5, 2026">Applied mathematics</div>
-    <h1 class="paper-title">Explicit Control Barrier Function-based Safety Filters and their Resource-Aware Computation</h1>
-    <div class="authors">Pol Mestres, Shima Sadat Mousavi, Pio Ong, Lizhi Yang, Ersin Das, Joel W. Burdick et al.</div>
+    <div class="field-name" data-date="Sunday, December 6, 2026">Quantum and condensed matter</div>
+    <h1 class="paper-title">Estimating Detector Error Models on Google's Willow</h1>
+    <div class="authors">Kregg Elliot Arms, Martin James McHugh, Joseph Edward Nyhan, William Frederick Reus, James Loudon Ulrich</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research presents a way to make safety systems for robots and other automated machines run much faster.</p><p>The core idea is to replace a complex calculation, usually solved by a &quot;quadratic program&quot; (a type of mathematical optimization problem), with simpler, pre-calculated formulas. These formulas are specific to different &quot;regions&quot; of how the machine is behaving. By figuring out which region the machine is in, the system can instantly apply the correct, fast formula instead of solving the complex problem every time. This makes the safety system much more efficient, especially when quick decisions are needed.</p><p>This is interesting because it could allow for safer and more responsive control of everything from drones to self-driving cars, enabling them to operate reliably in complex and fast-changing environments without sacrificing speed.</p>
+    <p>This research develops a new method to understand and fix errors in quantum computers.</p><p>The core idea is to analyze the &quot;syndromes&quot; – patterns of errors detected by a quantum computer – to build a detailed model of how its detectors are faulty. This model, called a Detector Error Model (DEM), helps pinpoint specific types of errors without needing to run complex decoding algorithms first. The researchers show these DEMs can accurately describe errors on Google's quantum chips and even reveal surprising issues like errors spreading across the entire chip.</p><p>Understanding these detector errors is crucial for building reliable quantum computers, as it directly impacts how accurately we can perform quantum calculations.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,49 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Many real-world systems, from robots to airplanes, need to operate safely. This means keeping their internal states within predefined limits. For example, a drone shouldn't fly too high or too fast, and a robot arm shouldn't collide with anything. A common way to ensure this safety is by using a &quot;safety filter.&quot; This filter takes a planned control action from a primary controller (which might be unsafe on its own) and slightly adjusts it to guarantee the system stays safe. The challenge is that these safety filters, when implemented using a standard mathematical technique called Control Barrier Functions (CBFs), often require solving a complex optimization problem at every single moment the system needs a new control command. This is too slow for many high-frequency applications like aerospace control or training advanced AI agents.</p>
-<h3>What they did</h3><p>This research tackles the problem of making these CBF-based safety filters computationally efficient. Instead of solving a complex optimization problem every time, they found a way to derive a direct, &quot;closed-form&quot; mathematical formula for the safe control action. This formula isn't a single expression for all situations, however. They realized that the state of the system (its current condition) can be divided into different &quot;regions.&quot; Within each region, a specific, simpler formula applies. Think of it like having different recipes for different ingredients.</p><p>To make this practical, they developed a &quot;resource-aware&quot; implementation. This means the system doesn't constantly re-evaluate which region it's in. Instead, it uses the current formula and only checks if it needs to switch to a new formula (i.e., enter a new region) when it suspects a change is imminent. This is inspired by &quot;event-triggered control,&quot; where actions are taken only when necessary, but here the focus is on reducing computation, not communication. They also provide simple tests to determine if the system has moved into a new region, avoiding the need to solve the full optimization problem.</p>
-<h3>What they found</h3><p>The core finding is that the optimal safe control action, which is usually found by solving a Quadratic Program (QP), can be expressed as an explicit formula within specific regions of the system's state space. These regions are defined by which safety constraints are &quot;active&quot; (meaning they are precisely met by the control action). For linear systems with affine (linear-like) safety constraints, the controller becomes piecewise affine, meaning it's a linear function within each region.</p><p>They demonstrated that their resource-aware implementation significantly reduces the computational burden. In an aerospace example, their method only needed to call the computationally expensive &quot;region detection&quot; function 8 times out of 3000 sampling times, leading to a 6.74 times speedup compared to using a standard QP solver for quadrotor navigation. For reinforcement learning training, their approach allowed for more complex safety filters with multiple constraints, which would be computationally prohibitive with standard QP solvers. They also showed that their explicit method can be faster than QP solvers when the control problem has a high-dimensional control input and a small number of safety constraints.</p>
-<h3>Why it matters</h3><p>This work is important because it makes advanced safety guarantees, like those provided by CBFs, practical for a much wider range of applications. By replacing computationally expensive online optimization with explicit formulas and a smart switching mechanism, they enable safety-critical systems to operate at higher frequencies and with fewer computational resources. This is crucial for applications like autonomous vehicles, advanced robotics, and even ensuring AI agents behave safely during learning. The limitation is that deriving these explicit formulas can still be complex, and the effectiveness of the resource-aware approach depends on how often the system switches between regions. However, the presented method offers a significant step towards making robust safety a standard feature in high-performance control systems.</p>
+      <h3>Background</h3><p>Quantum computers are incredibly powerful, but they are also very fragile. Even tiny disturbances can cause errors in the delicate quantum computations. To combat this, scientists use &quot;quantum error correction&quot; (QEC). QEC involves repeatedly measuring certain properties of the quantum system (called &quot;syndromes&quot;) to detect and correct errors. The challenge is that these syndrome measurements themselves can be noisy, and understanding the exact nature of these errors is crucial for building better quantum computers. This research tackles the problem of figuring out precisely what kinds of errors are happening in a quantum computer's measurement system, based on the syndrome data it produces.</p>
+<h3>What they did</h3><p>The core of this work is about developing and applying methods to build &quot;Detector Error Models&quot; (DEMs). Think of a DEM as a detailed map of all the possible ways errors can occur in the syndrome measurement process. This map has two key parts:
+1.</p>
+<h3>Structure</h3><p>: What combinations of measurement outcomes (syndromes) are affected by a specific type of error. These error types are called &quot;excitations,&quot; and they can flip the outcome of one or more detectors (a detector is essentially a check on the parity, or even/oddness, of measurement outcomes).
+2.</p>
+<h3>Parameters (Rates)</h3><p>: How likely each type of excitation (error) is to happen.</p><p>The researchers consolidated existing theoretical ideas about DEMs and created new algorithms to learn these models directly from syndrome data. Crucially, their methods *don't* need to know how to &quot;decode&quot; the syndromes (i.e., how to correct the errors) to build the DEM. They developed two main types of algorithms:
+*</p>
+<h3>Rate Estimation</h3><p>: If you already know the structure of possible errors (which detectors an error flips), these algorithms figure out the probability (rate) of each error.
+*</p>
+<h3>Structure Learning</h3><p>: If you don't know the error structure, these algorithms try to discover both the types of errors and their rates.</p><p>They tested these algorithms first on simulated data where they knew the true error model, and then applied them to real data from Google's 72- and 105-qubit quantum processors. They also explored different ways to use the estimated DEMs, comparing DEMs learned directly from syndromes with those optimized to improve the overall performance of quantum error correction.</p>
+<h3>What they found</h3><p>The researchers found several key things:</p><p>*</p>
+<h3>DEMs can be accurately learned</h3><p>: Their algorithms could successfully reconstruct known DEMs from simulated syndrome data, with accuracy limited only by the amount of data available.
+*</p>
+<h3>Direct DEM estimation vs. performance-optimized DEMs</h3><p>: When they estimated DEMs directly from syndromes, these models agreed better with *new, unseen* syndrome data. However, DEMs that were specifically trained to optimize the performance of error correction (even if they didn't perfectly match the raw syndrome statistics) were better when used as &quot;priors&quot; for error-correcting decoders. This suggests a trade-off between physical fidelity and logical performance optimization.
+*</p>
+<h3>Tracking errors over time</h3><p>: By estimating DEMs at different points during a quantum error correction experiment, they could track how errors changed globally and locally, suggesting these DEMs could be used for real-time monitoring of quantum hardware.
+*</p>
+<h3>Discovering long-range correlations</h3><p>: On Google's 105-qubit chip, they found evidence of errors that affected detectors far apart. Their analysis strongly suggested these were due to correlated measurement errors, rather than single, high-weight (affecting many qubits) errors.
+*</p>
+<h3>Limitations of DEMs</h3><p>: They identified two types of anomalies in the syndrome data that standard DEMs *could not* fully explain: correlated flipping of adjacent detectors over many rounds, and signatures consistent with unexpected radiation events.</p>
+<h3>Why it matters</h3><p>This research provides powerful new tools for understanding and characterizing the errors that plague quantum computers. By developing methods to learn detailed &quot;maps&quot; of these errors directly from experimental data, scientists can gain unprecedented insight into the physical processes causing errors. This is crucial for:</p><p>*</p>
+<h3>Improving quantum hardware</h3><p>: Identifying specific error sources allows engineers to target them for improvement. For instance, discovering long-range correlations can guide efforts to better shield or connect qubits.
+*</p>
+<h3>Developing better error correction</h3><p>: A more accurate understanding of errors leads to more effective error correction strategies and decoders.
+*</p>
+<h3>Building trust in quantum computers</h3><p>: Being able to precisely characterize and understand errors is a vital step towards building reliable and fault-tolerant quantum computers.</p><p>While DEMs can't capture *all* possible error phenomena (as the paper highlights with the radiation events and correlated detector flips), they are a significant step forward. They offer a way to feed experimental observations back into the design and understanding of quantum systems, creating a more iterative and scientific approach to building better quantum computers. For a non-specialist, the takeaway is that researchers are developing sophisticated ways to &quot;listen&quot; to the subtle signals of errors in quantum computers, and this detailed listening is key to making them work better.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2512.10118</span>
+      <span class="arxiv-id">arXiv:2512.10814</span>
       <span></span>
-      <span>Submitted 2025-12-10</span>
+      <span>Submitted 2025-12-11</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2512.10118" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2512.10118" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2512.10814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2512.10814" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-05 16:01 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-06 16:03 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +608,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Explicit Control Barrier Function-based Safety Filters and their Resource-Aware Computation</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Estimating Detector Error Models on Google's Willow</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +633,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2512.10118",
-    title:     "Explicit Control Barrier Function-based Safety Filters and their Resource-Aware Computation",
-    date:      "Saturday, December 5, 2026",
-    publishedDate: "2025-12-10",
-    absUrl:    "https://arxiv.org/abs/2512.10118",
+    id:        "2512.10814",
+    title:     "Estimating Detector Error Models on Google's Willow",
+    date:      "Sunday, December 6, 2026",
+    publishedDate: "2025-12-11",
+    absUrl:    "https://arxiv.org/abs/2512.10814",
     audioUrl:  "today.mp3",
-    field:     "Applied mathematics",
-    fieldKey:  "applied",
+    field:     "Quantum and condensed matter",
+    fieldKey:  "quantum",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
