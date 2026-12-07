@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Estimating Detector Error Models on Google's Willow — One Journal A Day by Abhijeet</title>
+<title>Fluid Simulation on Neural Flow Maps — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="quantum">
+<body data-field="physics">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Sunday, December 6, 2026</div>
+      <div class="date">Monday, December 7, 2026</div>
     </div>
-    <div class="field-name" data-date="Sunday, December 6, 2026">Quantum and condensed matter</div>
-    <h1 class="paper-title">Estimating Detector Error Models on Google's Willow</h1>
-    <div class="authors">Kregg Elliot Arms, Martin James McHugh, Joseph Edward Nyhan, William Frederick Reus, James Loudon Ulrich</div>
+    <div class="field-name" data-date="Monday, December 7, 2026">Physics</div>
+    <h1 class="paper-title">Fluid Simulation on Neural Flow Maps</h1>
+    <div class="authors">Yitong Deng, Hong-Xing Yu, Diyang Zhang, Jiajun Wu, Bo Zhu</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research develops a new method to understand and fix errors in quantum computers.</p><p>The core idea is to analyze the &quot;syndromes&quot; – patterns of errors detected by a quantum computer – to build a detailed model of how its detectors are faulty. This model, called a Detector Error Model (DEM), helps pinpoint specific types of errors without needing to run complex decoding algorithms first. The researchers show these DEMs can accurately describe errors on Google's quantum chips and even reveal surprising issues like errors spreading across the entire chip.</p><p>Understanding these detector errors is crucial for building reliable quantum computers, as it directly impacts how accurately we can perform quantum calculations.</p>
+    <p>This research introduces a new way to simulate how fluids move, like water or air, using a blend of advanced computer techniques.</p><p>The core idea is to represent the fluid's motion not as a grid of points, but as a compact mathematical function learned by a neural network. This &quot;Neural Flow Map&quot; can efficiently store and recall the fluid's velocity (its speed and direction) over long periods and across different scales, thanks to a clever &quot;Spatially Sparse Neural Field&quot; that combines small neural networks with multi-resolution grids. By calculating how the fluid flows forward and backward in time, and how it stretches or compresses (its Jacobian), the simulation achieves remarkable accuracy, especially in capturing complex swirling patterns called vortices.</p><p>This breakthrough could lead to more realistic and efficient computer graphics for movies and games, or better predictive models for weather and ocean currents.</p>
   </article>
 
   <details class="deep">
@@ -555,49 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Quantum computers are incredibly powerful, but they are also very fragile. Even tiny disturbances can cause errors in the delicate quantum computations. To combat this, scientists use &quot;quantum error correction&quot; (QEC). QEC involves repeatedly measuring certain properties of the quantum system (called &quot;syndromes&quot;) to detect and correct errors. The challenge is that these syndrome measurements themselves can be noisy, and understanding the exact nature of these errors is crucial for building better quantum computers. This research tackles the problem of figuring out precisely what kinds of errors are happening in a quantum computer's measurement system, based on the syndrome data it produces.</p>
-<h3>What they did</h3><p>The core of this work is about developing and applying methods to build &quot;Detector Error Models&quot; (DEMs). Think of a DEM as a detailed map of all the possible ways errors can occur in the syndrome measurement process. This map has two key parts:
-1.</p>
-<h3>Structure</h3><p>: What combinations of measurement outcomes (syndromes) are affected by a specific type of error. These error types are called &quot;excitations,&quot; and they can flip the outcome of one or more detectors (a detector is essentially a check on the parity, or even/oddness, of measurement outcomes).
-2.</p>
-<h3>Parameters (Rates)</h3><p>: How likely each type of excitation (error) is to happen.</p><p>The researchers consolidated existing theoretical ideas about DEMs and created new algorithms to learn these models directly from syndrome data. Crucially, their methods *don't* need to know how to &quot;decode&quot; the syndromes (i.e., how to correct the errors) to build the DEM. They developed two main types of algorithms:
-*</p>
-<h3>Rate Estimation</h3><p>: If you already know the structure of possible errors (which detectors an error flips), these algorithms figure out the probability (rate) of each error.
-*</p>
-<h3>Structure Learning</h3><p>: If you don't know the error structure, these algorithms try to discover both the types of errors and their rates.</p><p>They tested these algorithms first on simulated data where they knew the true error model, and then applied them to real data from Google's 72- and 105-qubit quantum processors. They also explored different ways to use the estimated DEMs, comparing DEMs learned directly from syndromes with those optimized to improve the overall performance of quantum error correction.</p>
-<h3>What they found</h3><p>The researchers found several key things:</p><p>*</p>
-<h3>DEMs can be accurately learned</h3><p>: Their algorithms could successfully reconstruct known DEMs from simulated syndrome data, with accuracy limited only by the amount of data available.
-*</p>
-<h3>Direct DEM estimation vs. performance-optimized DEMs</h3><p>: When they estimated DEMs directly from syndromes, these models agreed better with *new, unseen* syndrome data. However, DEMs that were specifically trained to optimize the performance of error correction (even if they didn't perfectly match the raw syndrome statistics) were better when used as &quot;priors&quot; for error-correcting decoders. This suggests a trade-off between physical fidelity and logical performance optimization.
-*</p>
-<h3>Tracking errors over time</h3><p>: By estimating DEMs at different points during a quantum error correction experiment, they could track how errors changed globally and locally, suggesting these DEMs could be used for real-time monitoring of quantum hardware.
-*</p>
-<h3>Discovering long-range correlations</h3><p>: On Google's 105-qubit chip, they found evidence of errors that affected detectors far apart. Their analysis strongly suggested these were due to correlated measurement errors, rather than single, high-weight (affecting many qubits) errors.
-*</p>
-<h3>Limitations of DEMs</h3><p>: They identified two types of anomalies in the syndrome data that standard DEMs *could not* fully explain: correlated flipping of adjacent detectors over many rounds, and signatures consistent with unexpected radiation events.</p>
-<h3>Why it matters</h3><p>This research provides powerful new tools for understanding and characterizing the errors that plague quantum computers. By developing methods to learn detailed &quot;maps&quot; of these errors directly from experimental data, scientists can gain unprecedented insight into the physical processes causing errors. This is crucial for:</p><p>*</p>
-<h3>Improving quantum hardware</h3><p>: Identifying specific error sources allows engineers to target them for improvement. For instance, discovering long-range correlations can guide efforts to better shield or connect qubits.
-*</p>
-<h3>Developing better error correction</h3><p>: A more accurate understanding of errors leads to more effective error correction strategies and decoders.
-*</p>
-<h3>Building trust in quantum computers</h3><p>: Being able to precisely characterize and understand errors is a vital step towards building reliable and fault-tolerant quantum computers.</p><p>While DEMs can't capture *all* possible error phenomena (as the paper highlights with the radiation events and correlated detector flips), they are a significant step forward. They offer a way to feed experimental observations back into the design and understanding of quantum systems, creating a more iterative and scientific approach to building better quantum computers. For a non-specialist, the takeaway is that researchers are developing sophisticated ways to &quot;listen&quot; to the subtle signals of errors in quantum computers, and this detailed listening is key to making them work better.</p>
+      <h3>Background</h3><p>Fluid simulation, like predicting how ink spreads in water or how smoke rises, is crucial for everything from movie special effects to scientific research. A major challenge in fluid simulation is accurately capturing how the fluid moves over long periods. Traditional methods often struggle with this, either becoming computationally too expensive or losing detail and becoming &quot;blurry&quot; over time. This paper aims to create a new way to simulate fluids that is both highly accurate for long-term behavior and efficient in its use of computer memory.</p>
+<h3>What they did</h3><p>This research introduces &quot;Neural Flow Maps&quot; (NFM), a new simulation method that combines two key ideas: implicit neural representations (INRs) and flow maps. INRs are a modern way to represent complex data, like a fluid's velocity, not by storing individual points, but by training a small neural network to describe the entire field continuously. This makes them very memory-efficient. Flow maps, on the other hand, are a theoretical tool in fluid dynamics that track the exact path of every tiny piece of fluid over time. By combining these, NFM can represent and track fluid motion accurately over long durations without the usual memory or detail loss problems.</p><p>A core innovation is a hybrid INR called &quot;Spatially Sparse Neural Fields&quot; (SSNF). SSNF uses a multi-layered grid structure combined with small neural networks. This structure efficiently stores the fluid's velocity at different spatial resolutions and across time. The &quot;spatially sparse&quot; aspect means it only uses memory where the fluid is complex and changing rapidly, making it much more efficient than storing information everywhere.</p><p>With this SSNF representation, NFM computes &quot;bidirectional flow maps.&quot; This means it tracks not only where a fluid particle will go in the future (forward map) but also where it came from in the past (backward map). Crucially, it does this in a &quot;mechanistically symmetric&quot; way, meaning it uses the same accurate calculation method for both forward and backward tracking. This symmetry is vital for preventing errors that accumulate in traditional methods. The paper shows that this symmetric approach significantly improves accuracy compared to previous flow map methods.</p>
+<h3>What they found</h3><p>The SSNF representation proved to be highly effective. In fitting spatiotemporal velocity fields, it achieved significantly lower errors than existing methods like Instant NGP, K-Planes, and SIREN. For example, in 3D, SSNF reduced the average Root Mean Squared Error (RMSE) by 73.5% compared to the best benchmark (INGP) and 87.3% compared to the worst (SIREN). It did this while using competitive amounts of memory and training time.</p><p>When used for fluid simulation, NFM demonstrated state-of-the-art performance. It showed remarkable accuracy in preserving intricate vortical structures, such as those seen in leapfrogging vortices, colliding vortices, and vortex reconnections. The paper highlights a specific experiment where their bidirectional marching method satisfied key mathematical properties of flow maps with errors up to 5 orders of magnitude smaller than previous methods. This led to simulations with better energy conservation, visual complexity, and adherence to experimental observations. For instance, in a steady point vortex test, their method had an error of 1.904E-06, whereas a previous method had an error of 0.3581.</p>
+<h3>Why it matters</h3><p>This work presents a significant advancement in fluid simulation by successfully integrating modern neural network techniques with established fluid dynamics theory. By overcoming the memory and accuracy limitations of traditional flow map methods, Neural Flow Maps can produce highly detailed and physically accurate simulations of inviscid fluids over long periods. This has direct implications for visual effects in movies and games, where realistic fluid behavior is essential. Furthermore, it opens new avenues for scientific research, enabling more precise simulations of phenomena like turbulence, blood flow, or atmospheric dynamics, where capturing fine details and long-term evolution is critical. While the method is currently slower than real-time simulation techniques, its focus on quality and accuracy makes it ideal for offline rendering and scientific analysis. The paper effectively reformulates a long-standing simulation problem into a machine learning challenge, leveraging recent breakthroughs in neural representations to achieve unprecedented fidelity.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2512.10814</span>
+      <span class="arxiv-id">arXiv:2312.14635</span>
       <span></span>
-      <span>Submitted 2025-12-11</span>
+      <span>Submitted 2023-12-22</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2512.10814" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2512.10814" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2312.14635" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2312.14635" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-06 16:03 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-07 20:24 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -608,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Estimating Detector Error Models on Google's Willow</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Fluid Simulation on Neural Flow Maps</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -633,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2512.10814",
-    title:     "Estimating Detector Error Models on Google's Willow",
-    date:      "Sunday, December 6, 2026",
-    publishedDate: "2025-12-11",
-    absUrl:    "https://arxiv.org/abs/2512.10814",
+    id:        "2312.14635",
+    title:     "Fluid Simulation on Neural Flow Maps",
+    date:      "Monday, December 7, 2026",
+    publishedDate: "2023-12-22",
+    absUrl:    "https://arxiv.org/abs/2312.14635",
     audioUrl:  "today.mp3",
-    field:     "Quantum and condensed matter",
-    fieldKey:  "quantum",
+    field:     "Physics",
+    fieldKey:  "physics",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 

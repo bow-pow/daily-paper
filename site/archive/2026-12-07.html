@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="manifest" href="../manifest.webmanifest">
+<meta name="theme-color" content="#2b2f36" id="theme-color">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" type="image/png" href="../icon-192.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('../sw.js', { scope: '../' });</script>
+<title>Fluid Simulation on Neural Flow Maps — One Journal A Day by Abhijeet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+<style>
+  .katex { font-size: 1.04em; }
+  h1.paper-title .katex { font-size: 0.95em; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  :root {
+    --canvas: #ffffff;
+    --ink:    #15171c;
+    --ink-2:  #464b55;
+    --muted:  #6b707b;
+    --line:   #e4e6ea;
+    --wash:   #f3f4f6;
+    --field:  #2b2f36;
+    --sans:  'Instrument Sans', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --serif: 'Newsreader', 'Iowan Old Style', Georgia, serif;
+    --tabbar-h: 64px;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --canvas: #111316;
+      --ink:    #e8eaed;
+      --ink-2:  #b6bbc4;
+      --muted:  #8b909a;
+      --line:   #262a30;
+      --wash:   #1b1e23;
+    }
+  }
+  /* One colour per research field: the page's cover */
+  body[data-field="physics"] { --field: #2340b8; }
+  body[data-field="astro"]   { --field: #1c2452; }
+  body[data-field="math"]    { --field: #0b6a50; }
+  body[data-field="ai"]      { --field: #7a2a6e; }
+  body[data-field="hep"]     { --field: #1f5460; }
+  body[data-field="applied"] { --field: #675710; }
+  body[data-field="quantum"] { --field: #4b2c8c; }
+  body[data-field="condmat"] { --field: #44505c; }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    font-family: var(--sans);
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+    padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 24px);
+  }
+  a { color: inherit; }
+  :focus-visible { outline: 2px solid var(--field); outline-offset: 3px; border-radius: 6px; }
+  .wrap { max-width: 680px; margin: 0 auto; padding: 0 22px; }
+
+  /* ---------- Cover ---------- */
+  .cover {
+    background: var(--field);
+    color: #fff;
+    padding: calc(env(safe-area-inset-top) + 16px) 0 76px;
+  }
+  .cover a:focus-visible { outline-color: #fff; }
+  .topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 40px;
+  }
+  .wordmark {
+    white-space: nowrap;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    text-decoration: none;
+  }
+  .topnav { display: none; gap: 4px; }
+  .topnav a {
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 999px;
+    color: rgba(255,255,255,.78);
+  }
+  .topnav a:hover { color: #fff; background: rgba(255,255,255,.12); }
+  .topnav a[aria-current="page"] { color: #fff; background: rgba(255,255,255,.16); }
+  .date {
+    white-space: nowrap;
+    font-size: 0.9rem;
+    color: rgba(255,255,255,.78);
+    font-variant-numeric: tabular-nums;
+  }
+  .field-name {
+    margin-top: 48px;
+    font-size: 1rem;
+    font-weight: 500;
+    color: rgba(255,255,255,.82);
+  }
+  h1.paper-title {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-stretch: 94%;
+    font-size: clamp(2rem, 7.4vw, 3.3rem);
+    line-height: 1.05;
+    letter-spacing: -0.028em;
+    margin: 10px 0 20px;
+    text-wrap: balance;
+  }
+  .authors {
+    font-size: 0.98rem;
+    line-height: 1.45;
+    color: rgba(255,255,255,.82);
+  }
+
+  /* ---------- Actions (overlap the cover edge) ---------- */
+  .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: -30px;
+    margin-bottom: 36px;
+  }
+  .btn-listen, .btn-round {
+    height: 60px;
+    border: 0;
+    background: var(--canvas);
+    color: var(--ink);
+    border-radius: 30px;
+    box-shadow: 0 1px 0 var(--line), 0 10px 30px -8px rgba(10, 14, 30, .28);
+    cursor: pointer;
+    font-family: var(--sans);
+    display: inline-flex;
+    align-items: center;
+    transition: transform .12s ease;
+  }
+  .btn-listen:active, .btn-round:active { transform: scale(.97); }
+  .btn-listen {
+    flex: 1;
+    max-width: 320px;
+    gap: 14px;
+    padding: 0 22px 0 8px;
+    text-align: left;
+  }
+  .btn-listen .disc {
+    width: 44px; height: 44px;
+    border-radius: 50%;
+    background: var(--field);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .btn-listen .disc svg { width: 16px; height: 16px; }
+  .btn-listen .play-icon { margin-left: 2px; }
+  .btn-listen .pause-icon { display: none; }
+  .btn-listen[data-state="playing"] .play-icon { display: none; }
+  .btn-listen[data-state="playing"] .pause-icon { display: block; }
+  .btn-listen .txt { display: flex; flex-direction: column; line-height: 1.2; }
+  .btn-listen .txt b { font-weight: 600; font-size: 1rem; }
+  .btn-listen .txt small { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .btn-round {
+    width: 60px;
+    justify-content: center;
+    color: var(--ink-2);
+  }
+  .btn-round svg {
+    width: 22px; height: 22px;
+    fill: none; stroke: currentColor; stroke-width: 1.7;
+    stroke-linejoin: round;
+  }
+  .btn-round[aria-pressed="true"] { color: var(--field); }
+  .btn-round[aria-pressed="true"] svg { fill: currentColor; }
+  @media (prefers-color-scheme: dark) {
+    .btn-listen, .btn-round { background: var(--wash); box-shadow: 0 10px 30px -8px rgba(0,0,0,.6); }
+    .btn-round[aria-pressed="true"] { color: #fff; }
+  }
+
+  /* ---------- Brief ---------- */
+  .brief {
+    font-family: var(--serif);
+    font-size: 1.2rem;
+    line-height: 1.62;
+    color: var(--ink);
+    max-width: 62ch;
+  }
+  .brief p, details.deep p {
+    text-align: justify;
+    -webkit-hyphens: auto;
+    hyphens: auto;
+    hyphenate-limit-chars: 6 2 2;
+  }
+  .brief p { margin: 0 0 1em; }
+  .brief p:first-child {
+    font-size: 1.36rem;
+    line-height: 1.45;
+    letter-spacing: -0.005em;
+  }
+  .brief .speaking-now {
+    background: color-mix(in srgb, var(--field) 16%, transparent);
+    border-radius: 3px;
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--field) 16%, transparent);
+  }
+
+  /* ---------- Full summary ---------- */
+  details.deep {
+    margin: 36px 0 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+  }
+  details.deep summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 22px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  details.deep summary::-webkit-details-marker { display: none; }
+  .label-text { display: flex; flex-direction: column; gap: 4px; }
+  .label-text .main { font-weight: 600; font-size: 1.12rem; letter-spacing: -0.01em; }
+  .label-text .sub { color: var(--muted); font-size: 0.92rem; line-height: 1.4; }
+  .chev {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    background: var(--wash);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    transition: transform .25s ease, background .15s ease;
+  }
+  .chev svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+  details.deep summary:hover .chev { background: var(--line); }
+  details.deep[open] .chev { transform: rotate(180deg); }
+  .deep-body { padding: 4px 0 18px; max-width: 62ch; }
+
+  /* Summary audio controls (shown when the summary is open) */
+  .sum-audio { display: flex; flex-wrap: wrap; gap: 10px; padding: 2px 0 8px; }
+  .sum-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    min-height: 52px; padding: 8px 18px 8px 8px;
+    border-radius: 26px; border: 1px solid var(--line);
+    background: var(--canvas); color: var(--ink);
+    font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .12s ease;
+  }
+  .sum-btn:hover { background: var(--wash); }
+  .sum-btn:active { transform: scale(.97); }
+  .sum-btn[hidden] { display: none; }
+  .sum-btn .ico {
+    width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+    display: grid; place-items: center; background: var(--wash); color: var(--ink);
+  }
+  .sum-btn .ico svg { width: 14px; height: 14px; }
+  .sum-btn .ico svg.line { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .sum-btn .t { display: flex; flex-direction: column; line-height: 1.2; }
+  .sum-btn .t b { font-weight: 600; font-size: .95rem; }
+  .sum-btn .t small { font-size: .8rem; color: var(--muted); margin-top: 2px; }
+  .sum-btn.ava { border-color: transparent; background: var(--field); color: #fff; }
+  .sum-btn.ava:hover { background: color-mix(in srgb, var(--field) 88%, #000); }
+  .sum-btn.ava .ico { background: rgba(255,255,255,.18); color: #fff; }
+  .sum-btn.ava .t small { color: rgba(255,255,255,.8); }
+  .sum-btn[data-state="playing"] .ico { background: var(--field); color: #fff; }
+  .sum-btn.ava[data-state="playing"] .ico { background: #fff; color: var(--field); }
+  .sum-btn .pause { display: none; }
+  .sum-btn[data-state="playing"] .play { display: none; }
+  .sum-btn[data-state="playing"] .pause { display: block; }
+  .sum-btn[data-state="paused"] .ico { background: var(--field); color: #fff; }
+  .sum-btn.ava[data-state="paused"] .ico { background: #fff; color: var(--field); }
+  .sum-note { flex-basis: 100%; margin: 2px 0 0; font-size: .88rem; line-height: 1.45; color: var(--muted); }
+  .sum-note[hidden] { display: none; }
+  details.deep .deep-body .speaking-now {
+    background: color-mix(in srgb, var(--field) 10%, transparent);
+    box-shadow: -12px 0 0 color-mix(in srgb, var(--field) 10%, transparent), 12px 0 0 color-mix(in srgb, var(--field) 10%, transparent);
+    border-radius: 4px;
+  }
+  details.deep[open] .deep-body { animation: reveal .3s ease; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+  details.deep h3 {
+    font-family: var(--sans);
+    font-weight: 600;
+    font-size: 1.08rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    margin: 30px 0 8px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  details.deep h3::before {
+    content: '';
+    width: 8px; height: 8px;
+    border-radius: 2px;
+    background: var(--field);
+    flex-shrink: 0;
+  }
+  @media (prefers-color-scheme: dark) {
+    details.deep h3::before { background: color-mix(in srgb, var(--field) 50%, #fff); }
+  }
+  details.deep h3:first-child { margin-top: 10px; }
+  details.deep p {
+    font-family: var(--serif);
+    font-size: 1.1rem;
+    line-height: 1.64;
+    color: var(--ink-2);
+    margin: 0 0 1em;
+  }
+
+  /* ---------- Source ---------- */
+  .source { margin: 32px 0 0; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    font-size: 0.92rem;
+    color: var(--muted);
+    margin-bottom: 14px;
+    font-variant-numeric: tabular-nums;
+  }
+  .meta span:empty { display: none; }
+  .links { display: flex; gap: 10px; flex-wrap: wrap; }
+  .links a {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 0.98rem;
+    height: 48px;
+    padding: 0 20px;
+    border-radius: 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border: 1px solid var(--line);
+    transition: background .15s ease, border-color .15s ease;
+  }
+  .links a:hover { background: var(--wash); }
+  .links a.primary { background: var(--ink); color: var(--canvas); border-color: var(--ink); }
+  .links a.primary:hover { background: var(--ink-2); border-color: var(--ink-2); }
+  .links svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+  footer.colophon {
+    margin-top: 48px;
+    padding-top: 18px;
+    border-top: 1px solid var(--line);
+    font-size: 0.85rem;
+    line-height: 1.5;
+    color: var(--muted);
+  }
+  footer.colophon p { margin: 0 0 4px; }
+  footer.colophon a { color: var(--ink-2); text-underline-offset: 3px; }
+
+  /* ---------- Tab bar ---------- */
+  .tabbar {
+    position: fixed;
+    left: 0; right: 0; bottom: 0;
+    z-index: 20;
+    height: calc(var(--tabbar-h) + env(safe-area-inset-bottom));
+    padding-bottom: env(safe-area-inset-bottom);
+    background: color-mix(in srgb, var(--canvas) 94%, transparent);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    backdrop-filter: blur(16px) saturate(180%);
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-around;
+  }
+  .tabbar a {
+    flex: 1;
+    max-width: 160px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    text-decoration: none;
+    font-size: 0.74rem;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .tabbar svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .tabbar a[aria-current="page"] { color: var(--ink); font-weight: 600; }
+
+  /* ---------- Mini player ---------- */
+  .player {
+    position: fixed;
+    left: 12px; right: 12px;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 10px);
+    z-index: 19;
+    max-width: 560px;
+    margin: 0 auto;
+    background: var(--field);
+    color: #fff;
+    border-radius: 18px;
+    padding: 10px 16px 10px 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    overflow: hidden;
+    box-shadow: 0 12px 32px -10px rgba(0,0,0,.45);
+    transform: translateY(16px);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform .28s cubic-bezier(.2,.8,.2,1), opacity .2s ease;
+  }
+  body.is-playing .player { transform: none; opacity: 1; pointer-events: auto; }
+  .player button {
+    width: 40px; height: 40px;
+    border-radius: 50%;
+    border: 0;
+    background: rgba(255,255,255,.18);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .player button svg { width: 14px; height: 14px; }
+  .player .i-play { display: none; margin-left: 2px; }
+  .player[data-state="paused"] .i-play { display: block; }
+  .player[data-state="paused"] .i-pause { display: none; }
+  .player button.p-close { width: 34px; height: 34px; background: transparent; margin-right: -6px; }
+  .player button.p-close:hover { background: rgba(255,255,255,.14); }
+  .player button.p-close svg { width: 18px; height: 18px; }
+  .player .p-text { flex: 1; min-width: 0; line-height: 1.25; }
+  .player .p-text b { display: block; font-size: 0.92rem; font-weight: 600; }
+  .player .p-text span { display: block; font-size: 0.8rem; opacity: .78; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .player .p-time { font-size: 0.82rem; opacity: .85; font-variant-numeric: tabular-nums; }
+  .player .p-bar { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgba(255,255,255,.18); }
+  .player .p-bar span { display: block; height: 100%; width: 0; background: #fff; transition: width .25s linear; }
+
+  /* ---------- Toast ---------- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 18px);
+    transform: translate(-50%, 10px);
+    background: var(--ink);
+    color: var(--canvas);
+    padding: 11px 18px;
+    border-radius: 12px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .2s ease, transform .2s ease;
+    z-index: 30;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+  body.is-playing .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom) + 90px); }
+
+  /* ---------- Larger screens ---------- */
+  @media (min-width: 760px) {
+    .topnav { display: flex; }
+    .date { display: none; }
+    .cover { padding-bottom: 88px; }
+    .field-name { margin-top: 72px; }
+    .tabbar { display: none; }
+    body { padding-bottom: 56px; }
+    .player { bottom: 20px; }
+    .toast { bottom: 24px; }
+    body.is-playing .toast { bottom: 100px; }
+    .field-name::after { content: ', ' attr(data-date); }
+  }
+  @media (max-width: 520px) {
+    .brief { font-size: 1.14rem; }
+    .brief p:first-child { font-size: 1.24rem; line-height: 1.5; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body data-field="physics">
+
+<header class="cover">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="wordmark" href="../">One Journal A Day</a>
+      <nav class="topnav" aria-label="Sections">
+        <a href="../" data-tab="today">Today</a>
+        <a href="../archive/" data-tab="archive">Archive</a>
+        <a href="../favorites.html" data-tab="saved">Saved</a>
+      </nav>
+      <div class="date">Monday, December 7, 2026</div>
+    </div>
+    <div class="field-name" data-date="Monday, December 7, 2026">Physics</div>
+    <h1 class="paper-title">Fluid Simulation on Neural Flow Maps</h1>
+    <div class="authors">Yitong Deng, Hong-Xing Yu, Diyang Zhang, Jiajun Wu, Bo Zhu</div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="actions">
+    <button class="btn-listen listen-btn" id="listen-btn" type="button"
+            data-state="idle" aria-label="Listen to the brief">
+      <span class="disc">
+        <svg class="play-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+        <svg class="pause-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+      </span>
+      <span class="txt">
+        <b class="listen-label">Listen to the brief</b>
+        <small id="listen-sub">Read aloud</small>
+      </span>
+    </button>
+    <button class="btn-round fav-btn" id="fav-btn" type="button"
+            aria-pressed="false" aria-label="Save" title="Save">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>
+    </button>
+  </div>
+
+  <article class="brief" id="brief">
+    <p>This research introduces a new way to simulate how fluids move, like water or air, using a blend of advanced computer techniques.</p><p>The core idea is to represent the fluid's motion not as a grid of points, but as a compact mathematical function learned by a neural network. This &quot;Neural Flow Map&quot; can efficiently store and recall the fluid's velocity (its speed and direction) over long periods and across different scales, thanks to a clever &quot;Spatially Sparse Neural Field&quot; that combines small neural networks with multi-resolution grids. By calculating how the fluid flows forward and backward in time, and how it stretches or compresses (its Jacobian), the simulation achieves remarkable accuracy, especially in capturing complex swirling patterns called vortices.</p><p>This breakthrough could lead to more realistic and efficient computer graphics for movies and games, or better predictive models for weather and ocean currents.</p>
+  </article>
+
+  <details class="deep">
+    <summary>
+      <span class="label-text">
+        <span class="main">Full summary</span>
+        <span class="sub" id="deep-sub">A section-by-section walkthrough of the paper</span>
+      </span>
+      <span class="chev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span>
+    </summary>
+    <div class="sum-audio" id="sum-audio">
+      <button type="button" class="sum-btn" id="sum-tts" data-state="idle">
+        <span class="ico">
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+        </span>
+        <span class="t"><b class="lbl">Listen now</b><small>Your device's voice</small></span>
+      </button>
+      <button type="button" class="sum-btn ava" id="sum-mp3" data-state="idle" hidden>
+        <span class="ico">
+          <svg class="play" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor"/></svg>
+          <svg class="pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+        </span>
+        <span class="t"><b class="lbl">Play Ava's reading</b><small id="sum-mp3-sub">Natural voice</small></span>
+      </button>
+      <a class="sum-btn" id="sum-request" href="#" target="_blank" rel="noopener" hidden>
+        <span class="ico"><svg class="line" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v10M8 10l4 4 4-4M5 19h14"/></svg></span>
+        <span class="t"><b>Make audio</b><small>Ava's voice, ready in about 5 min</small></span>
+      </a>
+      <p class="sum-note" id="sum-note" hidden></p>
+    </div>
+    <div class="deep-body">
+      <h3>Background</h3><p>Fluid simulation, like predicting how ink spreads in water or how smoke rises, is crucial for everything from movie special effects to scientific research. A major challenge in fluid simulation is accurately capturing how the fluid moves over long periods. Traditional methods often struggle with this, either becoming computationally too expensive or losing detail and becoming &quot;blurry&quot; over time. This paper aims to create a new way to simulate fluids that is both highly accurate for long-term behavior and efficient in its use of computer memory.</p>
+<h3>What they did</h3><p>This research introduces &quot;Neural Flow Maps&quot; (NFM), a new simulation method that combines two key ideas: implicit neural representations (INRs) and flow maps. INRs are a modern way to represent complex data, like a fluid's velocity, not by storing individual points, but by training a small neural network to describe the entire field continuously. This makes them very memory-efficient. Flow maps, on the other hand, are a theoretical tool in fluid dynamics that track the exact path of every tiny piece of fluid over time. By combining these, NFM can represent and track fluid motion accurately over long durations without the usual memory or detail loss problems.</p><p>A core innovation is a hybrid INR called &quot;Spatially Sparse Neural Fields&quot; (SSNF). SSNF uses a multi-layered grid structure combined with small neural networks. This structure efficiently stores the fluid's velocity at different spatial resolutions and across time. The &quot;spatially sparse&quot; aspect means it only uses memory where the fluid is complex and changing rapidly, making it much more efficient than storing information everywhere.</p><p>With this SSNF representation, NFM computes &quot;bidirectional flow maps.&quot; This means it tracks not only where a fluid particle will go in the future (forward map) but also where it came from in the past (backward map). Crucially, it does this in a &quot;mechanistically symmetric&quot; way, meaning it uses the same accurate calculation method for both forward and backward tracking. This symmetry is vital for preventing errors that accumulate in traditional methods. The paper shows that this symmetric approach significantly improves accuracy compared to previous flow map methods.</p>
+<h3>What they found</h3><p>The SSNF representation proved to be highly effective. In fitting spatiotemporal velocity fields, it achieved significantly lower errors than existing methods like Instant NGP, K-Planes, and SIREN. For example, in 3D, SSNF reduced the average Root Mean Squared Error (RMSE) by 73.5% compared to the best benchmark (INGP) and 87.3% compared to the worst (SIREN). It did this while using competitive amounts of memory and training time.</p><p>When used for fluid simulation, NFM demonstrated state-of-the-art performance. It showed remarkable accuracy in preserving intricate vortical structures, such as those seen in leapfrogging vortices, colliding vortices, and vortex reconnections. The paper highlights a specific experiment where their bidirectional marching method satisfied key mathematical properties of flow maps with errors up to 5 orders of magnitude smaller than previous methods. This led to simulations with better energy conservation, visual complexity, and adherence to experimental observations. For instance, in a steady point vortex test, their method had an error of 1.904E-06, whereas a previous method had an error of 0.3581.</p>
+<h3>Why it matters</h3><p>This work presents a significant advancement in fluid simulation by successfully integrating modern neural network techniques with established fluid dynamics theory. By overcoming the memory and accuracy limitations of traditional flow map methods, Neural Flow Maps can produce highly detailed and physically accurate simulations of inviscid fluids over long periods. This has direct implications for visual effects in movies and games, where realistic fluid behavior is essential. Furthermore, it opens new avenues for scientific research, enabling more precise simulations of phenomena like turbulence, blood flow, or atmospheric dynamics, where capturing fine details and long-term evolution is critical. While the method is currently slower than real-time simulation techniques, its focus on quality and accuracy makes it ideal for offline rendering and scientific analysis. The paper effectively reformulates a long-standing simulation problem into a machine learning challenge, leveraging recent breakthroughs in neural representations to achieve unprecedented fidelity.</p>
+    </div>
+  </details>
+
+  <section class="source" aria-label="Original paper">
+    <div class="meta">
+      <span class="arxiv-id">arXiv:2312.14635</span>
+      <span></span>
+      <span>Submitted 2023-12-22</span>
+    </div>
+    <div class="links">
+      <a class="primary" href="https://arxiv.org/pdf/2312.14635" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2312.14635" target="_blank" rel="noopener">View on arXiv</a>
+    </div>
+  </section>
+
+  <footer class="colophon">
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-07 20:24 UTC</span></p>
+    <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
+  </footer>
+
+</main>
+
+<div class="player" id="player" aria-hidden="true">
+  <button type="button" id="player-toggle" aria-label="Pause">
+    <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
+    <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
+  </button>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Fluid Simulation on Neural Flow Maps</span></div>
+  <div class="p-time" id="player-time"></div>
+  <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="p-bar"><span id="player-bar"></span></div>
+</div>
+
+<nav class="tabbar" aria-label="Sections">
+  <a href="../" data-tab="today">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 11h7M9 15h7"/></svg>Today</a>
+  <a href="../archive/" data-tab="archive">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="5" rx="1.5"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9M10 13h4"/></svg>Archive</a>
+  <a href="../favorites.html" data-tab="saved">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2l2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 17l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8z"/></svg>Saved</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ====== Paper metadata (injected from template) ======
+  const PAPER = {
+    id:        "2312.14635",
+    title:     "Fluid Simulation on Neural Flow Maps",
+    date:      "Monday, December 7, 2026",
+    publishedDate: "2023-12-22",
+    absUrl:    "https://arxiv.org/abs/2312.14635",
+    audioUrl:  "2026-12-07.mp3",
+    field:     "Physics",
+    fieldKey:  "physics",
+    pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
+  };
+
+  const FAV_KEY = 'dailyPaper.favorites.v1';
+
+  // ====== Toast helper ======
+  const toastEl = document.getElementById('toast');
+  let toastTimer = null;
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
+  }
+
+  // ====== Favorites ======
+  function loadFavs() {
+    try { return JSON.parse(localStorage.getItem(FAV_KEY)) || []; }
+    catch { return []; }
+  }
+  function saveFavs(list) {
+    localStorage.setItem(FAV_KEY, JSON.stringify(list));
+  }
+  function isFavorited(id) {
+    return loadFavs().some(f => f.id === id);
+  }
+  function toggleFavorite() {
+    const favs = loadFavs();
+    const idx = favs.findIndex(f => f.id === PAPER.id);
+    if (idx >= 0) {
+      favs.splice(idx, 1);
+      saveFavs(favs);
+      favBtn.setAttribute('aria-pressed', 'false');
+      favBtn.setAttribute('aria-label', 'Save');
+      toast('Removed from Saved');
+    } else {
+      favs.unshift({
+        id: PAPER.id,
+        title: PAPER.title,
+        date: PAPER.date,
+        publishedDate: PAPER.publishedDate,
+        absUrl: PAPER.absUrl,
+        field: PAPER.field,
+        fieldKey: PAPER.fieldKey,
+        pageUrl: PAPER.pageUrl,
+        savedAt: new Date().toISOString()
+      });
+      saveFavs(favs);
+      favBtn.setAttribute('aria-pressed', 'true');
+      favBtn.setAttribute('aria-label', 'Remove from Saved');
+      toast('Saved');
+    }
+  }
+  const favBtn = document.getElementById('fav-btn');
+  if (isFavorited(PAPER.id)) {
+    favBtn.setAttribute('aria-pressed', 'true');
+    favBtn.setAttribute('aria-label', 'Remove from Saved');
+  }
+
+  // ====== Maths: draw $...$ notation with KaTeX ======
+  // "$x$" becomes \\(x\\) only when the dollar signs hug the maths, so
+  // prices like "$5 million and $10" stay as plain text.
+  const INLINE_TEX = /\$(?!\s)([^$\n<>]*?[^$\s\\])\$(?!\d)/g;
+  function markTex(html) {
+    return html.replace(INLINE_TEX, (m, tex) => '\\(' + tex + '\\)');
+  }
+  function renderMath(root) {
+    if (!root || !window.renderMathInElement) return;
+    root.querySelectorAll('p, li, h3').forEach(el => { el.innerHTML = markTex(el.innerHTML); });
+    if (root.matches && root.matches('h1, p, span, div') && !root.querySelector('p')) {
+      root.innerHTML = markTex(root.innerHTML);
+    }
+    renderMathInElement(root, {
+      delimiters: [
+        { left: '$$', right: '$$', display: true },
+        { left: '\\[', right: '\\]', display: true },
+        { left: '\\(', right: '\\)', display: false },
+      ],
+      throwOnError: false,
+    });
+  }
+  // Read-aloud needs the original text, so keep it before drawing the maths.
+  document.querySelectorAll('#brief p, .deep-body p, .deep-body h3').forEach(p => { p.dataset.src = p.textContent; });
+  function texToSpeech(t) {
+    return t.replace(/\$\$?|\\\(|\\\)|\\\[|\\\]/g, '')
+            .replace(/\\(?:mathrm|mathbf|mathcal|text|operatorname)\{([^}]*)\}/g, '$1')
+            .replace(/\\([a-zA-Z]+)/g, ' $1 ')
+            .replace(/[{}^_]/g, ' ')
+            .replace(/\s+/g, ' ').trim();
+  }
+  document.addEventListener('DOMContentLoaded', () => {
+    renderMath(document.querySelector('h1.paper-title'));
+    renderMath(document.querySelector('.player .p-text span'));
+    renderMath(document.getElementById('brief'));
+    renderMath(document.querySelector('.deep-body'));
+  });
+
+  // ====== Page chrome: active tab, cover colour, summary preview ======
+  const inArchive = /\/archive\//.test(location.pathname);
+  document.querySelectorAll('[data-tab]').forEach(a => {
+    if (a.dataset.tab === (inArchive ? 'archive' : 'today')) a.setAttribute('aria-current', 'page');
+  });
+  const dateEl = document.querySelector('.topbar .date');
+  const d = new Date(PAPER.date);
+  if (dateEl && !isNaN(d)) {
+    dateEl.textContent = d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+  }
+  const field = getComputedStyle(document.body).getPropertyValue('--field').trim();
+  if (field) document.getElementById('theme-color').setAttribute('content', field);
+
+  (function summaryPreview() {
+    const body = document.querySelector('.deep-body');
+    const sub = document.getElementById('deep-sub');
+    if (!body || !sub) return;
+    const heads = [...body.querySelectorAll('h3')].map(h => {
+      const t = h.textContent.trim().toLowerCase();
+      return t.charAt(0).toUpperCase() + t.slice(1);
+    });
+    const words = body.textContent.trim().split(/\s+/).length;
+    const mins = Math.max(1, Math.round(words / 230));
+    if (heads.length > 1) {
+      const list = heads.length > 4 ? heads.slice(0, 3).join(', ') + ' and more'
+                 : heads.slice(0, -1).join(', ') + ' and ' + heads[heads.length - 1];
+      sub.textContent = list + '. ' + mins + ' min read.';
+    } else {
+      sub.textContent = mins + ' min read';
+    }
+  })();
+  favBtn.addEventListener('click', toggleFavorite);
+
+  // ====== Audio ======
+  // The brief and the full summary are each a "track" with play(), pause()
+  // and stop(), and a state of 'idle', 'playing' or 'paused'. Only one track
+  // is active at a time; the mini player at the bottom controls whichever is.
+
+  function fmt(t) {
+    if (!isFinite(t)) return '';
+    const m = Math.floor(t / 60), s = Math.floor(t % 60);
+    return m + ':' + String(s).padStart(2, '0');
+  }
+
+  // ---- Mini player ----
+  const Player = (() => {
+    const el     = document.getElementById('player');
+    const bar    = document.getElementById('player-bar');
+    const time   = document.getElementById('player-time');
+    const label  = document.getElementById('player-label');
+    const toggle = document.getElementById('player-toggle');
+    let active = null;
+    toggle.addEventListener('click', () => {
+      if (!active) return;
+      if (active.state === 'playing') active.pause(); else active.play();
+    });
+    document.getElementById('player-stop').addEventListener('click', () => { if (active) active.stop(); });
+    function render() {
+      const on = !!active && active.state !== 'idle';
+      document.body.classList.toggle('is-playing', on);
+      el.setAttribute('aria-hidden', on ? 'false' : 'true');
+      el.dataset.state = on ? active.state : 'idle';
+      if (!on) { bar.style.width = '0'; time.textContent = ''; return; }
+      label.textContent = active.state === 'paused' ? active.labels.paused : active.labels.playing;
+      toggle.setAttribute('aria-label', active.state === 'paused' ? 'Resume' : 'Pause');
+    }
+    return {
+      // Make this track the active one, stopping any other.
+      activate(track) {
+        if (active === track) return;
+        const prev = active;
+        active = track;
+        if (prev) prev.stop();
+        bar.style.width = '0';
+        time.textContent = '';
+        render();
+      },
+      changed(track) {
+        if (track !== active) return;
+        if (track.state === 'idle') active = null;
+        render();
+      },
+      progress(track, fraction, timeText) {
+        if (track !== active) return;
+        bar.style.width = (100 * fraction) + '%';
+        if (timeText != null) time.textContent = timeText;
+      },
+    };
+  })();
+
+  function makeTrack(labels, onState) {
+    const t = { state: 'idle', labels };
+    t.set = state => { t.state = state; if (onState) onState(state); Player.changed(t); };
+    return t;
+  }
+
+  // Lock-screen and notification controls for Ava's audio, so it can be
+  // paused, resumed and skipped while the phone is locked or in another app.
+  function useMediaSession(audio, label) {
+    if (!('mediaSession' in navigator) || typeof MediaMetadata === 'undefined') return;
+    try {
+      navigator.mediaSession.metadata = new MediaMetadata({
+        title: String(PAPER.title).replace(/\$/g, ''),
+        artist: label,
+        album: 'One Journal A Day',
+        artwork: [{ src: new URL('../icon-192.png', location.href).href, sizes: '192x192', type: 'image/png' }],
+      });
+      const ms = navigator.mediaSession;
+      const skip = d => { audio.currentTime = Math.max(0, Math.min(audio.duration || 0, audio.currentTime + d)); };
+      ms.setActionHandler('play', () => audio.play());
+      ms.setActionHandler('pause', () => audio.pause());
+      ms.setActionHandler('stop', () => { audio.pause(); audio.currentTime = 0; });
+      ms.setActionHandler('seekbackward', () => skip(-15));
+      ms.setActionHandler('seekforward', () => skip(15));
+      try { ms.setActionHandler('seekto', e => { audio.currentTime = e.seekTime; }); } catch (e) {}
+    } catch (e) { /* controls are optional */ }
+  }
+
+  // ---- Ava's recordings (MP3) ----
+  function mp3Track(url, labels, mediaLabel, onState) {
+    const audio = new Audio(url);
+    audio.preload = 'metadata';
+    const t = makeTrack(labels, onState);
+    t.audio = audio;
+    t.onError = null;
+    t.play = () => {
+      Player.activate(t);
+      audio.play().catch(err => { t.stop(); if (t.onError) t.onError(true); });
+    };
+    t.pause = () => audio.pause();
+    t.stop = () => {
+      const wasIdle = t.state === 'idle';
+      audio.pause();
+      try { audio.currentTime = 0; } catch (e) {}
+      if (!wasIdle) t.set('idle');
+    };
+    // Follow the audio itself, so the lock-screen controls update the page too.
+    audio.addEventListener('play', () => {
+      Player.activate(t);
+      t.set('playing');
+      useMediaSession(audio, mediaLabel);
+    });
+    audio.addEventListener('pause', () => {
+      if (t.state === 'idle' || audio.ended) return;
+      t.set('paused');
+    });
+    audio.addEventListener('ended', () => t.stop());
+    audio.addEventListener('timeupdate', () => {
+      if (audio.duration) Player.progress(t, audio.currentTime / audio.duration, fmt(audio.duration - audio.currentTime));
+    });
+    audio.addEventListener('error', () => { t.stop(); if (t.onError) t.onError(false); });
+    return t;
+  }
+
+  // ---- The device's own voice ----
+  const synth = ('speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined')
+    ? window.speechSynthesis : null;
+  if (synth) synth.getVoices();   // starts loading voices early on some browsers
+  window.addEventListener('pagehide', () => { if (synth) synth.cancel(); });
+
+  function pickVoice() {
+    const voices = synth.getVoices().filter(v => /^en([-_]|$)/i.test(v.lang));
+    const score = v => {
+      const n = v.name.toLowerCase();
+      let s = 0;
+      if (/natural|neural|premium/.test(n)) s += 40;
+      if (/enhanced|online/.test(n)) s += 20;
+      if (/(samantha|ava|allison|joanna|kate|serena|tessa|moira|fiona|nicky)/.test(n)) s += 30;
+      if (/(google|microsoft)/.test(n)) s += 10;
+      if (/compact|eloquence/.test(n)) s -= 20;
+      if (v.lang === 'en-US' || v.lang === 'en-GB') s += 5;
+      return s;
+    };
+    return voices.sort((a, b) => score(b) - score(a))[0] || null;
+  }
+
+  // getQueue() returns [{ text, node }]; node is highlighted while spoken.
+  // Pausing stops at once and resumes from the start of that sentence:
+  // speechSynthesis.pause() is unreliable on Android.
+  function ttsTrack(getQueue, root, labels, onState) {
+    const t = makeTrack(labels, onState);
+    let queue = [], index = 0, utter = null, keepAlive = null;
+    function clearHighlight() {
+      root.querySelectorAll('.speaking-now').forEach(el => el.classList.remove('speaking-now'));
+    }
+    function halt() {
+      utter = null;
+      synth.cancel();
+      clearInterval(keepAlive);
+    }
+    function speak() {
+      if (t.state !== 'playing') return;
+      if (index >= queue.length) { t.stop(); return; }
+      const item = queue[index];
+      if (!item.node.classList.contains('speaking-now')) {
+        clearHighlight();
+        item.node.classList.add('speaking-now');
+        item.node.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+      Player.progress(t, index / queue.length, null);
+      const u = new SpeechSynthesisUtterance(item.text);
+      const v = pickVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'en-US'; }
+      u.rate = 0.95;
+      u.onend = () => { if (utter !== u) return; index++; speak(); };
+      u.onerror = () => { if (utter !== u) return; t.stop(); };
+      utter = u;
+      synth.speak(u);
+    }
+    t.play = () => {
+      if (t.state === 'idle') {
+        queue = getQueue();
+        index = 0;
+        if (!queue.length) { toast('Nothing to read'); return; }
+      }
+      Player.activate(t);
+      halt();
+      t.set('playing');
+      speak();
+      // Chrome can go quiet after ~15s; a pause/resume nudge keeps it going.
+      keepAlive = setInterval(() => {
+        if (synth.speaking && !synth.paused) { synth.pause(); synth.resume(); }
+      }, 10000);
+    };
+    t.pause = () => { if (t.state !== 'playing') return; halt(); t.set('paused'); };
+    t.stop = () => {
+      const wasIdle = t.state === 'idle';
+      halt();
+      clearHighlight();
+      index = 0;
+      if (!wasIdle) t.set('idle');
+    };
+    return t;
+  }
+
+  // A play/pause button for a track: tap to play, pause or resume.
+  function buttonState(btn, labelEl, texts) {
+    return state => {
+      btn.dataset.state = state;
+      if (labelEl) labelEl.textContent = texts[state];
+      btn.setAttribute('aria-label', texts[state]);
+    };
+  }
+  function toggleTrack(track) {
+    if (track.state === 'playing') track.pause(); else track.play();
+  }
+
+  // ====== The brief ======
+  (function briefAudio() {
+    const btn   = document.getElementById('listen-btn');
+    const label = btn.querySelector('.listen-label');
+    const sub   = document.getElementById('listen-sub');
+    const brief = document.getElementById('brief');
+    const labels = { playing: 'Playing the brief', paused: 'Brief paused' };
+    const onState = buttonState(btn, label, { idle: 'Listen to the brief', playing: 'Pause', paused: 'Resume' });
+
+    // Split the brief into sentences, each in its own span, so the device
+    // voice can highlight the sentence it is reading. Built once.
+    let sentences = null;
+    function briefQueue() {
+      if (sentences) return sentences;
+      sentences = [];
+      brief.querySelectorAll('p').forEach(p => {
+        const text = (p.dataset.src || p.textContent).trim();
+        if (!text) return;
+        const parts = text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text];
+        p.innerHTML = '';
+        parts.forEach((s, i) => {
+          const span = document.createElement('span');
+          span.className = 'sentence';
+          span.textContent = s;
+          p.appendChild(span);
+          if (i < parts.length - 1) p.appendChild(document.createTextNode(' '));
+          sentences.push({ text: texToSpeech(s), node: span });
+        });
+        renderMath(p);
+      });
+      return sentences;
+    }
+
+    function deviceVoiceTrack() {
+      if (!synth) {
+        btn.disabled = true;
+        btn.style.opacity = '0.4';
+        sub.textContent = "Audio isn't available in this browser";
+        return null;
+      }
+      sub.textContent = 'Read by your device';
+      return ttsTrack(briefQueue, brief, labels, onState);
+    }
+
+    let track;
+    if (PAPER.audioUrl) {
+      track = mp3Track(PAPER.audioUrl, labels, 'The brief, read by Ava', onState);
+      track.audio.addEventListener('loadedmetadata', () => {
+        if (isFinite(track.audio.duration)) {
+          sub.textContent = Math.max(1, Math.round(track.audio.duration / 60)) + ' min, read by Ava';
+        }
+      });
+      // If the recording can't be loaded or played, use the device voice.
+      track.onError = (wasPlayRequest) => {
+        console.warn('Brief audio unavailable; using the device voice');
+        track = deviceVoiceTrack();
+        if (track && wasPlayRequest) track.play();
+      };
+    } else {
+      track = deviceVoiceTrack();
+    }
+    btn.addEventListener('click', () => { if (track) toggleTrack(track); });
+  })();
+
+  // ====== Full summary ======
+  // "Listen now" reads the summary with the phone's own voice, straight away.
+  // "Make audio" opens a GitHub issue; a workflow then voices the summary with
+  // Ava and saves it as audio/summary-<id>.mp3, which this page looks for.
+  (function summaryAudio() {
+    const REPO = 'bow-pow/daily-paper';
+    const deepBody = document.querySelector('.deep-body');
+    const ttsBtn   = document.getElementById('sum-tts');
+    const mp3Btn   = document.getElementById('sum-mp3');
+    const mp3Sub   = document.getElementById('sum-mp3-sub');
+    const reqLink  = document.getElementById('sum-request');
+    const note     = document.getElementById('sum-note');
+    if (!deepBody || !ttsBtn) return;
+
+    const safeId = String(PAPER.id).replace(/[^A-Za-z0-9.\-]/g, '_');
+    const mp3Url = '../audio/summary-' + safeId + '.mp3';
+    const REQ_KEY = 'dailyPaper.audioRequested.' + PAPER.id;
+    const labels = { playing: 'Playing the full summary', paused: 'Summary paused' };
+
+    // "Make audio" is only shown on devices you've marked as yours, by opening
+    // any page once with ?owner=1 (and ?owner=0 to undo). This only tidies the
+    // page: the workflow itself ignores requests from anyone but the repo owner.
+    const OWNER_KEY = 'dailyPaper.owner';
+    let isOwner = false;
+    try {
+      const q = new URLSearchParams(location.search).get('owner');
+      if (q === '1') { localStorage.setItem(OWNER_KEY, '1'); toast('This device can now request audio'); }
+      if (q === '0') { localStorage.removeItem(OWNER_KEY); toast('Audio requests turned off on this device'); }
+      isOwner = localStorage.getItem(OWNER_KEY) === '1';
+    } catch (e) {}
+
+    function showNote(text) { note.textContent = text; note.hidden = !text; }
+
+    // ---- Listen now: the device's voice ----
+    if (!synth) {
+      ttsBtn.hidden = true;
+    } else {
+      const summaryQueue = () => {
+        const q = [];
+        deepBody.querySelectorAll('h3, p').forEach(el => {
+          let text = (el.dataset.src || el.textContent).trim();
+          if (!text) return;
+          if (el.tagName === 'H3') {
+            text = text.charAt(0).toUpperCase() + text.slice(1).toLowerCase();
+            if (!/[.!?]$/.test(text)) text += '.';
+          }
+          // Sentence by sentence: Chrome cuts long utterances short.
+          (text.match(/[^.!?]+[.!?]+(?:\s|$)|[^.!?]+$/g) || [text])
+            .forEach(s => q.push({ text: texToSpeech(s), node: el }));
+        });
+        return q;
+      };
+      const ttsLabel = ttsBtn.querySelector('.lbl');
+      const tts = ttsTrack(summaryQueue, deepBody, labels,
+        buttonState(ttsBtn, ttsLabel, { idle: 'Listen now', playing: 'Pause', paused: 'Resume' }));
+      ttsBtn.addEventListener('click', () => toggleTrack(tts));
+    }
+
+    // ---- Ava's reading (made on request) ----
+    let ava = null;
+    function showMp3() {
+      reqLink.hidden = true;
+      showNote('');
+      try { localStorage.removeItem(REQ_KEY); } catch (e) {}
+      if (ava) return;
+      const avaLabel = mp3Btn.querySelector('.lbl');
+      ava = mp3Track(mp3Url, labels, 'Full summary, read by Ava',
+        buttonState(mp3Btn, avaLabel, { idle: "Play Ava's reading", playing: 'Pause', paused: 'Resume' }));
+      ava.onError = () => toast("Couldn't play the audio");
+      ava.audio.addEventListener('loadedmetadata', () => {
+        if (isFinite(ava.audio.duration)) mp3Sub.textContent = Math.max(1, Math.round(ava.audio.duration / 60)) + ' min, read by Ava';
+      });
+      mp3Btn.hidden = false;
+      mp3Btn.addEventListener('click', () => toggleTrack(ava));
+    }
+
+    // ---- Request flow ----
+    const title = (document.querySelector('h1.paper-title') || {}).textContent || '';
+    reqLink.href = 'https://github.com/' + REPO + '/issues/new?title=' +
+      encodeURIComponent('Audio: ' + PAPER.id) + '&body=' +
+      encodeURIComponent('Make full-summary audio for "' + title.trim() + '".\n\n' +
+        'Page: ' + location.href + '\n\n' +
+        'Tap "Create" (or "Submit new issue") and the audio is usually ready in about 5 minutes. ' +
+        'This issue closes itself when it is done.');
+    reqLink.addEventListener('click', () => {
+      try { localStorage.setItem(REQ_KEY, String(Date.now())); } catch (e) {}
+      showRequested();
+      startPolling();
+    });
+    function requestedAt() {
+      try { return parseInt(localStorage.getItem(REQ_KEY) || '0', 10); } catch (e) { return 0; }
+    }
+    // Tapping only opens GitHub; whether an issue was really created is
+    // unknown here. So the button stays until the audio actually exists.
+    function showRequested() {
+      reqLink.hidden = !isOwner;
+      showNote("Once you create the issue on GitHub, the audio is usually ready in about 5 minutes and appears here. If you didn't create it, tap Make audio again.");
+    }
+
+    async function hasMp3() {
+      try {
+        const r = await fetch(mp3Url, { method: 'HEAD', cache: 'no-store' });
+        return r.ok;
+      } catch (e) { return false; }
+    }
+    let pollTimer = null;
+    function startPolling() {
+      clearInterval(pollTimer);
+      const started = Date.now();
+      pollTimer = setInterval(async () => {
+        if (document.hidden) return;
+        if (await hasMp3()) { clearInterval(pollTimer); showMp3(); toast("Ava's reading is ready"); return; }
+        if (Date.now() - started > 20 * 60 * 1000) {
+          clearInterval(pollTimer);
+          showNote("Still not ready. Check that the issue was created on GitHub, or try again.");
+        }
+      }, 30000);
+    }
+
+    (async () => {
+      if (await hasMp3()) { showMp3(); return; }
+      if (!isOwner) return;
+      const t = requestedAt();
+      if (t && Date.now() - t < 30 * 60 * 1000) { showRequested(); startPolling(); }
+      else reqLink.hidden = false;
+    })();
+  })();
+
+})();
+</script>
+</body>
+</html>
