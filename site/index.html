@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Fluid Simulation on Neural Flow Maps — One Journal A Day by Abhijeet</title>
+<title>On the Numerical Integration of One-Loop Cosmological Collider Signals — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="physics">
+<body data-field="astro">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Monday, December 7, 2026</div>
+      <div class="date">Tuesday, December 8, 2026</div>
     </div>
-    <div class="field-name" data-date="Monday, December 7, 2026">Physics</div>
-    <h1 class="paper-title">Fluid Simulation on Neural Flow Maps</h1>
-    <div class="authors">Yitong Deng, Hong-Xing Yu, Diyang Zhang, Jiajun Wu, Bo Zhu</div>
+    <div class="field-name" data-date="Tuesday, December 8, 2026">Astrophysics</div>
+    <h1 class="paper-title">On the Numerical Integration of One-Loop Cosmological Collider Signals</h1>
+    <div class="authors">Michael Borinsky, Aidan Herderschee, Qianshu Lu</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research introduces a new way to simulate how fluids move, like water or air, using a blend of advanced computer techniques.</p><p>The core idea is to represent the fluid's motion not as a grid of points, but as a compact mathematical function learned by a neural network. This &quot;Neural Flow Map&quot; can efficiently store and recall the fluid's velocity (its speed and direction) over long periods and across different scales, thanks to a clever &quot;Spatially Sparse Neural Field&quot; that combines small neural networks with multi-resolution grids. By calculating how the fluid flows forward and backward in time, and how it stretches or compresses (its Jacobian), the simulation achieves remarkable accuracy, especially in capturing complex swirling patterns called vortices.</p><p>This breakthrough could lead to more realistic and efficient computer graphics for movies and games, or better predictive models for weather and ocean currents.</p>
+    <p>This research presents a new computational tool to precisely calculate a specific type of subtle signal from the very early universe, which could reveal details about cosmic inflation.  The early universe, shortly after the Big Bang, was thought to be expanding extremely rapidly, a period called inflation. During this time, quantum fluctuations, like tiny ripples, were stretched out. These ripples left imprints on the cosmic microwave background (CMB), the afterglow of the Big Bang. While simple models predict certain patterns in these imprints (the bispectrum), more complex processes, like &quot;one-loop diagrams&quot; in quantum field theory, can create more intricate patterns. These complex patterns, particularly &quot;triangle contributions,&quot; are crucial for understanding generic inflationary models but are computationally challenging to calculate. The paper develops a novel numerical method, the &quot;reduced Schwinger method,&quot; to overcome these challenges, enabling the first complete numerical evaluation of these one-loop signals across all possible configurations. This advancement allows for more accurate comparisons between theoretical predictions and actual CMB observations, potentially refining our understanding of the physics that governed the universe's earliest moments.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Fluid simulation, like predicting how ink spreads in water or how smoke rises, is crucial for everything from movie special effects to scientific research. A major challenge in fluid simulation is accurately capturing how the fluid moves over long periods. Traditional methods often struggle with this, either becoming computationally too expensive or losing detail and becoming &quot;blurry&quot; over time. This paper aims to create a new way to simulate fluids that is both highly accurate for long-term behavior and efficient in its use of computer memory.</p>
-<h3>What they did</h3><p>This research introduces &quot;Neural Flow Maps&quot; (NFM), a new simulation method that combines two key ideas: implicit neural representations (INRs) and flow maps. INRs are a modern way to represent complex data, like a fluid's velocity, not by storing individual points, but by training a small neural network to describe the entire field continuously. This makes them very memory-efficient. Flow maps, on the other hand, are a theoretical tool in fluid dynamics that track the exact path of every tiny piece of fluid over time. By combining these, NFM can represent and track fluid motion accurately over long durations without the usual memory or detail loss problems.</p><p>A core innovation is a hybrid INR called &quot;Spatially Sparse Neural Fields&quot; (SSNF). SSNF uses a multi-layered grid structure combined with small neural networks. This structure efficiently stores the fluid's velocity at different spatial resolutions and across time. The &quot;spatially sparse&quot; aspect means it only uses memory where the fluid is complex and changing rapidly, making it much more efficient than storing information everywhere.</p><p>With this SSNF representation, NFM computes &quot;bidirectional flow maps.&quot; This means it tracks not only where a fluid particle will go in the future (forward map) but also where it came from in the past (backward map). Crucially, it does this in a &quot;mechanistically symmetric&quot; way, meaning it uses the same accurate calculation method for both forward and backward tracking. This symmetry is vital for preventing errors that accumulate in traditional methods. The paper shows that this symmetric approach significantly improves accuracy compared to previous flow map methods.</p>
-<h3>What they found</h3><p>The SSNF representation proved to be highly effective. In fitting spatiotemporal velocity fields, it achieved significantly lower errors than existing methods like Instant NGP, K-Planes, and SIREN. For example, in 3D, SSNF reduced the average Root Mean Squared Error (RMSE) by 73.5% compared to the best benchmark (INGP) and 87.3% compared to the worst (SIREN). It did this while using competitive amounts of memory and training time.</p><p>When used for fluid simulation, NFM demonstrated state-of-the-art performance. It showed remarkable accuracy in preserving intricate vortical structures, such as those seen in leapfrogging vortices, colliding vortices, and vortex reconnections. The paper highlights a specific experiment where their bidirectional marching method satisfied key mathematical properties of flow maps with errors up to 5 orders of magnitude smaller than previous methods. This led to simulations with better energy conservation, visual complexity, and adherence to experimental observations. For instance, in a steady point vortex test, their method had an error of 1.904E-06, whereas a previous method had an error of 0.3581.</p>
-<h3>Why it matters</h3><p>This work presents a significant advancement in fluid simulation by successfully integrating modern neural network techniques with established fluid dynamics theory. By overcoming the memory and accuracy limitations of traditional flow map methods, Neural Flow Maps can produce highly detailed and physically accurate simulations of inviscid fluids over long periods. This has direct implications for visual effects in movies and games, where realistic fluid behavior is essential. Furthermore, it opens new avenues for scientific research, enabling more precise simulations of phenomena like turbulence, blood flow, or atmospheric dynamics, where capturing fine details and long-term evolution is critical. While the method is currently slower than real-time simulation techniques, its focus on quality and accuracy makes it ideal for offline rendering and scientific analysis. The paper effectively reformulates a long-standing simulation problem into a machine learning challenge, leveraging recent breakthroughs in neural representations to achieve unprecedented fidelity.</p>
+      <h3>Background</h3><p>The early universe underwent a period of rapid expansion called inflation, which is our best explanation for the large-scale structure we see today, like galaxies and the cosmic microwave background (CMB). However, the precise physics driving inflation is unknown. Inflation provides a unique window into physics at incredibly high energies, far beyond what we can replicate in Earth-based particle accelerators. The tiny fluctuations in the universe's density, imprinted during inflation, act like a &quot;cosmological collider.&quot; By studying the statistical patterns of these fluctuations, particularly their &quot;non-Gaussian&quot; correlations (deviations from a simple random distribution), we can learn about the fundamental particles and forces that were active during that era. The &quot;bispectrum&quot; is a key statistical measure of these three-point correlations. While simple models of inflation predict these correlations at &quot;tree-level&quot; (the most straightforward calculation), more complex and realistic models suggest that the dominant signal might arise from &quot;one-loop&quot; processes, which are more intricate quantum corrections. Until now, calculating these one-loop contributions for realistic scenarios, especially for particles with general masses, has been a major computational bottleneck, limiting our ability to compare theoretical predictions with actual observational data.</p>
+<h3>What they did</h3><p>This research introduces a novel numerical method to calculate these crucial one-loop contributions to the inflationary bispectrum. The process starts by using a technique called the &quot;Witten-Feynman parameterization&quot; to transform complex integrals representing quantum interactions in the curved spacetime of de Sitter space (a simplified model of the expanding universe) into a more manageable form. These transformed integrals, known as &quot;generalized Euler-Mellin integrals,&quot; involve products of polynomials raised to certain powers. The challenge arises when dealing with heavy particles: the exponents in these integrals can become complex numbers. This leads to highly &quot;oscillatory&quot; integrands, which are notoriously difficult for standard numerical integration techniques to handle accurately, often resulting in &quot;sign problems&quot; due to cancellations between large positive and negative values. To overcome this, the researchers developed a &quot;reduced Schwinger method.&quot; This method analytically integrates out a specific, highly oscillatory part of the integrand, transforming it into a well-behaved &quot;Gauss hypergeometric kernel.&quot; The remaining integrals, which are no longer as problematic, can then be tackled with standard numerical quadrature. They validated their method by successfully reproducing known analytical results for simpler, tree-level bispectrum shapes and then applied it to the more complex one-loop &quot;bubble&quot; and &quot;triangle&quot; diagrams, which are representative of realistic inflationary models.</p>
+<h3>What they found</h3><p>The primary achievement is the development of the first numerical method capable of evaluating the *complete* one-loop inflationary bispectrum for general external momenta and particle masses. They applied this method to a specific toy model involving a massive scalar particle interacting with the inflaton field. Their calculations revealed that for generic masses and interaction strengths, the &quot;triangle&quot; contribution to the bispectrum is not necessarily suppressed compared to the simpler &quot;bubble&quot; contribution, underscoring the need to calculate both for a complete prediction. While their method successfully computed these contributions, they found that the specific toy model they used produced bispectrum &quot;templates&quot; (theoretical shapes) that significantly overlapped with the standard &quot;equilateral&quot; shape, making it difficult to extract a novel signal from current CMB data. However, they remain hopeful that their method will yield more distinct and observable signals in other, more physically motivated models.</p>
+<h3>Why it matters</h3><p>This work represents a significant step forward in the &quot;cosmological collider&quot; program. By providing a robust numerical tool to calculate one-loop bispectrum contributions, it opens the door to analyzing a much broader class of inflationary models. Previously, calculations were largely restricted to simplified scenarios or specific kinematic limits. This new method allows for the creation of more accurate theoretical templates that can be directly compared with high-precision CMB data from missions like Planck. While the specific toy model they studied didn't yield a clear new signal, the methodology itself is crucial. It addresses a fundamental computational hurdle that has hindered progress in understanding the particle physics of the very early universe. This advancement is essential for extracting detailed information about the high-energy physics that governed inflation, potentially revealing new fundamental particles and forces that are otherwise inaccessible.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2312.14635</span>
+      <span class="arxiv-id">arXiv:2609.10673</span>
       <span></span>
-      <span>Submitted 2023-12-22</span>
+      <span>Submitted 2026-09-09</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2312.14635" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2312.14635" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2609.10673" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2609.10673" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-07 20:24 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-08 19:13 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Fluid Simulation on Neural Flow Maps</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>On the Numerical Integration of One-Loop Cosmological Collider Signals</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2312.14635",
-    title:     "Fluid Simulation on Neural Flow Maps",
-    date:      "Monday, December 7, 2026",
-    publishedDate: "2023-12-22",
-    absUrl:    "https://arxiv.org/abs/2312.14635",
+    id:        "2609.10673",
+    title:     "On the Numerical Integration of One-Loop Cosmological Collider Signals",
+    date:      "Tuesday, December 8, 2026",
+    publishedDate: "2026-09-09",
+    absUrl:    "https://arxiv.org/abs/2609.10673",
     audioUrl:  "today.mp3",
-    field:     "Physics",
-    fieldKey:  "physics",
+    field:     "Astrophysics",
+    fieldKey:  "astro",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
