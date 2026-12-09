@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>On the Numerical Integration of One-Loop Cosmological Collider Signals — One Journal A Day by Abhijeet</title>
+<title>Static systems with many black holes and positive cosmological constant — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="astro">
+<body data-field="math">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Tuesday, December 8, 2026</div>
+      <div class="date">Wednesday, December 9, 2026</div>
     </div>
-    <div class="field-name" data-date="Tuesday, December 8, 2026">Astrophysics</div>
-    <h1 class="paper-title">On the Numerical Integration of One-Loop Cosmological Collider Signals</h1>
-    <div class="authors">Michael Borinsky, Aidan Herderschee, Qianshu Lu</div>
+    <div class="field-name" data-date="Wednesday, December 9, 2026">Pure mathematics</div>
+    <h1 class="paper-title">Static systems with many black holes and positive cosmological constant</h1>
+    <div class="authors">Stephen McCormick</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research presents a new computational tool to precisely calculate a specific type of subtle signal from the very early universe, which could reveal details about cosmic inflation.  The early universe, shortly after the Big Bang, was thought to be expanding extremely rapidly, a period called inflation. During this time, quantum fluctuations, like tiny ripples, were stretched out. These ripples left imprints on the cosmic microwave background (CMB), the afterglow of the Big Bang. While simple models predict certain patterns in these imprints (the bispectrum), more complex processes, like &quot;one-loop diagrams&quot; in quantum field theory, can create more intricate patterns. These complex patterns, particularly &quot;triangle contributions,&quot; are crucial for understanding generic inflationary models but are computationally challenging to calculate. The paper develops a novel numerical method, the &quot;reduced Schwinger method,&quot; to overcome these challenges, enabling the first complete numerical evaluation of these one-loop signals across all possible configurations. This advancement allows for more accurate comparisons between theoretical predictions and actual CMB observations, potentially refining our understanding of the physics that governed the universe's earliest moments.</p>
+    <p>This research constructs theoretical models of the universe containing multiple black holes within a specific region, all while accounting for a repulsive force from the vacuum itself.</p><p>The core idea is that in a universe with a positive &quot;cosmological constant&quot; (which acts like a kind of anti-gravity pushing things apart), you can arrange many black holes, even with different masses, in a stable configuration. This stability arises because the universe's expansion counteracts the gravitational pull between the black holes. This work demonstrates that the usual &quot;uniqueness&quot; theorems for black holes, which suggest there's only one type of static black hole solution in certain scenarios, don't hold when this cosmic repulsion is present.</p><p>This is interesting because it challenges our fundamental understanding of how black holes behave in a universe like ours, suggesting a greater complexity and variety of possible cosmic structures than previously thought.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,38 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>The early universe underwent a period of rapid expansion called inflation, which is our best explanation for the large-scale structure we see today, like galaxies and the cosmic microwave background (CMB). However, the precise physics driving inflation is unknown. Inflation provides a unique window into physics at incredibly high energies, far beyond what we can replicate in Earth-based particle accelerators. The tiny fluctuations in the universe's density, imprinted during inflation, act like a &quot;cosmological collider.&quot; By studying the statistical patterns of these fluctuations, particularly their &quot;non-Gaussian&quot; correlations (deviations from a simple random distribution), we can learn about the fundamental particles and forces that were active during that era. The &quot;bispectrum&quot; is a key statistical measure of these three-point correlations. While simple models of inflation predict these correlations at &quot;tree-level&quot; (the most straightforward calculation), more complex and realistic models suggest that the dominant signal might arise from &quot;one-loop&quot; processes, which are more intricate quantum corrections. Until now, calculating these one-loop contributions for realistic scenarios, especially for particles with general masses, has been a major computational bottleneck, limiting our ability to compare theoretical predictions with actual observational data.</p>
-<h3>What they did</h3><p>This research introduces a novel numerical method to calculate these crucial one-loop contributions to the inflationary bispectrum. The process starts by using a technique called the &quot;Witten-Feynman parameterization&quot; to transform complex integrals representing quantum interactions in the curved spacetime of de Sitter space (a simplified model of the expanding universe) into a more manageable form. These transformed integrals, known as &quot;generalized Euler-Mellin integrals,&quot; involve products of polynomials raised to certain powers. The challenge arises when dealing with heavy particles: the exponents in these integrals can become complex numbers. This leads to highly &quot;oscillatory&quot; integrands, which are notoriously difficult for standard numerical integration techniques to handle accurately, often resulting in &quot;sign problems&quot; due to cancellations between large positive and negative values. To overcome this, the researchers developed a &quot;reduced Schwinger method.&quot; This method analytically integrates out a specific, highly oscillatory part of the integrand, transforming it into a well-behaved &quot;Gauss hypergeometric kernel.&quot; The remaining integrals, which are no longer as problematic, can then be tackled with standard numerical quadrature. They validated their method by successfully reproducing known analytical results for simpler, tree-level bispectrum shapes and then applied it to the more complex one-loop &quot;bubble&quot; and &quot;triangle&quot; diagrams, which are representative of realistic inflationary models.</p>
-<h3>What they found</h3><p>The primary achievement is the development of the first numerical method capable of evaluating the *complete* one-loop inflationary bispectrum for general external momenta and particle masses. They applied this method to a specific toy model involving a massive scalar particle interacting with the inflaton field. Their calculations revealed that for generic masses and interaction strengths, the &quot;triangle&quot; contribution to the bispectrum is not necessarily suppressed compared to the simpler &quot;bubble&quot; contribution, underscoring the need to calculate both for a complete prediction. While their method successfully computed these contributions, they found that the specific toy model they used produced bispectrum &quot;templates&quot; (theoretical shapes) that significantly overlapped with the standard &quot;equilateral&quot; shape, making it difficult to extract a novel signal from current CMB data. However, they remain hopeful that their method will yield more distinct and observable signals in other, more physically motivated models.</p>
-<h3>Why it matters</h3><p>This work represents a significant step forward in the &quot;cosmological collider&quot; program. By providing a robust numerical tool to calculate one-loop bispectrum contributions, it opens the door to analyzing a much broader class of inflationary models. Previously, calculations were largely restricted to simplified scenarios or specific kinematic limits. This new method allows for the creation of more accurate theoretical templates that can be directly compared with high-precision CMB data from missions like Planck. While the specific toy model they studied didn't yield a clear new signal, the methodology itself is crucial. It addresses a fundamental computational hurdle that has hindered progress in understanding the particle physics of the very early universe. This advancement is essential for extracting detailed information about the high-energy physics that governed inflation, potentially revealing new fundamental particles and forces that are otherwise inaccessible.</p>
+      <p>Here's an explainer of the research paper &quot;Static systems with many black holes and positive cosmological constant&quot;:</p>
+<h3>Background</h3><p>Imagine the universe as a vast, expanding fabric. General relativity tells us that massive objects like black holes warp this fabric, creating gravity. For a long time, physicists thought that in a static, unchanging universe (with no cosmological constant, which represents dark energy driving expansion), there was only one possible configuration for a single black hole: the Schwarzschild solution. This idea is called &quot;black hole uniqueness.&quot; However, when we introduce a positive cosmological constant, representing a universe that's actively pushing itself apart, things get more complicated. This paper asks: can we have multiple black holes sitting still, not moving relative to each other, in a universe with this cosmic expansion? And if so, does the old &quot;black hole uniqueness&quot; rule still hold?</p>
+<h3>What they did</h3><p>This research uses a sophisticated mathematical technique called a &quot;gluing construction.&quot; Think of it like building a complex structure by taking existing pieces and carefully joining them together. The starting point is a known, simple solution: either empty de Sitter space (which is like a universe with only the cosmological constant) or a Schwarzschild-de Sitter spacetime (a single black hole in a universe with a cosmological constant).</p><p>The core idea is to &quot;glue in&quot; small, idealized black holes onto a specific line within these existing solutions. The challenge is that simply placing these black holes would disrupt the static nature of the spacetime. The paper devises a way to mathematically adjust the spacetime around these new black holes so that they become an exact, static part of the overall structure. This involves:</p><p>1.</p>
+<h3>Gauge Fixing</h3><p>To handle the mathematical complexities of general relativity, they use a technique called &quot;DeTurck's trick.&quot; This is like choosing a specific coordinate system (a &quot;gauge&quot;) to simplify the equations, making them easier to solve.
+2.</p>
+<h3>Approximation</h3><p>They first create an approximate solution by placing small black holes near a critical point in the existing spacetime. This point is where the &quot;static potential&quot; (a mathematical function related to gravity) is maximized.
+3.</p>
+<h3>Linearization and Rigidity</h3><p>They analyze how small changes to the spacetime affect the equations. A key finding is that the background solutions (de Sitter and Schwarzschild-de Sitter) are &quot;infinitesimally rigid.&quot; This means that small, static deformations of these solutions are very constrained, and any such deformation that preserves certain properties (like surface gravity) must come from a simple change in coordinates. This rigidity is crucial for controlling the construction.
+4.</p>
+<h3>Balancing Act</h3><p>The gravitational pull between the small black holes would normally cause them to collapse. However, the positive cosmological constant acts like a constant outward push. The paper shows that by carefully choosing the positions of the black holes along a line, their mutual attraction can be precisely balanced by the cosmological expansion. This balance is determined by solving a system of equations that are analogous to Newtonian gravity problems. Brouwer's fixed-point theorem is used to guarantee that such equilibrium positions exist.</p>
+<h3>What they found</h3><p>The paper proves the existence of static spacetimes with a positive cosmological constant containing any number of black holes inside a &quot;cosmological horizon&quot; (the boundary beyond which we cannot see due to cosmic expansion). Specifically, they demonstrate two main results:</p><p>1.</p>
+<h3>Many Small Black Holes in de Sitter Space</h3><p>For any number $N$ of black holes with arbitrary mass ratios, and for sufficiently small masses, they can be placed on a line through the center of the static patch of de Sitter space. Their mutual gravitational attraction is perfectly balanced by the cosmological expansion.
+2.</p>
+<h3>One Large and Many Small Black Holes in Schwarzschild-de Sitter Space</h3><p>They can also construct solutions with one large black hole (similar to the original Schwarzschild-de Sitter solution) and any number of small black holes, also arranged on a line.</p><p>Crucially, these constructions show that &quot;static black hole uniqueness&quot; fails when there's a positive cosmological constant. The paper provides concrete mathematical theorems (Theorem A and Theorem B) detailing these findings, specifying surface gravities of the black holes and their relationship to the cosmological constant. For example, they show that for $N$ black holes with masses $\mu_1, \dots, \mu_N$, and for sufficiently small $m$, there exist stable black holes with surface gravities $1/(4\mu_a m)$ for $a=1, \dots, N$.</p>
+<h3>Why it matters</h3><p>This work has significant implications for our understanding of black holes and the structure of spacetime, particularly in the context of a universe with dark energy. It provides the first rigorous mathematical proof that multiple black holes can exist in a static configuration within a positively curved, expanding universe. This directly challenges the long-held notion of black hole uniqueness, which was previously thought to hold even in the presence of a cosmological constant.</p><p>For a non-specialist, the key takeaway is that the universe's expansion doesn't just push things apart; it can also play a crucial role in holding complex gravitational systems, like multiple black holes, in a stable, static balance. This opens up new avenues for theoretical exploration into the possible configurations of matter and gravity in our universe, especially as our understanding of dark energy and its effects evolves. The paper also highlights the power of advanced mathematical techniques like gluing constructions in tackling fundamental questions in physics.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2609.10673</span>
+      <span class="arxiv-id">arXiv:2612.13691</span>
       <span></span>
-      <span>Submitted 2026-09-09</span>
+      <span>Submitted 2026-12-08</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2609.10673" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2609.10673" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.13691" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.13691" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-08 19:13 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-09 21:55 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +597,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>On the Numerical Integration of One-Loop Cosmological Collider Signals</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Static systems with many black holes and positive cosmological constant</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +622,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2609.10673",
-    title:     "On the Numerical Integration of One-Loop Cosmological Collider Signals",
-    date:      "Tuesday, December 8, 2026",
-    publishedDate: "2026-09-09",
-    absUrl:    "https://arxiv.org/abs/2609.10673",
+    id:        "2612.13691",
+    title:     "Static systems with many black holes and positive cosmological constant",
+    date:      "Wednesday, December 9, 2026",
+    publishedDate: "2026-12-08",
+    absUrl:    "https://arxiv.org/abs/2612.13691",
     audioUrl:  "today.mp3",
-    field:     "Astrophysics",
-    fieldKey:  "astro",
+    field:     "Pure mathematics",
+    fieldKey:  "math",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
