@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Static systems with many black holes and positive cosmological constant — One Journal A Day by Abhijeet</title>
+<title>Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="math">
+<body data-field="ai">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Wednesday, December 9, 2026</div>
+      <div class="date">Thursday, December 10, 2026</div>
     </div>
-    <div class="field-name" data-date="Wednesday, December 9, 2026">Pure mathematics</div>
-    <h1 class="paper-title">Static systems with many black holes and positive cosmological constant</h1>
-    <div class="authors">Stephen McCormick</div>
+    <div class="field-name" data-date="Thursday, December 10, 2026">AI and machine learning</div>
+    <h1 class="paper-title">Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs</h1>
+    <div class="authors">Rachit Bansal, Aston Zhang, Rishabh Tiwari, Lovish Madaan, Sai Surya Duvvuri, Devvrit Khatri et al.</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research constructs theoretical models of the universe containing multiple black holes within a specific region, all while accounting for a repulsive force from the vacuum itself.</p><p>The core idea is that in a universe with a positive &quot;cosmological constant&quot; (which acts like a kind of anti-gravity pushing things apart), you can arrange many black holes, even with different masses, in a stable configuration. This stability arises because the universe's expansion counteracts the gravitational pull between the black holes. This work demonstrates that the usual &quot;uniqueness&quot; theorems for black holes, which suggest there's only one type of static black hole solution in certain scenarios, don't hold when this cosmic repulsion is present.</p><p>This is interesting because it challenges our fundamental understanding of how black holes behave in a universe like ours, suggesting a greater complexity and variety of possible cosmic structures than previously thought.</p>
+    <p>This research explores how to make very long text-understanding AI models, called Large Language Models (LLMs), actually useful.</p><p>Even though LLMs can now read millions of words at once, they often struggle to find and use the important information within that huge amount of text. Current methods that try to improve performance by having the AI &quot;think aloud&quot; with extra text during processing don't work well for long contexts because the important signals get lost. The core discovery is that a small amount of &quot;training&quot; specifically on the *given* long text, by making tiny adjustments to the AI's internal workings, is much more effective than just making the AI process more text. This targeted adjustment, using gradients, fixes the problem of signal dilution.</p><p>This matters because it suggests a more efficient way to get accurate answers from AI that can handle vast amounts of information, like summarizing lengthy documents or answering questions about complex legal texts.</p>
   </article>
 
   <details class="deep">
@@ -555,38 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <p>Here's an explainer of the research paper &quot;Static systems with many black holes and positive cosmological constant&quot;:</p>
-<h3>Background</h3><p>Imagine the universe as a vast, expanding fabric. General relativity tells us that massive objects like black holes warp this fabric, creating gravity. For a long time, physicists thought that in a static, unchanging universe (with no cosmological constant, which represents dark energy driving expansion), there was only one possible configuration for a single black hole: the Schwarzschild solution. This idea is called &quot;black hole uniqueness.&quot; However, when we introduce a positive cosmological constant, representing a universe that's actively pushing itself apart, things get more complicated. This paper asks: can we have multiple black holes sitting still, not moving relative to each other, in a universe with this cosmic expansion? And if so, does the old &quot;black hole uniqueness&quot; rule still hold?</p>
-<h3>What they did</h3><p>This research uses a sophisticated mathematical technique called a &quot;gluing construction.&quot; Think of it like building a complex structure by taking existing pieces and carefully joining them together. The starting point is a known, simple solution: either empty de Sitter space (which is like a universe with only the cosmological constant) or a Schwarzschild-de Sitter spacetime (a single black hole in a universe with a cosmological constant).</p><p>The core idea is to &quot;glue in&quot; small, idealized black holes onto a specific line within these existing solutions. The challenge is that simply placing these black holes would disrupt the static nature of the spacetime. The paper devises a way to mathematically adjust the spacetime around these new black holes so that they become an exact, static part of the overall structure. This involves:</p><p>1.</p>
-<h3>Gauge Fixing</h3><p>To handle the mathematical complexities of general relativity, they use a technique called &quot;DeTurck's trick.&quot; This is like choosing a specific coordinate system (a &quot;gauge&quot;) to simplify the equations, making them easier to solve.
-2.</p>
-<h3>Approximation</h3><p>They first create an approximate solution by placing small black holes near a critical point in the existing spacetime. This point is where the &quot;static potential&quot; (a mathematical function related to gravity) is maximized.
-3.</p>
-<h3>Linearization and Rigidity</h3><p>They analyze how small changes to the spacetime affect the equations. A key finding is that the background solutions (de Sitter and Schwarzschild-de Sitter) are &quot;infinitesimally rigid.&quot; This means that small, static deformations of these solutions are very constrained, and any such deformation that preserves certain properties (like surface gravity) must come from a simple change in coordinates. This rigidity is crucial for controlling the construction.
-4.</p>
-<h3>Balancing Act</h3><p>The gravitational pull between the small black holes would normally cause them to collapse. However, the positive cosmological constant acts like a constant outward push. The paper shows that by carefully choosing the positions of the black holes along a line, their mutual attraction can be precisely balanced by the cosmological expansion. This balance is determined by solving a system of equations that are analogous to Newtonian gravity problems. Brouwer's fixed-point theorem is used to guarantee that such equilibrium positions exist.</p>
-<h3>What they found</h3><p>The paper proves the existence of static spacetimes with a positive cosmological constant containing any number of black holes inside a &quot;cosmological horizon&quot; (the boundary beyond which we cannot see due to cosmic expansion). Specifically, they demonstrate two main results:</p><p>1.</p>
-<h3>Many Small Black Holes in de Sitter Space</h3><p>For any number $N$ of black holes with arbitrary mass ratios, and for sufficiently small masses, they can be placed on a line through the center of the static patch of de Sitter space. Their mutual gravitational attraction is perfectly balanced by the cosmological expansion.
-2.</p>
-<h3>One Large and Many Small Black Holes in Schwarzschild-de Sitter Space</h3><p>They can also construct solutions with one large black hole (similar to the original Schwarzschild-de Sitter solution) and any number of small black holes, also arranged on a line.</p><p>Crucially, these constructions show that &quot;static black hole uniqueness&quot; fails when there's a positive cosmological constant. The paper provides concrete mathematical theorems (Theorem A and Theorem B) detailing these findings, specifying surface gravities of the black holes and their relationship to the cosmological constant. For example, they show that for $N$ black holes with masses $\mu_1, \dots, \mu_N$, and for sufficiently small $m$, there exist stable black holes with surface gravities $1/(4\mu_a m)$ for $a=1, \dots, N$.</p>
-<h3>Why it matters</h3><p>This work has significant implications for our understanding of black holes and the structure of spacetime, particularly in the context of a universe with dark energy. It provides the first rigorous mathematical proof that multiple black holes can exist in a static configuration within a positively curved, expanding universe. This directly challenges the long-held notion of black hole uniqueness, which was previously thought to hold even in the presence of a cosmological constant.</p><p>For a non-specialist, the key takeaway is that the universe's expansion doesn't just push things apart; it can also play a crucial role in holding complex gravitational systems, like multiple black holes, in a stable, static balance. This opens up new avenues for theoretical exploration into the possible configurations of matter and gravity in our universe, especially as our understanding of dark energy and its effects evolves. The paper also highlights the power of advanced mathematical techniques like gluing constructions in tackling fundamental questions in physics.</p>
+      <h3>Background</h3><p>Large Language Models (LLMs) are becoming increasingly capable of processing vast amounts of text, with some now handling millions of &quot;tokens&quot; (words or parts of words) at once. This ability is crucial for tasks like analyzing entire books, understanding long conversations, or sifting through massive codebases. However, researchers have observed that even though these models can *take in* so much text, they often struggle to *reliably use* all of it. They might miss important details buried deep within the text. Meanwhile, another trend in LLMs is to use more computational power during the &quot;inference&quot; stage (when the model is generating an answer) to improve performance. A common way to do this is by having the model generate &quot;thinking tokens&quot; – intermediate steps of reasoning before giving the final answer, similar to how a human might work through a complex problem. This paper investigates why LLMs still struggle with very long texts, even when using these extra &quot;thinking&quot; steps, and proposes a new way to use inference-time computation more effectively.</p>
+<h3>What they did</h3><p>The core problem identified is &quot;score dilution&quot; in the self-attention mechanism, which is how LLMs weigh the importance of different tokens in the input. In simple terms, when there are many tokens, especially &quot;distractor&quot; tokens that aren't relevant to the task, the attention mechanism struggles to assign enough importance to the truly relevant &quot;target&quot; token. This is like trying to find a specific needle in an increasingly large haystack; the needle's signal gets diluted by all the hay. The paper argues that current methods, like generating &quot;thinking tokens,&quot; don't solve this because they use the same static attention mechanism that's already failing.</p><p>To address this, the researchers propose &quot;query-only test-time training&quot; (qTTT). This is a technique where, during inference, the model undergoes a small amount of targeted &quot;training&quot; specifically on the input context it's currently processing. Instead of retraining the entire model, qTTT focuses on making minor adjustments to the &quot;query&quot; projections within the attention layers. The &quot;keys&quot; and &quot;values&quot; (other components of attention that represent the information in the text) are computed once and then kept fixed. This allows the model to adapt how it *looks for* relevant information (by adjusting its queries) without re-processing the entire long context repeatedly, which would be computationally very expensive. Essentially, it's a way to fine-tune the model's focus on the specific long text it's given, rather than just trying to generate more reasoning steps with an unchanged focus.</p>
+<h3>What they found</h3><p>Experiments on specially designed &quot;sandbox&quot; tasks and established long-context benchmarks like LongBench-v2 and ZeroScrolls showed that qTTT significantly outperforms existing methods. For example, on the Qwen3-4B model, qTTT achieved average improvements of 12.6 percentage points on LongBench-v2 and 14.1 percentage points on ZeroScrolls. Crucially, these improvements were seen even when comparing qTTT against &quot;thinking token&quot; strategies that were matched in terms of computational cost (FLOPs – a measure of computation). While &quot;thinking tokens&quot; showed rapidly diminishing returns as context length increased, qTTT consistently improved performance. The researchers also found that qTTT was particularly effective for tasks requiring retrieval of information and multi-hop reasoning, validating their &quot;score dilution&quot; hypothesis.</p>
+<h3>Why it matters</h3><p>This research offers a practical insight into how to best utilize computational resources when working with LLMs that handle long contexts. The key takeaway is that for tasks involving very long texts, spending a small amount of inference-time computation on adapting the model's focus (via qTTT) is more effective than simply generating more intermediate &quot;thinking&quot; tokens. This suggests a shift in strategy: instead of trying to brute-force understanding with more steps, it's better to make the model more adept at finding and utilizing the relevant information within the given context. This could lead to more efficient and accurate LLMs for applications that rely on processing extensive documents, code, or dialogue histories. While qTTT shows great promise, its effectiveness might vary depending on the specific task, and further exploration into the trade-offs between the number of qTTT steps and the size of the adapted text spans could yield even better results.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.13691</span>
+      <span class="arxiv-id">arXiv:2512.13898</span>
       <span></span>
-      <span>Submitted 2026-12-08</span>
+      <span>Submitted 2025-12-15</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.13691" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.13691" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2512.13898" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2512.13898" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-09 21:55 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-10 23:40 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -597,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Static systems with many black holes and positive cosmological constant</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -622,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.13691",
-    title:     "Static systems with many black holes and positive cosmological constant",
-    date:      "Wednesday, December 9, 2026",
-    publishedDate: "2026-12-08",
-    absUrl:    "https://arxiv.org/abs/2612.13691",
+    id:        "2512.13898",
+    title:     "Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs",
+    date:      "Thursday, December 10, 2026",
+    publishedDate: "2025-12-15",
+    absUrl:    "https://arxiv.org/abs/2512.13898",
     audioUrl:  "today.mp3",
-    field:     "Pure mathematics",
-    fieldKey:  "math",
+    field:     "AI and machine learning",
+    fieldKey:  "ai",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
