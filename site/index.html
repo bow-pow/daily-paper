@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs — One Journal A Day by Abhijeet</title>
+<title>Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="ai">
+<body data-field="applied">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Thursday, December 10, 2026</div>
+      <div class="date">Saturday, December 12, 2026</div>
     </div>
-    <div class="field-name" data-date="Thursday, December 10, 2026">AI and machine learning</div>
-    <h1 class="paper-title">Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs</h1>
-    <div class="authors">Rachit Bansal, Aston Zhang, Rishabh Tiwari, Lovish Madaan, Sai Surya Duvvuri, Devvrit Khatri et al.</div>
+    <div class="field-name" data-date="Saturday, December 12, 2026">Applied mathematics</div>
+    <h1 class="paper-title">Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D</h1>
+    <div class="authors">Antonio Cocan, Maarten V. de Hoop, Joonas Ilmavirta, Matti Lassas, Anthony Várilly-Alvarado</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research explores how to make very long text-understanding AI models, called Large Language Models (LLMs), actually useful.</p><p>Even though LLMs can now read millions of words at once, they often struggle to find and use the important information within that huge amount of text. Current methods that try to improve performance by having the AI &quot;think aloud&quot; with extra text during processing don't work well for long contexts because the important signals get lost. The core discovery is that a small amount of &quot;training&quot; specifically on the *given* long text, by making tiny adjustments to the AI's internal workings, is much more effective than just making the AI process more text. This targeted adjustment, using gradients, fixes the problem of signal dilution.</p><p>This matters because it suggests a more efficient way to get accurate answers from AI that can handle vast amounts of information, like summarizing lengthy documents or answering questions about complex legal texts.</p>
+    <p>This research investigates how to uniquely identify a material's internal structure, represented by a &quot;stiffness tensor,&quot; by observing how waves travel through it, described by its &quot;slowness surface.&quot;</p><p>The core finding is that for many materials, especially those with certain symmetries like those found in orthotropic materials (think wood grain), there can be multiple internal structures that produce the same wave-travel pattern. However, for most &quot;well-behaved&quot; materials (positive-definite tensors), the wave-travel pattern *does* uniquely determine the material's stiffness, and this identification is stable, meaning small changes in the wave pattern lead to small changes in the identified stiffness. Reducibility, a mathematical property related to the complexity of the wave-travel pattern, is directly linked to these cases of nonuniqueness and instability.</p><p>This work is interesting because it clarifies the fundamental limits of how well we can &quot;see&quot; inside materials using wave-based imaging techniques, which are crucial in fields like medical imaging and non-destructive testing.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Large Language Models (LLMs) are becoming increasingly capable of processing vast amounts of text, with some now handling millions of &quot;tokens&quot; (words or parts of words) at once. This ability is crucial for tasks like analyzing entire books, understanding long conversations, or sifting through massive codebases. However, researchers have observed that even though these models can *take in* so much text, they often struggle to *reliably use* all of it. They might miss important details buried deep within the text. Meanwhile, another trend in LLMs is to use more computational power during the &quot;inference&quot; stage (when the model is generating an answer) to improve performance. A common way to do this is by having the model generate &quot;thinking tokens&quot; – intermediate steps of reasoning before giving the final answer, similar to how a human might work through a complex problem. This paper investigates why LLMs still struggle with very long texts, even when using these extra &quot;thinking&quot; steps, and proposes a new way to use inference-time computation more effectively.</p>
-<h3>What they did</h3><p>The core problem identified is &quot;score dilution&quot; in the self-attention mechanism, which is how LLMs weigh the importance of different tokens in the input. In simple terms, when there are many tokens, especially &quot;distractor&quot; tokens that aren't relevant to the task, the attention mechanism struggles to assign enough importance to the truly relevant &quot;target&quot; token. This is like trying to find a specific needle in an increasingly large haystack; the needle's signal gets diluted by all the hay. The paper argues that current methods, like generating &quot;thinking tokens,&quot; don't solve this because they use the same static attention mechanism that's already failing.</p><p>To address this, the researchers propose &quot;query-only test-time training&quot; (qTTT). This is a technique where, during inference, the model undergoes a small amount of targeted &quot;training&quot; specifically on the input context it's currently processing. Instead of retraining the entire model, qTTT focuses on making minor adjustments to the &quot;query&quot; projections within the attention layers. The &quot;keys&quot; and &quot;values&quot; (other components of attention that represent the information in the text) are computed once and then kept fixed. This allows the model to adapt how it *looks for* relevant information (by adjusting its queries) without re-processing the entire long context repeatedly, which would be computationally very expensive. Essentially, it's a way to fine-tune the model's focus on the specific long text it's given, rather than just trying to generate more reasoning steps with an unchanged focus.</p>
-<h3>What they found</h3><p>Experiments on specially designed &quot;sandbox&quot; tasks and established long-context benchmarks like LongBench-v2 and ZeroScrolls showed that qTTT significantly outperforms existing methods. For example, on the Qwen3-4B model, qTTT achieved average improvements of 12.6 percentage points on LongBench-v2 and 14.1 percentage points on ZeroScrolls. Crucially, these improvements were seen even when comparing qTTT against &quot;thinking token&quot; strategies that were matched in terms of computational cost (FLOPs – a measure of computation). While &quot;thinking tokens&quot; showed rapidly diminishing returns as context length increased, qTTT consistently improved performance. The researchers also found that qTTT was particularly effective for tasks requiring retrieval of information and multi-hop reasoning, validating their &quot;score dilution&quot; hypothesis.</p>
-<h3>Why it matters</h3><p>This research offers a practical insight into how to best utilize computational resources when working with LLMs that handle long contexts. The key takeaway is that for tasks involving very long texts, spending a small amount of inference-time computation on adapting the model's focus (via qTTT) is more effective than simply generating more intermediate &quot;thinking&quot; tokens. This suggests a shift in strategy: instead of trying to brute-force understanding with more steps, it's better to make the model more adept at finding and utilizing the relevant information within the given context. This could lead to more efficient and accurate LLMs for applications that rely on processing extensive documents, code, or dialogue histories. While qTTT shows great promise, its effectiveness might vary depending on the specific task, and further exploration into the trade-offs between the number of qTTT steps and the size of the adapted text spans could yield even better results.</p>
+      <h3>Background</h3><p>Imagine you have a material, like a piece of rubber or metal. How it stretches and springs back is described by something called its &quot;stiffness tensor.&quot; This tensor tells us how forces applied to the material create deformations, and importantly, how fast different kinds of waves (like sound or seismic waves) travel through it in different directions. This speed-wave relationship is captured by a &quot;slowness surface.&quot; The big question this paper tackles is: if you can measure this slowness surface, can you perfectly figure out the original stiffness tensor? And if you can, is that reconstruction stable, meaning small errors in your measurement don't lead to huge errors in your conclusion?</p>
+<h3>What they did</h3><p>This research dives deep into the mathematical relationship between a material's stiffness tensor and its slowness surface in two dimensions. They represent the stiffness tensor using six numbers (components) and the slowness surface using a specific type of mathematical object called a polynomial. The core of their approach involves analyzing this relationship by looking at special cases where things might go wrong. They identify a particular class of stiffness tensors, called &quot;orthotropic tensors,&quot; which have a specific type of rectangular symmetry. These tensors are characterized by a special polynomial, R(a). They then investigate when the mapping from stiffness tensors to their slowness polynomials is not one-to-one (meaning multiple tensors can produce the same slowness surface) and when this mapping is not &quot;stable&quot; (meaning small changes in the slowness surface lead to large changes in the recovered tensor). They use advanced algebraic geometry tools, like studying polynomial equations and their solutions, to pin down exactly where these problems occur.</p>
+<h3>What they found</h3><p>The key finding is that all the &quot;problematic&quot; cases – where a stiffness tensor cannot be uniquely determined from its slowness surface, or where the determination is unstable – are confined to the set of orthotropic tensors. For any stiffness tensor that is *not* orthotropic (they call these &quot;oblique&quot;), its slowness surface uniquely and stably determines the tensor. Specifically, they found that if a stiffness tensor is positive-definite (meaning it behaves physically well), its slowness polynomial is &quot;squarefree,&quot; meaning it doesn't have repeated factors, which is good for uniqueness. Reducibility (factorization) of the slowness polynomial only happens for orthotropic tensors. Non-uniqueness (multiple tensors giving the same slowness surface) is also confined to this orthotropic set, and the &quot;closure&quot; (a mathematical concept of filling in gaps) of this non-unique set is precisely the orthotropic locus. They also characterize the exact conditions under which the mapping from stiffness tensors to slowness polynomials fails to be locally Lipschitz stable, which is related to the &quot;rank&quot; of a mathematical object called the Jacobian matrix. For positive-definite tensors, this instability only occurs on the orthotropic locus.</p>
+<h3>Why it matters</h3><p>This work provides a clear, mathematically precise answer to when we can reliably reconstruct a material's properties from wave propagation data. For practical applications in fields like geophysics or materials science, knowing when a measurement uniquely and stably tells you about the material is crucial. The paper establishes that if a material is not orthotropic, you can be confident in recovering its stiffness tensor from its slowness surface. The orthotropic case, while mathematically interesting and representing materials with rectangular symmetry, is where the &quot;edge cases&quot; and potential ambiguities lie. This research offers a concrete mathematical criterion (checking if the orthotropic polynomial R(a) is zero) to identify these problematic cases, guiding future research and applications where precise material characterization is needed. The paper also highlights that for a specific oblique positive-definite tensor, like the example given with components (2, 1, 1; 1, 4, 1; 1, 1, 2), the slowness polynomial is irreducible, and the tensor is uniquely and stably determined.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2512.13898</span>
+      <span class="arxiv-id">arXiv:2612.06146</span>
       <span></span>
-      <span>Submitted 2025-12-15</span>
+      <span>Submitted 2026-12-03</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2512.13898" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2512.13898" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.06146" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.06146" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-10 23:40 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-12 00:01 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2512.13898",
-    title:     "Let's (not) just put things in Context: Test-Time Training for Long-Context LLMs",
-    date:      "Thursday, December 10, 2026",
-    publishedDate: "2025-12-15",
-    absUrl:    "https://arxiv.org/abs/2512.13898",
+    id:        "2612.06146",
+    title:     "Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D",
+    date:      "Saturday, December 12, 2026",
+    publishedDate: "2026-12-03",
+    absUrl:    "https://arxiv.org/abs/2612.06146",
     audioUrl:  "today.mp3",
-    field:     "AI and machine learning",
-    fieldKey:  "ai",
+    field:     "Applied mathematics",
+    fieldKey:  "applied",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
