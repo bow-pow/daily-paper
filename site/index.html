@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D — One Journal A Day by Abhijeet</title>
+<title>PT-symmetric quantum mechanics — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -496,8 +496,8 @@
       <div class="date">Saturday, December 12, 2026</div>
     </div>
     <div class="field-name" data-date="Saturday, December 12, 2026">Applied mathematics</div>
-    <h1 class="paper-title">Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D</h1>
-    <div class="authors">Antonio Cocan, Maarten V. de Hoop, Joonas Ilmavirta, Matti Lassas, Anthony Várilly-Alvarado</div>
+    <h1 class="paper-title">PT-symmetric quantum mechanics</h1>
+    <div class="authors">Carl M. Bender, Daniel W. Hook</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research investigates how to uniquely identify a material's internal structure, represented by a &quot;stiffness tensor,&quot; by observing how waves travel through it, described by its &quot;slowness surface.&quot;</p><p>The core finding is that for many materials, especially those with certain symmetries like those found in orthotropic materials (think wood grain), there can be multiple internal structures that produce the same wave-travel pattern. However, for most &quot;well-behaved&quot; materials (positive-definite tensors), the wave-travel pattern *does* uniquely determine the material's stiffness, and this identification is stable, meaning small changes in the wave pattern lead to small changes in the identified stiffness. Reducibility, a mathematical property related to the complexity of the wave-travel pattern, is directly linked to these cases of nonuniqueness and instability.</p><p>This work is interesting because it clarifies the fundamental limits of how well we can &quot;see&quot; inside materials using wave-based imaging techniques, which are crucial in fields like medical imaging and non-destructive testing.</p>
+    <p>This paper explores a surprising new way to describe quantum systems that challenges a fundamental assumption about how they behave.</p><p>Normally, physicists believe that the mathematical description of a quantum system, called its Hamiltonian, must be &quot;Hermitian&quot; to ensure the system is physically sensible (meaning it has stable energy levels and behaves predictably over time). However, this work shows that Hamiltonians which are &quot;PT-symmetric&quot; (meaning they are invariant under combined parity and time reversal operations) can also lead to physically acceptable quantum systems, even if they aren't Hermitian. This opens up a whole new class of possible quantum descriptions.</p><p>This is interesting because it suggests that our understanding of the fundamental rules governing the universe might be broader than we thought, potentially leading to new technologies or a deeper understanding of existing ones.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine you have a material, like a piece of rubber or metal. How it stretches and springs back is described by something called its &quot;stiffness tensor.&quot; This tensor tells us how forces applied to the material create deformations, and importantly, how fast different kinds of waves (like sound or seismic waves) travel through it in different directions. This speed-wave relationship is captured by a &quot;slowness surface.&quot; The big question this paper tackles is: if you can measure this slowness surface, can you perfectly figure out the original stiffness tensor? And if you can, is that reconstruction stable, meaning small errors in your measurement don't lead to huge errors in your conclusion?</p>
-<h3>What they did</h3><p>This research dives deep into the mathematical relationship between a material's stiffness tensor and its slowness surface in two dimensions. They represent the stiffness tensor using six numbers (components) and the slowness surface using a specific type of mathematical object called a polynomial. The core of their approach involves analyzing this relationship by looking at special cases where things might go wrong. They identify a particular class of stiffness tensors, called &quot;orthotropic tensors,&quot; which have a specific type of rectangular symmetry. These tensors are characterized by a special polynomial, R(a). They then investigate when the mapping from stiffness tensors to their slowness polynomials is not one-to-one (meaning multiple tensors can produce the same slowness surface) and when this mapping is not &quot;stable&quot; (meaning small changes in the slowness surface lead to large changes in the recovered tensor). They use advanced algebraic geometry tools, like studying polynomial equations and their solutions, to pin down exactly where these problems occur.</p>
-<h3>What they found</h3><p>The key finding is that all the &quot;problematic&quot; cases – where a stiffness tensor cannot be uniquely determined from its slowness surface, or where the determination is unstable – are confined to the set of orthotropic tensors. For any stiffness tensor that is *not* orthotropic (they call these &quot;oblique&quot;), its slowness surface uniquely and stably determines the tensor. Specifically, they found that if a stiffness tensor is positive-definite (meaning it behaves physically well), its slowness polynomial is &quot;squarefree,&quot; meaning it doesn't have repeated factors, which is good for uniqueness. Reducibility (factorization) of the slowness polynomial only happens for orthotropic tensors. Non-uniqueness (multiple tensors giving the same slowness surface) is also confined to this orthotropic set, and the &quot;closure&quot; (a mathematical concept of filling in gaps) of this non-unique set is precisely the orthotropic locus. They also characterize the exact conditions under which the mapping from stiffness tensors to slowness polynomials fails to be locally Lipschitz stable, which is related to the &quot;rank&quot; of a mathematical object called the Jacobian matrix. For positive-definite tensors, this instability only occurs on the orthotropic locus.</p>
-<h3>Why it matters</h3><p>This work provides a clear, mathematically precise answer to when we can reliably reconstruct a material's properties from wave propagation data. For practical applications in fields like geophysics or materials science, knowing when a measurement uniquely and stably tells you about the material is crucial. The paper establishes that if a material is not orthotropic, you can be confident in recovering its stiffness tensor from its slowness surface. The orthotropic case, while mathematically interesting and representing materials with rectangular symmetry, is where the &quot;edge cases&quot; and potential ambiguities lie. This research offers a concrete mathematical criterion (checking if the orthotropic polynomial R(a) is zero) to identify these problematic cases, guiding future research and applications where precise material characterization is needed. The paper also highlights that for a specific oblique positive-definite tensor, like the example given with components (2, 1, 1; 1, 4, 1; 1, 1, 2), the slowness polynomial is irreducible, and the tensor is uniquely and stably determined.</p>
+      <h3>Background</h3><p>In quantum mechanics, the fundamental equation describing a system's energy and behavior is the Schrödinger equation. The operator that represents the system's total energy is called the Hamiltonian. For a quantum system to be considered &quot;physically acceptable&quot; – meaning its energy levels are all positive and it conserves probability over time (unitarity) – its Hamiltonian has traditionally been required to be &quot;Hermitian.&quot; A Hermitian operator has a specific mathematical property (it equals its own conjugate transpose) that guarantees its eigenvalues (the possible energy values) are real numbers. This paper explores a surprising idea: what if we relax this strict requirement of Hermiticity? Could a Hamiltonian that isn't Hermitian still describe a physically valid quantum system? This research is motivated by the possibility of finding new, potentially richer, and more complex quantum theories by exploring Hamiltonians that are not Hermitian but possess a different kind of symmetry.</p>
+<h3>What they did</h3><p>The core idea explored is &quot;PT symmetry,&quot; which stands for combined Parity (P) and Time-reversal (T) symmetry. Parity symmetry means the laws of physics are the same if you reverse the direction of space (like looking in a mirror). Time-reversal symmetry means the laws of physics are the same if you reverse the direction of time. A Hamiltonian is PT-symmetric if it remains unchanged under this combined P and T operation. The authors start by showing that while Hermiticity guarantees real energy eigenvalues, PT symmetry can *also* lead to real energy eigenvalues, even if the Hamiltonian itself contains complex numbers and is not Hermitian.</p><p>They illustrate this by deforming a well-understood system, the quantum harmonic oscillator (like a mass on a spring), into a non-Hermitian but PT-symmetric version. For example, they introduce a term `εix` to the standard harmonic oscillator Hamiltonian `H = p²/2 + x²/2`. When `ε` is zero, the Hamiltonian is Hermitian and has real, positive energy levels. However, they demonstrate that even when `ε` is non-zero, making the Hamiltonian non-Hermitian, the energy levels can *remain* real and positive, as long as PT symmetry is &quot;unbroken.&quot; They also explore more complex deformations, like `H = p² + x²(ix)ε`, and show how the reality of the energy spectrum can depend on the value of the deformation parameter `ε`. The behavior of these energy levels can change dramatically at specific points, called &quot;PT transitions,&quot; where the spectrum can shift from being entirely real to having complex-conjugate pairs of energies. They also use a 2x2 matrix example, inspired by optical fiber experiments, to show how PT symmetry can manifest in systems with gain and loss, leading to a transition between equilibrium and non-equilibrium states.</p>
+<h3>What they found</h3><p>The central finding is that PT-symmetric Hamiltonians, even when non-Hermitian, can indeed describe physically acceptable quantum systems with real, positive energy spectra. They show that the standard requirement of Hermiticity is sufficient but not necessary for a real spectrum. For instance, the deformed harmonic oscillator `H = p²/2 + x²/2 + εix` has real eigenvalues `En = n + 1/2 (1 + ε²)` for all real `ε`, even though it's non-Hermitian for `ε ≠ 0`.</p><p>They also discovered that PT-symmetric systems can exhibit &quot;PT transitions.&quot; In the example `H = p² + x²(ix)ε`, the energy spectrum is entirely real for `ε ≥ 0` (unbroken PT symmetry) but becomes complex for `ε &lt; 0` (broken PT symmetry). This transition point `ε = 0` is where the Hamiltonian becomes Hermitian again. In contrast, a 2x2 matrix model representing coupled systems with gain and loss shows PT transitions where the Hamiltonian *doesn't* become Hermitian at the transition. This highlights that PT-symmetric systems can have properties intermediate between closed (Hermitian) and open quantum systems.</p>
+<h3>Why it matters</h3><p>This research fundamentally challenges a long-held assumption in quantum mechanics: that only Hermitian Hamiltonians can describe physical reality. By demonstrating that PT symmetry offers an alternative route to physically acceptable quantum theories, it opens up a vast new landscape of theoretical possibilities. This has significant implications for understanding complex quantum phenomena, potentially leading to new theoretical frameworks in areas like condensed matter physics, quantum optics, and even particle physics. The existence of PT transitions suggests that physical systems can undergo qualitative changes in their behavior as parameters are varied, moving between states with real energies and states with complex energies. This has experimental relevance, as demonstrated by the optical fiber experiments which mimic these PT-symmetric behaviors. While the mathematical tools used (complex analysis, asymptotic methods) are advanced, the core takeaway for a non-specialist is that the universe might be governed by a broader set of rules than previously thought, allowing for non-Hermitian but still physically meaningful quantum descriptions.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.06146</span>
+      <span class="arxiv-id">arXiv:2312.17386</span>
       <span></span>
-      <span>Submitted 2026-12-03</span>
+      <span>Submitted 2023-12-28</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.06146" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.06146" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2312.17386" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2312.17386" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-12 00:01 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-12 22:51 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>PT-symmetric quantum mechanics</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,11 +611,11 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.06146",
-    title:     "Characterization of uniqueness, stability, and reducibility for stiffness tensors in 2D",
+    id:        "2312.17386",
+    title:     "PT-symmetric quantum mechanics",
     date:      "Saturday, December 12, 2026",
-    publishedDate: "2026-12-03",
-    absUrl:    "https://arxiv.org/abs/2612.06146",
+    publishedDate: "2023-12-28",
+    absUrl:    "https://arxiv.org/abs/2312.17386",
     audioUrl:  "today.mp3",
     field:     "Applied mathematics",
     fieldKey:  "applied",
