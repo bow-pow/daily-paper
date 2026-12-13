@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>PT-symmetric quantum mechanics — One Journal A Day by Abhijeet</title>
+<title>Krylov spread complexity as holographic complexity beyond JT gravity — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="applied">
+<body data-field="quantum">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Saturday, December 12, 2026</div>
+      <div class="date">Sunday, December 13, 2026</div>
     </div>
-    <div class="field-name" data-date="Saturday, December 12, 2026">Applied mathematics</div>
-    <h1 class="paper-title">PT-symmetric quantum mechanics</h1>
-    <div class="authors">Carl M. Bender, Daniel W. Hook</div>
+    <div class="field-name" data-date="Sunday, December 13, 2026">Quantum and condensed matter</div>
+    <h1 class="paper-title">Krylov spread complexity as holographic complexity beyond JT gravity</h1>
+    <div class="authors">Michal P. Heller, Jacopo Papalini, Tim Schuhmann</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This paper explores a surprising new way to describe quantum systems that challenges a fundamental assumption about how they behave.</p><p>Normally, physicists believe that the mathematical description of a quantum system, called its Hamiltonian, must be &quot;Hermitian&quot; to ensure the system is physically sensible (meaning it has stable energy levels and behaves predictably over time). However, this work shows that Hamiltonians which are &quot;PT-symmetric&quot; (meaning they are invariant under combined parity and time reversal operations) can also lead to physically acceptable quantum systems, even if they aren't Hermitian. This opens up a whole new class of possible quantum descriptions.</p><p>This is interesting because it suggests that our understanding of the fundamental rules governing the universe might be broader than we thought, potentially leading to new technologies or a deeper understanding of existing ones.</p>
+    <p>This research explores a new way to measure the &quot;complexity&quot; of quantum systems, specifically in the context of black holes and their theoretical descriptions.</p><p>The core idea is to connect a measure of quantum spread called &quot;Krylov spread complexity&quot; in a simplified model of quantum particles (the SYK model) to a geometric measure of complexity in a gravitational theory (the &quot;complexity = volume&quot; proposal). Previously, this connection only worked at very high temperatures. This work shows the match holds even at lower temperatures and includes quantum effects, by using a specific type of gravity called sine-dilaton gravity. This allows for the identification of the first quantum correction to the complexity = volume idea, suggesting it represents the complexity of quantum fields within the gravitational system.</p><p>This is interesting because it offers a concrete way to understand how quantum information behaves in extreme environments like black holes, potentially shedding light on fundamental questions about gravity and quantum mechanics.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>In quantum mechanics, the fundamental equation describing a system's energy and behavior is the Schrödinger equation. The operator that represents the system's total energy is called the Hamiltonian. For a quantum system to be considered &quot;physically acceptable&quot; – meaning its energy levels are all positive and it conserves probability over time (unitarity) – its Hamiltonian has traditionally been required to be &quot;Hermitian.&quot; A Hermitian operator has a specific mathematical property (it equals its own conjugate transpose) that guarantees its eigenvalues (the possible energy values) are real numbers. This paper explores a surprising idea: what if we relax this strict requirement of Hermiticity? Could a Hamiltonian that isn't Hermitian still describe a physically valid quantum system? This research is motivated by the possibility of finding new, potentially richer, and more complex quantum theories by exploring Hamiltonians that are not Hermitian but possess a different kind of symmetry.</p>
-<h3>What they did</h3><p>The core idea explored is &quot;PT symmetry,&quot; which stands for combined Parity (P) and Time-reversal (T) symmetry. Parity symmetry means the laws of physics are the same if you reverse the direction of space (like looking in a mirror). Time-reversal symmetry means the laws of physics are the same if you reverse the direction of time. A Hamiltonian is PT-symmetric if it remains unchanged under this combined P and T operation. The authors start by showing that while Hermiticity guarantees real energy eigenvalues, PT symmetry can *also* lead to real energy eigenvalues, even if the Hamiltonian itself contains complex numbers and is not Hermitian.</p><p>They illustrate this by deforming a well-understood system, the quantum harmonic oscillator (like a mass on a spring), into a non-Hermitian but PT-symmetric version. For example, they introduce a term `εix` to the standard harmonic oscillator Hamiltonian `H = p²/2 + x²/2`. When `ε` is zero, the Hamiltonian is Hermitian and has real, positive energy levels. However, they demonstrate that even when `ε` is non-zero, making the Hamiltonian non-Hermitian, the energy levels can *remain* real and positive, as long as PT symmetry is &quot;unbroken.&quot; They also explore more complex deformations, like `H = p² + x²(ix)ε`, and show how the reality of the energy spectrum can depend on the value of the deformation parameter `ε`. The behavior of these energy levels can change dramatically at specific points, called &quot;PT transitions,&quot; where the spectrum can shift from being entirely real to having complex-conjugate pairs of energies. They also use a 2x2 matrix example, inspired by optical fiber experiments, to show how PT symmetry can manifest in systems with gain and loss, leading to a transition between equilibrium and non-equilibrium states.</p>
-<h3>What they found</h3><p>The central finding is that PT-symmetric Hamiltonians, even when non-Hermitian, can indeed describe physically acceptable quantum systems with real, positive energy spectra. They show that the standard requirement of Hermiticity is sufficient but not necessary for a real spectrum. For instance, the deformed harmonic oscillator `H = p²/2 + x²/2 + εix` has real eigenvalues `En = n + 1/2 (1 + ε²)` for all real `ε`, even though it's non-Hermitian for `ε ≠ 0`.</p><p>They also discovered that PT-symmetric systems can exhibit &quot;PT transitions.&quot; In the example `H = p² + x²(ix)ε`, the energy spectrum is entirely real for `ε ≥ 0` (unbroken PT symmetry) but becomes complex for `ε &lt; 0` (broken PT symmetry). This transition point `ε = 0` is where the Hamiltonian becomes Hermitian again. In contrast, a 2x2 matrix model representing coupled systems with gain and loss shows PT transitions where the Hamiltonian *doesn't* become Hermitian at the transition. This highlights that PT-symmetric systems can have properties intermediate between closed (Hermitian) and open quantum systems.</p>
-<h3>Why it matters</h3><p>This research fundamentally challenges a long-held assumption in quantum mechanics: that only Hermitian Hamiltonians can describe physical reality. By demonstrating that PT symmetry offers an alternative route to physically acceptable quantum theories, it opens up a vast new landscape of theoretical possibilities. This has significant implications for understanding complex quantum phenomena, potentially leading to new theoretical frameworks in areas like condensed matter physics, quantum optics, and even particle physics. The existence of PT transitions suggests that physical systems can undergo qualitative changes in their behavior as parameters are varied, moving between states with real energies and states with complex energies. This has experimental relevance, as demonstrated by the optical fiber experiments which mimic these PT-symmetric behaviors. While the mathematical tools used (complex analysis, asymptotic methods) are advanced, the core takeaway for a non-specialist is that the universe might be governed by a broader set of rules than previously thought, allowing for non-Hermitian but still physically meaningful quantum descriptions.</p>
+      <h3>Background</h3><p>Understanding the internal structure of black holes is a long-standing puzzle in physics. One modern approach to this is &quot;holographic complexity.&quot; The idea is that the complexity of a quantum system on the boundary of spacetime (like a quantum field theory) might be related to the geometric complexity of the corresponding black hole in the higher-dimensional spacetime (the &quot;bulk&quot;). Specifically, the &quot;complexity equals volume&quot; proposal suggests that the computational complexity required to prepare a quantum state on the boundary is proportional to the spatial volume of a certain region in the black hole interior. The major challenge has been to find a concrete, microscopic description of this complexity on the boundary side that quantitatively matches the geometric volume in the bulk. Until recently, the only known precise match was for a highly specific, simplified model (triple-scaled SYK at infinite temperature) and a simplified version of gravity (classical JT gravity). This paper asks: can this match be extended to more general and realistic scenarios?</p>
+<h3>What they did</h3><p>This research builds on a newly discovered connection between a more general version of the SYK model, called the &quot;double-scaled SYK&quot; (DSSYK) model, and a type of gravity called &quot;sine-dilaton gravity.&quot; The SYK model is a theoretical model of many interacting quantum particles that exhibits chaotic behavior, a key ingredient for complexity growth. Sine-dilaton gravity is a more complex version of the simplified JT gravity.</p><p>The researchers used this new duality to investigate the &quot;Krylov spread complexity&quot; in the DSSYK model and compare it to the &quot;complexity equals volume&quot; proposal in sine-dilaton gravity. Krylov spread complexity is a way to measure how a quantum state spreads out over a specific basis of states generated by repeatedly applying the system's Hamiltonian (the operator that governs its time evolution). The &quot;volume&quot; in this context, for the 2D sine-dilaton gravity, translates to the length of a specific geodesic (the shortest path) in the black hole geometry.</p><p>Crucially, they extended the analysis beyond infinite temperature to finite temperatures and considered the full quantum nature of the gravity side, not just its classical approximation. They achieved this by looking at the gravitational path integral, which sums over all possible spacetime histories, and specifically at the &quot;disk level&quot; (representing a simple, connected spacetime region). They also analyzed &quot;quantum corrections&quot; to the classical volume proposal.</p>
+<h3>What they found</h3><p>The main finding is that the quantitative match between Krylov spread complexity in DSSYK and the complexity equals volume proposal in sine-dilaton gravity *does* extend to finite temperatures and to the full quantum regime of gravity, at least at the disk level. This is a significant generalization of previous results.</p><p>Furthermore, by examining the quantum corrections to the &quot;volume&quot; (length) in the sine-dilaton gravity, they identified a specific term. This term, which represents the first quantum correction, has a mathematical form that strongly suggests it corresponds to a &quot;complexity of quantum fields in the bulk.&quot; They propose that this quantum correction to the geometric volume can be interpreted as the complexity associated with the quantum fields themselves residing within the black hole interior.</p><p>They also highlighted a key lesson: to achieve this match, gravity requires assigning complexity not only to the time evolution of a state (like a movie playing out) but also to the initial preparation of that state, particularly its &quot;Euclidean&quot; (imaginary time) preparation. This is exemplified by the Hartle-Hawking state, which involves a Euclidean time evolution.</p>
+<h3>Why it matters</h3><p>This work makes a substantial step towards a deeper understanding of holographic complexity by providing a concrete, quantitative link between a microscopic quantum system (DSSYK) and a gravitational theory (sine-dilaton gravity) in a more general setting than previously possible. It extends the &quot;complexity equals volume&quot; conjecture to finite temperatures and the quantum realm, offering a more realistic picture of black hole interiors.</p><p>The identification of the first quantum correction to the volume as a &quot;complexity of bulk quantum fields&quot; is a novel and potentially powerful interpretation. It suggests that the complexity of the black hole interior isn't just about its overall size but also about the intricate quantum states of the fields within it.</p><p>The paper also emphasizes the importance of including the &quot;Euclidean state preparation&quot; in complexity calculations, which is a subtle but crucial aspect for reconciling the microscopic and macroscopic descriptions.</p><p>While the work is a significant advance, it's important to note that it focuses on a specific class of gravitational theories and quantum systems. Future research will need to explore whether these findings generalize to higher dimensions and to more complex gravitational phenomena, such as the &quot;switchback effect&quot; (a delay in complexity growth related to shockwaves in the black hole interior), which would further solidify Krylov spread complexity as a fully fledged holographic complexity. Nevertheless, this research provides a crucial bridge between abstract theoretical concepts and concrete physical models, advancing our quest to understand the quantum nature of gravity and black holes.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2312.17386</span>
+      <span class="arxiv-id">arXiv:2412.17785</span>
       <span></span>
-      <span>Submitted 2023-12-28</span>
+      <span>Submitted 2024-12-23</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2312.17386" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2312.17386" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2412.17785" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2412.17785" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-12 22:51 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-13 22:27 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>PT-symmetric quantum mechanics</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Krylov spread complexity as holographic complexity beyond JT gravity</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2312.17386",
-    title:     "PT-symmetric quantum mechanics",
-    date:      "Saturday, December 12, 2026",
-    publishedDate: "2023-12-28",
-    absUrl:    "https://arxiv.org/abs/2312.17386",
+    id:        "2412.17785",
+    title:     "Krylov spread complexity as holographic complexity beyond JT gravity",
+    date:      "Sunday, December 13, 2026",
+    publishedDate: "2024-12-23",
+    absUrl:    "https://arxiv.org/abs/2412.17785",
     audioUrl:  "today.mp3",
-    field:     "Applied mathematics",
-    fieldKey:  "applied",
+    field:     "Quantum and condensed matter",
+    fieldKey:  "quantum",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
