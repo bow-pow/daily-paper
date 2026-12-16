@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Nonconvex Chebyshev sets in real Hilbert spaces — One Journal A Day by Abhijeet</title>
+<title>Dominated balanced separators in wheel-induced-minor-free graphs — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -496,8 +496,8 @@
       <div class="date">Wednesday, December 16, 2026</div>
     </div>
     <div class="field-name" data-date="Wednesday, December 16, 2026">Pure mathematics</div>
-    <h1 class="paper-title">Nonconvex Chebyshev sets in real Hilbert spaces</h1>
-    <div class="authors">Ilia Bardamov, Yury Skvortsov</div>
+    <h1 class="paper-title">Dominated balanced separators in wheel-induced-minor-free graphs</h1>
+    <div class="authors">Maria Chudnovsky, J. Pascal Gollin, Matjaž Krnc, Martin Milanič</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This paper constructs examples of &quot;nonconvex Chebyshev sets&quot; in infinite-dimensional spaces.  A Chebyshev set is a set where every point in the space has a unique closest point within that set. Normally, these sets are expected to be &quot;convex,&quot; meaning they have no dents or inward curves. The research shows that in certain infinite-dimensional spaces, you can find sets that are not convex but still have this unique closest point property. The key idea is to build these sets carefully within specific types of infinite-dimensional spaces, proving that such non-convex examples are possible. This is interesting because it challenges a long-held intuition about the geometry of these spaces and suggests that even in infinite dimensions, geometric properties can behave in surprising ways.</p>
+    <p>This research proves a conjecture about a special type of graph called &quot;wheel-induced-minor-free graphs.&quot;</p><p>The paper shows that any graph that doesn't contain a &quot;wheel&quot; (a cycle with a central vertex connected to all cycle vertices) as a specific kind of substructure, called an &quot;induced minor,&quot; must have a &quot;balanced separator.&quot; A balanced separator is a small set of vertices whose removal splits the graph into pieces, where each piece has at most half the original number of vertices and is &quot;dominated&quot; by a limited number of vertices. This means that even after removing these vertices, the remaining parts of the graph are still manageable in size and structure.</p><p>This work is interesting because it reveals a fundamental structural property of graphs that avoid certain complex patterns, which could be useful in understanding the complexity and design of networks or algorithms that rely on graph structures.</p>
   </article>
 
   <details class="deep">
@@ -555,31 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Mathematicians have long been interested in the geometric properties of sets in abstract spaces, particularly in how &quot;nice&quot; a set is. In a standard Euclidean space (like the familiar 2D plane or 3D space), if a set has a special property called the &quot;unique nearest point property,&quot; it turns out that the set must be convex (meaning it has no dents or holes). This is a powerful result, known as the Bunt–Motzkin theorem.</p><p>However, mathematicians wondered if this property still held in more complex, infinite-dimensional spaces, specifically in real Hilbert spaces. A Hilbert space is a generalization of Euclidean space that allows for an infinite number of dimensions and has a notion of distance and angle. The question was: in these infinite-dimensional settings, could there be a set that *isn't* convex but *still* has the unique nearest point property? Such a set would be called a &quot;nonconvex Chebyshev set.&quot; The existence of such sets would challenge the intuition derived from finite-dimensional spaces.</p>
-<h3>What they did</h3><p>This paper constructs two explicit examples of these problematic sets, called nonconvex Chebyshev sets, within real Hilbert spaces. The core idea is to build these sets using a general framework for defining a set based on a &quot;potential function&quot; and its properties. This framework, outlined in Proposition 2.1, involves defining a set $A$ as the collection of points $x$ for which a certain value $W(x)$ is greater than or equal to 1. The function $W(x)$ is constructed by maximizing a specific expression involving the dot product of $x$ with points $u$ in the unit ball and a function $F(u)$.</p><p>The key to constructing the *nonconvex* Chebyshev sets lies in carefully choosing the function $F(u)$. The paper proposes specific forms for $F(u)$ in two different Hilbert spaces.</p><p>For the first example, they use a nonseparable Hilbert space, which is a space with an &quot;uncountably infinite&quot; number of dimensions. They define $F(u)$ using a formula that involves the &quot;negative part&quot; of the coordinates of $u$. This means if a coordinate of $u$ is negative, they square that negative part; otherwise, they treat it as zero. This &quot;negative part&quot; construction is crucial for breaking convexity.</p><p>For the second example, they use a separable Hilbert space, which has a &quot;countably infinite&quot; number of dimensions, like $\ell^2(\mathbb{N};\mathbb{R})$ (which is essentially $\ell^2$, the space of square-summable sequences). Here, the construction of $F(u)$ is more intricate. It involves a series of &quot;tests&quot; for membership in specific balls. These tests are designed such that if a point is not in a particular ball, it contributes to the value of $F(u)$. The structure of these tests, using parameters like $\delta_N = 2^{-(N+1)}$, is engineered to ensure that the resulting set $A$ is not convex.</p><p>The paper then proves that these constructed sets $A$ satisfy the definition of a Chebyshev set (every point outside $A$ has a unique closest point in $A$) and are indeed nonconvex. A critical part of their construction is that the complement of these sets (all the points *not* in $A$) form a &quot;bounded open convex set containing the open unit ball.&quot; This specific property is important because it was previously shown by Asplund that any Hilbert space containing a nonconvex Chebyshev set must also contain one with this type of complement.</p>
-<h3>What they found</h3><p>The main result is the explicit construction of two nonconvex Chebyshev sets in real Hilbert spaces.</p><p>1.</p>
-<h3>Nonseparable Hilbert Space Example</h3><p>They construct a nonconvex Chebyshev set in the nonseparable real Hilbert space $\ell^2(\mathbb{R}\times\mathbb{R};\mathbb{R})$. This set has a bounded open convex complement that contains the open unit ball.
-2.</p>
-<h3>Separable Hilbert Space Example</h3><p>They construct another nonconvex Chebyshev set, this time in the separable real Hilbert space $\ell^2(\mathbb{N};\mathbb{R})$. This set also has a bounded open convex complement containing the open unit ball.</p><p>As a direct consequence of these constructions, they prove a significant corollary:</p>
-<h3>every infinite-dimensional real Hilbert space contains a nonconvex Chebyshev set.</h3><p>This is established by noting that any infinite-dimensional Hilbert space contains a subspace isometric to $\ell^2(\mathbb{N};\mathbb{R})$, and then extending the separable example to the entire space.</p>
-<h3>Why it matters</h3><p>This work definitively answers a long-standing question in functional analysis and geometry: whether convexity is a necessary property for sets with the unique nearest point property in infinite-dimensional Hilbert spaces. The answer is no. The existence of these nonconvex Chebyshev sets demonstrates that our geometric intuition from finite dimensions does not always carry over to infinite dimensions.</p><p>For a non-specialist, the takeaway is that the mathematical world becomes surprisingly more complex and counter-intuitive when moving from finite to infinite dimensions. What seems like a fundamental geometric truth in everyday space can break down in more abstract, infinite settings. This research provides concrete examples of this phenomenon, showing that even seemingly simple properties like &quot;having a unique closest point&quot; can be exhibited by sets that are not &quot;smooth&quot; or &quot;dent-free&quot; in these higher-dimensional spaces. The fact that these sets have a &quot;bounded open convex complement&quot; is also significant, as it means the &quot;empty space&quot; around these strange sets is well-behaved, further highlighting the subtle nature of these mathematical objects. The paper also mentions that AI was used in their work, reflecting the evolving landscape of mathematical research.</p>
+      <h3>Background</h3><p>Imagine you have a very large, complex network, like a city's road system or a social network. Sometimes, you want to understand how &quot;connected&quot; different parts of this network are. A key concept is a &quot;separator,&quot; which is a set of nodes (like intersections or people) whose removal breaks the network into smaller pieces. Now, what if you want these pieces to be roughly equal in size? That's where &quot;balanced separators&quot; come in: a set of nodes whose removal splits the network so that no resulting piece has more than half of the original nodes. This is important because it helps us understand the overall structure and complexity of large networks.</p><p>The problem this paper tackles is a variation of this. Researchers have been interested in what happens when you exclude certain &quot;forbidden&quot; structures from a network. Specifically, if you have a network that *doesn't* contain a particular type of structure (called an &quot;induced minor&quot;), does it *always* have a special kind of balanced separator? This special separator, called a &quot;dominated balanced separator,&quot; has an extra property: the nodes that *aren't* part of the separator, but are &quot;close&quot; to it (within its &quot;neighborhood&quot;), are limited to a small, fixed number. This is a stronger condition than just having a balanced separator and is related to how efficiently we can analyze and work with these networks algorithmically. The paper focuses on a specific forbidden structure: the &quot;wheel&quot; graph.</p>
+<h3>What they did</h3><p>The core of this research is to prove a conjecture about these dominated balanced separators. The conjecture states that if a graph *avoids* a certain planar graph (a graph that can be drawn on a flat surface without edges crossing) as an &quot;induced minor,&quot; then it must have a dominated balanced separator. An induced minor is a way to &quot;shrink&quot; parts of a graph while preserving certain structural relationships, and it's a more complex concept than a regular &quot;minor.&quot;</p><p>This paper specifically proves the conjecture for the case where the forbidden induced minor is a &quot;wheel&quot; graph. A wheel graph is formed by taking a cycle (a loop of connected nodes) and adding a central node that is connected to *every* node in the cycle. Think of a bicycle wheel: the rim is the cycle, and the hub is the central node. The authors show that if a graph does *not* contain any wheel graph (of a specific size, denoted by $W_\ell$) as an induced minor, then it must have a balanced separator that is &quot;dominated&quot; by a small, fixed number of vertices.</p><p>Their approach involves several key steps. First, they establish foundational lemmas. One crucial lemma (Lemma 3.2) shows that for any graph with a weighting (where each node has a value), there's always an &quot;induced path&quot; (a simple path where no other nodes are connected to its internal nodes) whose neighborhood forms a balanced separator. They then build on this to show that a graph must have either a specific type of cycle with an attached node, or two specific nodes, that together form a balanced separator (Lemma 3.3). The main technical work then involves a detailed analysis of a structure called a &quot;cobweb&quot; (Section 4), which arises in graphs that are free of certain induced minors. This analysis, particularly Lemma 3.5, is where the bound on the size of the dominating set is established for the case where the graph is free of wheel-induced minors.</p>
+<h3>What they found</h3><p>The main result of this paper is that for any integer $\ell \ge 3$, any graph that does *not* contain a wheel graph $W_\ell$ as an induced minor possesses a balanced separator that is dominated by at most a fixed number of vertices. This fixed number depends on $\ell$. Specifically, Theorem 3.4 states that such a separator is either dominated by at most $\ell$ vertices, or it has a size bounded by $(\ell-1)^2$. This confirms a conjecture by Gartland and Lokshtanov for this specific class of forbidden induced minors.</p><p>The paper also highlights algorithmic implications. The existence of such dominated balanced separators implies that certain computationally hard problems, like finding the Maximum Weight Independent Set (MWIS) – the problem of finding a set of nodes with no edges between them that maximizes the sum of their assigned values – can be solved much more efficiently (in subexponential time and with a quasi-polynomial-time approximation scheme) for graphs that exclude wheels as induced minors.</p>
+<h3>Why it matters</h3><p>This research contributes to a fundamental area of graph theory that connects structural properties of graphs with their algorithmic tractability. The concept of induced minors is more challenging than traditional minors, and understanding graph classes defined by forbidden induced minors is a very active area.</p><p>The confirmation of the Gartland-Lokshtanov conjecture for wheel-induced-minor-free graphs is significant because it provides a concrete structural guarantee for these graphs. It tells us that even if we exclude complex structures like wheels, the graphs we are left with still have a well-behaved &quot;separator structure.&quot; This structural understanding is crucial for developing efficient algorithms. For a non-specialist, the takeaway is that by understanding and limiting certain complex building blocks (like wheels) within a network, we can guarantee that the remaining network has a predictable and manageable way to be broken down into smaller, balanced pieces. This has direct implications for how we can analyze, process, and solve problems on large, complex datasets represented as graphs.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.13653</span>
+      <span class="arxiv-id">arXiv:2512.12329</span>
       <span></span>
-      <span>Submitted 2026-12-08</span>
+      <span>Submitted 2025-12-13</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.13653" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.13653" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2512.12329" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2512.12329" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-16 02:43 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-16 17:42 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -590,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Nonconvex Chebyshev sets in real Hilbert spaces</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Dominated balanced separators in wheel-induced-minor-free graphs</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -615,11 +611,11 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.13653",
-    title:     "Nonconvex Chebyshev sets in real Hilbert spaces",
+    id:        "2512.12329",
+    title:     "Dominated balanced separators in wheel-induced-minor-free graphs",
     date:      "Wednesday, December 16, 2026",
-    publishedDate: "2026-12-08",
-    absUrl:    "https://arxiv.org/abs/2612.13653",
+    publishedDate: "2025-12-13",
+    absUrl:    "https://arxiv.org/abs/2512.12329",
     audioUrl:  "today.mp3",
     field:     "Pure mathematics",
     fieldKey:  "math",
