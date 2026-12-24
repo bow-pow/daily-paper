@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Disproving Conjectures on the Davenport and Narkiewicz Constants — One Journal A Day by Abhijeet</title>
+<title>CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="math">
+<body data-field="ai">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Wednesday, December 23, 2026</div>
+      <div class="date">Thursday, December 24, 2026</div>
     </div>
-    <div class="field-name" data-date="Wednesday, December 23, 2026">Pure mathematics</div>
-    <h1 class="paper-title">Disproving Conjectures on the Davenport and Narkiewicz Constants</h1>
-    <div class="authors">Guoqing Wang</div>
+    <div class="field-name" data-date="Thursday, December 24, 2026">AI and machine learning</div>
+    <h1 class="paper-title">CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution</h1>
+    <div class="authors">Xu Huang, Junwu Chen, Yuxing Fei, Zhuohan Li, Philippe Schwaller, Gerbrand Ceder</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research paper dismantles long-standing mathematical predictions about how numbers behave in certain abstract algebraic structures.</p><p>Specifically, it proves that two influential conjectures, the Davenport-Narkiewicz conjectures, are false. These conjectures were attempts to predict the size of certain &quot;arithmetic invariants&quot; – numbers that capture fundamental properties of how elements in these structures can be combined and factored. The paper shows that these invariants can grow much larger than previously thought, and for groups of a certain complexity (rank $r \geq 5$), they can become unboundedly large compared to a simpler measure. A new, improved upper bound for the Davenport constant is also established, surpassing a decades-old estimate.</p><p>This work is interesting because it reveals unexpected complexity in fundamental arithmetic properties, suggesting that our understanding of how numbers factor and combine in abstract systems is still incomplete and that simpler predictive models fail.</p>
+    <p>This research introduces a new way for AI agents, especially those powered by large language models (LLMs), to learn and get better at complex tasks over time.</p><p>Instead of relying on pre-programmed tools, this system, called CASCADE, allows AI agents to continuously learn from the internet, extract useful code, and remember what they've learned. It also uses self-reflection, where the AI analyzes its own thinking and knowledge, to improve. This means the AI isn't just using tools; it's actively acquiring new skills, much like a human researcher would.</p><p>This is interesting because it shows a path towards AI that can tackle increasingly difficult scientific problems autonomously, potentially accelerating discoveries in fields like materials science and chemistry.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,30 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Mathematicians have long been fascinated by how numbers can be broken down into their fundamental building blocks, like how 12 can be factored into 2 x 2 x 3. In the realm of &quot;algebraic number theory,&quot; which deals with generalizations of integers, this question of factorization becomes more complex. Specifically, researchers study the properties of &quot;ideal class groups&quot; of number fields, which are abstract structures related to how numbers behave in these extended systems. Two key quantities, the Davenport constant and the Narkiewicz constants, emerged from this study. They measure certain aspects of &quot;non-unique factorization&quot; – situations where a number can be broken down into irreducible components in multiple ways. For decades, mathematicians conjectured specific relationships between these constants and the structure of the underlying algebraic groups. These conjectures were central to understanding the arithmetic of number fields and had implications for various areas of mathematics, including coding theory and the study of special types of numbers like Carmichael numbers.</p>
-<h3>What they did</h3><p>This research tackles two major conjectures about these constants. The first, by Gao and Geroldinger, proposed an upper bound for the difference between the Davenport constant and a related, simpler quantity called the &quot;Davenport excess&quot; ($D(G) - D^*(G)$), suggesting this difference should be limited by the &quot;rank&quot; of the group (a measure of its complexity). The second conjecture, by Narkiewicz and Śliwa, proposed an exact formula for another constant, the first Narkiewicz constant ($N_1(G)$), in terms of the group's structure. To disprove these conjectures, the paper constructs specific examples of finite abelian groups. These groups are carefully engineered to exhibit large &quot;Davenport excesses&quot; even when their rank is fixed. This construction involves intricate algebraic manipulations and the use of combinatorial arguments, particularly focusing on &quot;zero-sum sequences&quot; – sequences of elements from the group whose sum is zero. The paper also develops a novel &quot;probabilistic representation technique&quot; to establish a new, improved upper bound for the Davenport constant itself. This technique uses random choices to gain insights into the structure of these groups and sequences.</p>
-<h3>What they found</h3><p>The central finding is that both the Gao-Geroldinger and Narkiewicz-Śliwa conjectures are false. The paper demonstrates this by constructing groups where the &quot;Davenport excess&quot; ($D(G) - D^*(G)$) can be made arbitrarily large, even when the rank of the group is fixed at 5 or more. For instance, they show that for groups of rank $r \geq 5$, the difference $D(G) - \sum n_i$ (where $\sum n_i$ is related to the group's structure) is unbounded. This directly refutes the idea that this difference is always small and dependent only on the rank. Furthermore, the paper establishes a new, uniform upper bound for the Davenport constant: $D(G) \leq \frac{16}{5} r(G) \exp(G)$. This is a significant improvement over a long-standing estimate from 1969, as it removes a logarithmic dependence on the group's exponent and replaces it with a constant factor. The research also disproves a conjecture by Girard concerning &quot;cross numbers,&quot; another invariant deeply connected to number theory.</p>
-<h3>Why it matters</h3><p>This work has profound implications for number theory and related fields. By disproving long-standing conjectures, it forces a re-evaluation of fundamental assumptions about the arithmetic of algebraic number fields and the behavior of factorization in these systems. The new upper bound for the Davenport constant is the first improvement in over 50 years and brings researchers closer to understanding the precise value of this constant, a problem with deep connections to the distribution of prime numbers. The development of the probabilistic representation technique opens up new avenues for tackling complex problems in additive combinatorics and algebraic number theory. While the technical details involve abstract group theory and number-theoretic concepts, the takeaway is that the &quot;rules&quot; governing how numbers and their generalizations can be factored are more complex and less predictable than previously thought. This research provides a more accurate, albeit still complex, picture of these fundamental mathematical structures.</p>
+      <h3>Background</h3><p>Current AI systems, often called &quot;agents,&quot; that help with complex tasks like scientific research are limited. They typically rely on a fixed set of tools that humans have already programmed for them. Imagine a chef who can only use a pre-selected set of knives and spoons – they can do a lot, but they can't invent new cooking techniques or adapt to unusual ingredients. This reliance on human-defined tools makes these AI agents inflexible and difficult to scale up for the vast and ever-changing landscape of scientific discovery. The core problem is moving beyond just &quot;using tools&quot; to &quot;learning and mastering skills&quot; in a way that allows AI to become a more independent and evolving scientific collaborator.</p>
+<h3>What they did</h3><p>This research introduces CASCADE, a framework designed to allow AI agents to learn and develop new skills autonomously, moving from a &quot;tool-using&quot; paradigm to a &quot;skill-acquiring&quot; one. CASCADE is built around two key &quot;meta-skills&quot; (skills that help acquire other skills): continuous learning and self-reflection.</p><p>*</p>
+<h3>Continuous Learning</h3><p>This involves agents actively seeking out new information and code from the web, extracting useful code snippets, and remembering what they've learned. Think of it like a student constantly researching, taking notes, and integrating new knowledge into their understanding.
+*</p>
+<h3>Self-Reflection</h3><p>This goes beyond simple error correction. It's about the AI agent critically evaluating its own solutions, understanding why something failed, exploring knowledge graphs (structured databases of information), and using various diagnostic tools to improve its problem-solving strategies. This is akin to a scientist reviewing their experiment, identifying flaws, and planning the next steps.</p><p>CASCADE uses an &quot;Orchestrator&quot; agent to manage interactions and decide whether a task is simple enough for a &quot;SimpleSolver&quot; or requires the more advanced &quot;DeepSolver.&quot; DeepSolver is where the heavy lifting of skill acquisition happens, involving specialized agents for researching solutions, executing code, debugging, and processing results. The system also incorporates memory features to retain learned skills and user preferences across sessions, enabling human-AI collaboration. They evaluated CASCADE on &quot;SciSkillBench,&quot; a benchmark of 116 materials science and chemistry research tasks, and demonstrated its capabilities in computational analysis, autonomous lab experiments, and reproducing published research.</p>
+<h3>What they found</h3><p>When tested on SciSkillBench using GPT-5, CASCADE achieved a remarkable 93.3% success rate. This is a massive improvement compared to the 35.4% success rate achieved by the same AI model without CASCADE's evolution mechanisms (referred to as &quot;Native&quot; baseline). Even when compared to a strong &quot;Search &amp; Debug&quot; baseline (which includes web search and self-debugging capabilities), CASCADE's DeepSolver consistently outperformed it across various AI models and task categories. Notably, CASCADE showed a much smaller drop in performance as task difficulty increased, indicating its robust ability to handle complex problems and learn new tools. In real-world scenarios, CASCADE successfully determined a material's piezoelectricity, predicted systematic errors in complex computational models, and even controlled an autonomous laboratory for material synthesis and characterization, learning to use proprietary software on the fly. It also successfully reproduced complex published scientific calculations, demonstrating its memory and skill transfer capabilities.</p>
+<h3>Why it matters</h3><p>CASCADE represents a significant step towards AI that can truly collaborate with scientists, not just as a tool, but as an evolving partner. By moving from &quot;tool use&quot; to &quot;skill acquisition,&quot; these AI agents become more adaptable, scalable, and capable of tackling increasingly complex scientific challenges that are currently beyond the reach of automated systems. The ability for AI to autonomously learn, refine, and share skills could dramatically accelerate the pace of scientific discovery across many fields, from materials science to biology and beyond. While it's still a long way from AI making entirely novel, groundbreaking discoveries on its own, CASCADE lays the groundwork for AI systems that can more effectively assist human researchers, handle intricate workflows, and contribute to a more collaborative and efficient scientific future. The framework's domain-agnostic design also suggests it could be adapted to other complex fields requiring sophisticated tool interaction.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2609.29878</span>
+      <span class="arxiv-id">arXiv:2512.23880</span>
       <span></span>
-      <span>Submitted 2026-09-24</span>
+      <span>Submitted 2025-12-29</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2609.29878" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2609.29878" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2512.23880" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2512.23880" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-23 14:32 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-24 14:33 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +589,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Disproving Conjectures on the Davenport and Narkiewicz Constants</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +614,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2609.29878",
-    title:     "Disproving Conjectures on the Davenport and Narkiewicz Constants",
-    date:      "Wednesday, December 23, 2026",
-    publishedDate: "2026-09-24",
-    absUrl:    "https://arxiv.org/abs/2609.29878",
+    id:        "2512.23880",
+    title:     "CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution",
+    date:      "Thursday, December 24, 2026",
+    publishedDate: "2025-12-29",
+    absUrl:    "https://arxiv.org/abs/2512.23880",
     audioUrl:  "today.mp3",
-    field:     "Pure mathematics",
-    fieldKey:  "math",
+    field:     "AI and machine learning",
+    fieldKey:  "ai",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
