@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution — One Journal A Day by Abhijeet</title>
+<title>Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="ai">
+<body data-field="hep">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Thursday, December 24, 2026</div>
+      <div class="date">Friday, December 25, 2026</div>
     </div>
-    <div class="field-name" data-date="Thursday, December 24, 2026">AI and machine learning</div>
-    <h1 class="paper-title">CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution</h1>
-    <div class="authors">Xu Huang, Junwu Chen, Yuxing Fei, Zhuohan Li, Philippe Schwaller, Gerbrand Ceder</div>
+    <div class="field-name" data-date="Friday, December 25, 2026">Gravity and high-energy theory</div>
+    <h1 class="paper-title">Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds</h1>
+    <div class="authors">Shalabh Gautam, Anuraag Reddy</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research introduces a new way for AI agents, especially those powered by large language models (LLMs), to learn and get better at complex tasks over time.</p><p>Instead of relying on pre-programmed tools, this system, called CASCADE, allows AI agents to continuously learn from the internet, extract useful code, and remember what they've learned. It also uses self-reflection, where the AI analyzes its own thinking and knowledge, to improve. This means the AI isn't just using tools; it's actively acquiring new skills, much like a human researcher would.</p><p>This is interesting because it shows a path towards AI that can tackle increasingly difficult scientific problems autonomously, potentially accelerating discoveries in fields like materials science and chemistry.</p>
+    <p>This research develops a new numerical method for solving equations that describe how quantities are conserved, like energy or momentum, in complex curved spaces.</p><p>The core idea is to adapt a mathematical technique called &quot;integration-by-parts&quot; to discretize these equations for computer simulations. This allows for more stable and accurate calculations, especially when dealing with the geometry of spacetime. They specifically build a &quot;summation-by-parts&quot; scheme, which is crucial for numerical methods, and test it on simplified, but still curved, scenarios like those around black holes.</p><p>This work is interesting because it's a step towards accurately simulating extreme gravitational environments, potentially leading to better understanding of phenomena like black hole mergers or the early universe.</p>
   </article>
 
   <details class="deep">
@@ -555,30 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Current AI systems, often called &quot;agents,&quot; that help with complex tasks like scientific research are limited. They typically rely on a fixed set of tools that humans have already programmed for them. Imagine a chef who can only use a pre-selected set of knives and spoons – they can do a lot, but they can't invent new cooking techniques or adapt to unusual ingredients. This reliance on human-defined tools makes these AI agents inflexible and difficult to scale up for the vast and ever-changing landscape of scientific discovery. The core problem is moving beyond just &quot;using tools&quot; to &quot;learning and mastering skills&quot; in a way that allows AI to become a more independent and evolving scientific collaborator.</p>
-<h3>What they did</h3><p>This research introduces CASCADE, a framework designed to allow AI agents to learn and develop new skills autonomously, moving from a &quot;tool-using&quot; paradigm to a &quot;skill-acquiring&quot; one. CASCADE is built around two key &quot;meta-skills&quot; (skills that help acquire other skills): continuous learning and self-reflection.</p><p>*</p>
-<h3>Continuous Learning</h3><p>This involves agents actively seeking out new information and code from the web, extracting useful code snippets, and remembering what they've learned. Think of it like a student constantly researching, taking notes, and integrating new knowledge into their understanding.
-*</p>
-<h3>Self-Reflection</h3><p>This goes beyond simple error correction. It's about the AI agent critically evaluating its own solutions, understanding why something failed, exploring knowledge graphs (structured databases of information), and using various diagnostic tools to improve its problem-solving strategies. This is akin to a scientist reviewing their experiment, identifying flaws, and planning the next steps.</p><p>CASCADE uses an &quot;Orchestrator&quot; agent to manage interactions and decide whether a task is simple enough for a &quot;SimpleSolver&quot; or requires the more advanced &quot;DeepSolver.&quot; DeepSolver is where the heavy lifting of skill acquisition happens, involving specialized agents for researching solutions, executing code, debugging, and processing results. The system also incorporates memory features to retain learned skills and user preferences across sessions, enabling human-AI collaboration. They evaluated CASCADE on &quot;SciSkillBench,&quot; a benchmark of 116 materials science and chemistry research tasks, and demonstrated its capabilities in computational analysis, autonomous lab experiments, and reproducing published research.</p>
-<h3>What they found</h3><p>When tested on SciSkillBench using GPT-5, CASCADE achieved a remarkable 93.3% success rate. This is a massive improvement compared to the 35.4% success rate achieved by the same AI model without CASCADE's evolution mechanisms (referred to as &quot;Native&quot; baseline). Even when compared to a strong &quot;Search &amp; Debug&quot; baseline (which includes web search and self-debugging capabilities), CASCADE's DeepSolver consistently outperformed it across various AI models and task categories. Notably, CASCADE showed a much smaller drop in performance as task difficulty increased, indicating its robust ability to handle complex problems and learn new tools. In real-world scenarios, CASCADE successfully determined a material's piezoelectricity, predicted systematic errors in complex computational models, and even controlled an autonomous laboratory for material synthesis and characterization, learning to use proprietary software on the fly. It also successfully reproduced complex published scientific calculations, demonstrating its memory and skill transfer capabilities.</p>
-<h3>Why it matters</h3><p>CASCADE represents a significant step towards AI that can truly collaborate with scientists, not just as a tool, but as an evolving partner. By moving from &quot;tool use&quot; to &quot;skill acquisition,&quot; these AI agents become more adaptable, scalable, and capable of tackling increasingly complex scientific challenges that are currently beyond the reach of automated systems. The ability for AI to autonomously learn, refine, and share skills could dramatically accelerate the pace of scientific discovery across many fields, from materials science to biology and beyond. While it's still a long way from AI making entirely novel, groundbreaking discoveries on its own, CASCADE lays the groundwork for AI systems that can more effectively assist human researchers, handle intricate workflows, and contribute to a more collaborative and efficient scientific future. The framework's domain-agnostic design also suggests it could be adapted to other complex fields requiring sophisticated tool interaction.</p>
+      <h3>Background</h3><p>Imagine trying to simulate the universe, especially around extreme objects like black holes. To do this accurately, especially over long periods, we need powerful mathematical tools. A key challenge is handling the &quot;edges&quot; of our simulation, particularly &quot;future null infinity&quot; (often denoted as I+), which represents the ultimate future for light rays. Traditional simulation methods struggle to capture this region properly, leading to instabilities or inaccuracies. This research is motivated by the need to develop a robust numerical method that can handle these complex spacetime geometries and accurately simulate physics, with the ultimate goal of simulating Einstein's Field Equations, which describe gravity, in a way that includes this crucial I+ region.</p>
+<h3>What they did</h3><p>The core of this work is developing a new numerical technique called a &quot;Summation-by-Parts&quot; (SBP) scheme. Think of SBP as a clever way to discretize (break down into small pieces) complex mathematical equations that describe physical laws, particularly those related to conservation laws (like conservation of energy).</p><p>They start by creating a general &quot;Integration-by-Parts&quot; (IBP) scheme. This is a foundational mathematical identity that helps rearrange terms in conservation laws. This IBP scheme is designed to be very general, working regardless of the specific shape of spacetime (the metric), how we slice it up in time (the foliation), or the number of dimensions.</p><p>The real innovation comes when they adapt this IBP scheme to create the SBP scheme. This involves taking the general mathematical identity and making it work for a discrete grid, like the pixels on a screen. They apply this to specific, but challenging, scenarios: spherically symmetric and static spacetimes. These are simpler than a fully dynamic universe but still capture important geometric features, like those around a black hole. They specifically test this on the &quot;Schwarzschild background,&quot; a standard model for a non-rotating black hole.</p><p>A key part of their method involves transforming the equations into a more manageable form, often by breaking down second-order equations into a system of first-order equations. They also introduce &quot;characteristic variables&quot; and &quot;hyperboloidal slices&quot; to ensure the simulation remains stable and well-behaved even as it approaches the edge of the simulation domain (I+). This is crucial for long-term simulations. Finally, they incorporate &quot;artificial dissipation&quot; – a technique to smooth out unwanted numerical noise that can arise in simulations.</p>
+<h3>What they found</h3><p>The researchers successfully developed and tested a general framework for constructing SBP schemes applicable to conservation laws on curved spacetimes. They demonstrated how to derive these SBP operators for spherically symmetric and static backgrounds, specifically using the Schwarzschild metric. Their numerical tests, performed on nonlinear wave equations within this Schwarzschild background, yielded &quot;promising results.&quot; While the paper doesn't provide specific numerical error values in the abstract, the phrase &quot;promising results&quot; indicates that their method was stable and produced physically reasonable outcomes in these challenging scenarios. This work represents their initial step towards applying these SBP methods to the more complex Einstein Field Equations.</p>
+<h3>Why it matters</h3><p>This research is a significant step towards building more accurate and stable numerical simulations of the universe, especially in extreme gravitational environments. The SBP method they've developed offers a way to handle the mathematical complexities of curved spacetime and the challenging boundary conditions associated with simulating phenomena near black holes and at the edge of the observable universe (I+). For a non-specialist, the takeaway is that scientists are developing sophisticated mathematical tools to better understand gravity and the universe. This work is laying the groundwork for future simulations that could potentially reveal new insights into the behavior of black holes, the evolution of the cosmos, and the fundamental nature of spacetime itself. While this paper focuses on a specific type of equation, the ultimate goal is to apply this to Einstein's Field Equations, which are the bedrock of our understanding of gravity.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2512.23880</span>
+      <span class="arxiv-id">arXiv:2612.41285</span>
       <span></span>
-      <span>Submitted 2025-12-29</span>
+      <span>Submitted 2026-12-24</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2512.23880" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2512.23880" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.41285" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.41285" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-24 14:33 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-25 14:26 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -589,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -614,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2512.23880",
-    title:     "CASCADE: Cumulative Agentic Skill Creation through Autonomous Development and Evolution",
-    date:      "Thursday, December 24, 2026",
-    publishedDate: "2025-12-29",
-    absUrl:    "https://arxiv.org/abs/2512.23880",
+    id:        "2612.41285",
+    title:     "Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds",
+    date:      "Friday, December 25, 2026",
+    publishedDate: "2026-12-24",
+    absUrl:    "https://arxiv.org/abs/2612.41285",
     audioUrl:  "today.mp3",
-    field:     "AI and machine learning",
-    fieldKey:  "ai",
+    field:     "Gravity and high-energy theory",
+    fieldKey:  "hep",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
