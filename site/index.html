@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds — One Journal A Day by Abhijeet</title>
+<title>Nonuniqueness of Simply Connected Quadrature Domains — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="hep">
+<body data-field="applied">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Friday, December 25, 2026</div>
+      <div class="date">Saturday, December 26, 2026</div>
     </div>
-    <div class="field-name" data-date="Friday, December 25, 2026">Gravity and high-energy theory</div>
-    <h1 class="paper-title">Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds</h1>
-    <div class="authors">Shalabh Gautam, Anuraag Reddy</div>
+    <div class="field-name" data-date="Saturday, December 26, 2026">Applied mathematics</div>
+    <h1 class="paper-title">Nonuniqueness of Simply Connected Quadrature Domains</h1>
+    <div class="authors">Kirill Lazebnik, Erik Lundberg</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research develops a new numerical method for solving equations that describe how quantities are conserved, like energy or momentum, in complex curved spaces.</p><p>The core idea is to adapt a mathematical technique called &quot;integration-by-parts&quot; to discretize these equations for computer simulations. This allows for more stable and accurate calculations, especially when dealing with the geometry of spacetime. They specifically build a &quot;summation-by-parts&quot; scheme, which is crucial for numerical methods, and test it on simplified, but still curved, scenarios like those around black holes.</p><p>This work is interesting because it's a step towards accurately simulating extreme gravitational environments, potentially leading to better understanding of phenomena like black hole mergers or the early universe.</p>
+    <p>This research demonstrates that there can be multiple different shapes of a certain kind that behave identically when subjected to a specific mathematical test.</p><p>The core idea involves using a fluid dynamics phenomenon called Hele-Shaw flow to create a smooth, connected region (a Jordan domain) whose &quot;harmonic moments&quot; – a way to describe its shape mathematically – have a symmetry that the region itself doesn't possess. By reflecting this region through the origin, a second, distinct region is created. These two regions, despite being different shapes, share the same harmonic moments and have a common exterior region where their &quot;logarithmic potentials&quot; (another mathematical description of how they affect their surroundings) are identical. This directly answers a long-standing question about whether a shape is uniquely determined by these properties.</p><p>This finding is interesting because it shows that even with seemingly complete information about a shape's influence on its surroundings, that shape isn't always uniquely identifiable, which has implications for problems in areas like inverse problems in physics and engineering where we try to determine the cause from its observed effect.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine trying to simulate the universe, especially around extreme objects like black holes. To do this accurately, especially over long periods, we need powerful mathematical tools. A key challenge is handling the &quot;edges&quot; of our simulation, particularly &quot;future null infinity&quot; (often denoted as I+), which represents the ultimate future for light rays. Traditional simulation methods struggle to capture this region properly, leading to instabilities or inaccuracies. This research is motivated by the need to develop a robust numerical method that can handle these complex spacetime geometries and accurately simulate physics, with the ultimate goal of simulating Einstein's Field Equations, which describe gravity, in a way that includes this crucial I+ region.</p>
-<h3>What they did</h3><p>The core of this work is developing a new numerical technique called a &quot;Summation-by-Parts&quot; (SBP) scheme. Think of SBP as a clever way to discretize (break down into small pieces) complex mathematical equations that describe physical laws, particularly those related to conservation laws (like conservation of energy).</p><p>They start by creating a general &quot;Integration-by-Parts&quot; (IBP) scheme. This is a foundational mathematical identity that helps rearrange terms in conservation laws. This IBP scheme is designed to be very general, working regardless of the specific shape of spacetime (the metric), how we slice it up in time (the foliation), or the number of dimensions.</p><p>The real innovation comes when they adapt this IBP scheme to create the SBP scheme. This involves taking the general mathematical identity and making it work for a discrete grid, like the pixels on a screen. They apply this to specific, but challenging, scenarios: spherically symmetric and static spacetimes. These are simpler than a fully dynamic universe but still capture important geometric features, like those around a black hole. They specifically test this on the &quot;Schwarzschild background,&quot; a standard model for a non-rotating black hole.</p><p>A key part of their method involves transforming the equations into a more manageable form, often by breaking down second-order equations into a system of first-order equations. They also introduce &quot;characteristic variables&quot; and &quot;hyperboloidal slices&quot; to ensure the simulation remains stable and well-behaved even as it approaches the edge of the simulation domain (I+). This is crucial for long-term simulations. Finally, they incorporate &quot;artificial dissipation&quot; – a technique to smooth out unwanted numerical noise that can arise in simulations.</p>
-<h3>What they found</h3><p>The researchers successfully developed and tested a general framework for constructing SBP schemes applicable to conservation laws on curved spacetimes. They demonstrated how to derive these SBP operators for spherically symmetric and static backgrounds, specifically using the Schwarzschild metric. Their numerical tests, performed on nonlinear wave equations within this Schwarzschild background, yielded &quot;promising results.&quot; While the paper doesn't provide specific numerical error values in the abstract, the phrase &quot;promising results&quot; indicates that their method was stable and produced physically reasonable outcomes in these challenging scenarios. This work represents their initial step towards applying these SBP methods to the more complex Einstein Field Equations.</p>
-<h3>Why it matters</h3><p>This research is a significant step towards building more accurate and stable numerical simulations of the universe, especially in extreme gravitational environments. The SBP method they've developed offers a way to handle the mathematical complexities of curved spacetime and the challenging boundary conditions associated with simulating phenomena near black holes and at the edge of the observable universe (I+). For a non-specialist, the takeaway is that scientists are developing sophisticated mathematical tools to better understand gravity and the universe. This work is laying the groundwork for future simulations that could potentially reveal new insights into the behavior of black holes, the evolution of the cosmos, and the fundamental nature of spacetime itself. While this paper focuses on a specific type of equation, the ultimate goal is to apply this to Einstein's Field Equations, which are the bedrock of our understanding of gravity.</p>
+      <h3>Background</h3><p>Imagine you have a shape, and you can describe it using certain mathematical properties, like its &quot;moments&quot; (think of them like the shape's center of mass, how spread out it is, etc.). The big question this paper tackles is: if you know these mathematical properties, can you uniquely determine the original shape? Specifically, they're interested in shapes called &quot;quadrature domains,&quot; which are special regions in the complex plane with a particular kind of mathematical identity associated with them. The question is whether this identity, along with the location of a single &quot;support point,&quot; is enough to pinpoint the exact shape of the quadrature domain. This question has been around since 1976 and has been a persistent puzzle in the field.</p>
+<h3>What they did</h3><p>The researchers found a clever way to show that the answer to the uniqueness question is &quot;no.&quot; Their strategy involved two main steps. First, they constructed a smooth, &quot;nice&quot; shape (called a Jordan domain) that had a specific symmetry in its mathematical moments – namely, its &quot;odd moments&quot; were all zero. This symmetry means that if you rotate the shape by 180 degrees around the origin, its moments would be the same as the original shape's moments, even though the shape itself isn't symmetric. This is like having a collection of weights that balance perfectly when you flip them, but the arrangement of the weights themselves is lopsided.</p><p>To achieve this, they used a process inspired by &quot;Hele-Shaw flow,&quot; which is a way to model fluid flow in thin gaps. They started with a slightly &quot;bulged&quot; disk and then used a combination of injecting and suctioning fluid to create a shape with the desired moment symmetry. A crucial part was ensuring that the &quot;common exterior&quot; of this shape and its 180-degree rotation remained connected, meaning there wasn't a hole separating them.</p><p>The second step was to approximate this smooth, constructed shape with a &quot;polynomial image of the unit disk.&quot; This means they found a relatively simple mathematical formula (a polynomial) that, when applied to a basic disk, creates a shape that's very close to their constructed shape. By carefully choosing this polynomial, they could preserve the vanishing of the odd moments. This process ultimately led to two distinct quadrature domains that share the same mathematical identity and support point, thus demonstrating non-uniqueness.</p>
+<h3>What they found</h3><p>The paper's main result is the construction of two different, simply connected quadrature domains that satisfy the exact same &quot;quadrature identity&quot; supported at a single point. This directly answers the long-standing question about the uniqueness of such domains. Furthermore, these two distinct domains are &quot;solid&quot; (meaning their exteriors are connected) and have logarithmic potentials that are identical in their common exterior region. This also provides a negative answer to a related problem in potential theory, known as the exterior inverse problem.</p>
+<h3>Why it matters</h3><p>This work is significant because it resolves a fundamental question about whether certain mathematical descriptions of shapes uniquely define those shapes. For quadrature domains, the answer is no. This has implications for various fields where these domains appear, including geometric function theory, fluid mechanics (Hele-Shaw flow), and the study of random matrices. The fact that two different shapes can have the same &quot;fingerprint&quot; (quadrature identity and support point) means that simply knowing this information isn't enough to reconstruct the shape. It highlights the complexity and richness of geometric and potential theory problems. The construction also sheds light on the exterior inverse problem, showing that even knowing the &quot;gravitational pull&quot; (logarithmic potential) outside a shape isn't always enough to identify it uniquely. This research opens doors for further exploration into the conditions under which uniqueness might hold and the nature of these non-unique solutions.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.41285</span>
+      <span class="arxiv-id">arXiv:2612.41371</span>
       <span></span>
       <span>Submitted 2026-12-24</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.41285" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.41285" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.41371" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.41371" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-25 14:26 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-26 13:54 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Nonuniqueness of Simply Connected Quadrature Domains</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.41285",
-    title:     "Summation-by-Parts Scheme for a Conservation Law: Tests on Spherical and Static Backgrounds",
-    date:      "Friday, December 25, 2026",
+    id:        "2612.41371",
+    title:     "Nonuniqueness of Simply Connected Quadrature Domains",
+    date:      "Saturday, December 26, 2026",
     publishedDate: "2026-12-24",
-    absUrl:    "https://arxiv.org/abs/2612.41285",
+    absUrl:    "https://arxiv.org/abs/2612.41371",
     audioUrl:  "today.mp3",
-    field:     "Gravity and high-energy theory",
-    fieldKey:  "hep",
+    field:     "Applied mathematics",
+    fieldKey:  "applied",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
