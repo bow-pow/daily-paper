@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Nonuniqueness of Simply Connected Quadrature Domains — One Journal A Day by Abhijeet</title>
+<title>Classical Obfuscation of Quantum Channels — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="applied">
+<body data-field="quantum">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Saturday, December 26, 2026</div>
+      <div class="date">Sunday, December 27, 2026</div>
     </div>
-    <div class="field-name" data-date="Saturday, December 26, 2026">Applied mathematics</div>
-    <h1 class="paper-title">Nonuniqueness of Simply Connected Quadrature Domains</h1>
-    <div class="authors">Kirill Lazebnik, Erik Lundberg</div>
+    <div class="field-name" data-date="Sunday, December 27, 2026">Quantum and condensed matter</div>
+    <h1 class="paper-title">Classical Obfuscation of Quantum Channels</h1>
+    <div class="authors">Atul Mantri</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research demonstrates that there can be multiple different shapes of a certain kind that behave identically when subjected to a specific mathematical test.</p><p>The core idea involves using a fluid dynamics phenomenon called Hele-Shaw flow to create a smooth, connected region (a Jordan domain) whose &quot;harmonic moments&quot; – a way to describe its shape mathematically – have a symmetry that the region itself doesn't possess. By reflecting this region through the origin, a second, distinct region is created. These two regions, despite being different shapes, share the same harmonic moments and have a common exterior region where their &quot;logarithmic potentials&quot; (another mathematical description of how they affect their surroundings) are identical. This directly answers a long-standing question about whether a shape is uniquely determined by these properties.</p><p>This finding is interesting because it shows that even with seemingly complete information about a shape's influence on its surroundings, that shape isn't always uniquely identifiable, which has implications for problems in areas like inverse problems in physics and engineering where we try to determine the cause from its observed effect.</p>
+    <p>This research introduces a method to &quot;hide&quot; quantum computations within classical programs, making them reusable and secure.</p><p>The core innovation is a way to represent a quantum computation, which normally requires delicate quantum hardware, using only classical functions and a special, reusable quantum state. This classical representation allows the quantum circuit to be executed by a classical machine, with the quantum operations effectively &quot;teleported&quot; through pre-shared quantum bits (Bell pairs). The security is guaranteed by comparing the obfuscated program's behavior to an ideal, hypothetical &quot;oracle&quot; that can perfectly simulate the quantum channel.</p><p>This work is interesting because it bridges the gap between classical and quantum computing, potentially allowing complex quantum algorithms to be run on classical hardware with security guarantees, which could accelerate the development and deployment of quantum technologies.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine you have a shape, and you can describe it using certain mathematical properties, like its &quot;moments&quot; (think of them like the shape's center of mass, how spread out it is, etc.). The big question this paper tackles is: if you know these mathematical properties, can you uniquely determine the original shape? Specifically, they're interested in shapes called &quot;quadrature domains,&quot; which are special regions in the complex plane with a particular kind of mathematical identity associated with them. The question is whether this identity, along with the location of a single &quot;support point,&quot; is enough to pinpoint the exact shape of the quadrature domain. This question has been around since 1976 and has been a persistent puzzle in the field.</p>
-<h3>What they did</h3><p>The researchers found a clever way to show that the answer to the uniqueness question is &quot;no.&quot; Their strategy involved two main steps. First, they constructed a smooth, &quot;nice&quot; shape (called a Jordan domain) that had a specific symmetry in its mathematical moments – namely, its &quot;odd moments&quot; were all zero. This symmetry means that if you rotate the shape by 180 degrees around the origin, its moments would be the same as the original shape's moments, even though the shape itself isn't symmetric. This is like having a collection of weights that balance perfectly when you flip them, but the arrangement of the weights themselves is lopsided.</p><p>To achieve this, they used a process inspired by &quot;Hele-Shaw flow,&quot; which is a way to model fluid flow in thin gaps. They started with a slightly &quot;bulged&quot; disk and then used a combination of injecting and suctioning fluid to create a shape with the desired moment symmetry. A crucial part was ensuring that the &quot;common exterior&quot; of this shape and its 180-degree rotation remained connected, meaning there wasn't a hole separating them.</p><p>The second step was to approximate this smooth, constructed shape with a &quot;polynomial image of the unit disk.&quot; This means they found a relatively simple mathematical formula (a polynomial) that, when applied to a basic disk, creates a shape that's very close to their constructed shape. By carefully choosing this polynomial, they could preserve the vanishing of the odd moments. This process ultimately led to two distinct quadrature domains that share the same mathematical identity and support point, thus demonstrating non-uniqueness.</p>
-<h3>What they found</h3><p>The paper's main result is the construction of two different, simply connected quadrature domains that satisfy the exact same &quot;quadrature identity&quot; supported at a single point. This directly answers the long-standing question about the uniqueness of such domains. Furthermore, these two distinct domains are &quot;solid&quot; (meaning their exteriors are connected) and have logarithmic potentials that are identical in their common exterior region. This also provides a negative answer to a related problem in potential theory, known as the exterior inverse problem.</p>
-<h3>Why it matters</h3><p>This work is significant because it resolves a fundamental question about whether certain mathematical descriptions of shapes uniquely define those shapes. For quadrature domains, the answer is no. This has implications for various fields where these domains appear, including geometric function theory, fluid mechanics (Hele-Shaw flow), and the study of random matrices. The fact that two different shapes can have the same &quot;fingerprint&quot; (quadrature identity and support point) means that simply knowing this information isn't enough to reconstruct the shape. It highlights the complexity and richness of geometric and potential theory problems. The construction also sheds light on the exterior inverse problem, showing that even knowing the &quot;gravitational pull&quot; (logarithmic potential) outside a shape isn't always enough to identify it uniquely. This research opens doors for further exploration into the conditions under which uniqueness might hold and the nature of these non-unique solutions.</p>
+      <h3>Background</h3><p>Imagine you have a secret recipe for a complex dish (a quantum computation). You want to share this recipe with others so they can make the dish, but you don't want them to be able to figure out the exact ingredients or the precise steps involved. This is the core problem of &quot;obfuscation&quot; in computer science, specifically applied to quantum computing. Traditionally, sharing a quantum recipe meant giving away a quantum &quot;state&quot; that held the secret. This state was fragile and required special quantum equipment to use. This research asks: can we create a &quot;classical&quot; recipe book (an obfuscated program) that anyone can use with standard computers, while still keeping the original quantum recipe secret? This is particularly challenging because quantum computations can involve delicate superpositions and entanglement, which are hard to hide within classical instructions.</p>
+<h3>What they did</h3><p>This paper tackles the challenge of creating a classical recipe book for any quantum computation. The key innovation is to move the &quot;secret&quot; from a quantum state to a set of classical functions that can be queried. When someone wants to &quot;cook&quot; the dish (evaluate the quantum circuit), their computer interacts with these hidden classical functions. Instead of directly performing quantum operations, the classical functions guide the process. The researchers use a clever technique called &quot;gate teleportation,&quot; which is a way to move quantum information using pre-shared entangled pairs (called Bell pairs) and classical communication.</p><p>Crucially, instead of relying on complex quantum states to represent &quot;magic states&quot; (which are needed for certain non-trivial quantum gates), they found a way to implement these gates by cleverly querying the classical functions. These queries effectively &quot;teleport&quot; the gate operations. The &quot;obfuscated program&quot; consists of a public string and access to these hidden classical functions. When evaluated, it uses these functions to prepare a specific quantum state and then &quot;teleports&quot; each gate of the original quantum circuit. The measurements performed by the classical functions are designed to be circuit-independent, meaning they don't reveal the specific structure of the hidden quantum circuit.</p><p>A significant hurdle is that classical computations can be easily reversed and even &quot;complex-conjugated&quot; (a mathematical operation that flips the sign of certain quantum amplitudes). To maintain security, the system must be able to handle these operations. The researchers define an &quot;ideal functionality&quot; that represents what a perfectly hidden quantum channel should do, including allowing forward, inverse, and complex-conjugated queries. They then show that their classical obfuscator is &quot;simulation-secure&quot; against this ideal functionality, meaning a simulator that knows the original quantum circuit's parameters but not its implementation can mimic the behavior of the obfuscated program.</p>
+<h3>What they found</h3><p>The main result is the construction of a reusable, non-interactive classical obfuscator for *any* polynomial-size quantum circuit. This works in a specific setting called the &quot;classical oracle model,&quot; where the evaluator can query hidden classical functions in superposition. This construction relies on the assumption that &quot;post-quantum one-way functions&quot; exist – these are cryptographic tools that are hard to reverse even for future quantum computers.</p><p>The obfuscated program can be evaluated repeatedly without needing to store any quantum memory between uses. The evaluation process has an exponentially small error rate, meaning it's highly accurate, even for entangled inputs. A key finding is that to achieve this level of security without needing to handle &quot;conjugate queries&quot; (the complex-conjugated version of the computation), a small quantum state (superlogarithmic in size) is both necessary and sufficient.</p><p>Furthermore, the paper proves that in the &quot;plain model&quot; (where there are no hidden classical functions, and the obfuscated program is just a string), it's impossible to achieve this level of security for even a simple family of quantum gates. This implies that for certain fundamental quantum operations, achieving indistinguishable obfuscation in the plain model would require the existence of post-quantum one-way functions.</p>
+<h3>Why it matters</h3><p>This research represents a significant step towards making quantum computation more accessible and secure. By creating classical obfuscators for quantum circuits, it becomes possible to share quantum algorithms and protocols in a way that hides their internal workings, much like distributing software without revealing its source code. This has implications for protecting intellectual property in quantum algorithms and for building more robust quantum cryptographic systems.</p><p>The ability to use classical computers to evaluate quantum circuits, even if indirectly through classical oracles, lowers the barrier to entry for exploring and utilizing quantum computation. The finding that conjugate queries are inherently linked to classical obfuscation highlights a fundamental trade-off in this field. The requirement for a small quantum state to eliminate these conjugate queries suggests a minimal quantum resource needed for certain types of quantum obfuscation, balancing classical and quantum aspects. Ultimately, this work brings us closer to a future where complex quantum computations can be shared and used more broadly, while still safeguarding their underlying secrets.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.41371</span>
+      <span class="arxiv-id">arXiv:2612.41419</span>
       <span></span>
       <span>Submitted 2026-12-24</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.41371" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.41371" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.41419" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.41419" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-26 13:54 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-27 14:08 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Nonuniqueness of Simply Connected Quadrature Domains</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Classical Obfuscation of Quantum Channels</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.41371",
-    title:     "Nonuniqueness of Simply Connected Quadrature Domains",
-    date:      "Saturday, December 26, 2026",
+    id:        "2612.41419",
+    title:     "Classical Obfuscation of Quantum Channels",
+    date:      "Sunday, December 27, 2026",
     publishedDate: "2026-12-24",
-    absUrl:    "https://arxiv.org/abs/2612.41371",
+    absUrl:    "https://arxiv.org/abs/2612.41419",
     audioUrl:  "today.mp3",
-    field:     "Applied mathematics",
-    fieldKey:  "applied",
+    field:     "Quantum and condensed matter",
+    fieldKey:  "quantum",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
