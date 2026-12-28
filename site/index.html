@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Classical Obfuscation of Quantum Channels — One Journal A Day by Abhijeet</title>
+<title>Is Retinal Cryptochrome 4a Absorption Sufficient for Moonless-Night Magnetoreception in Migratory Songbirds? — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="quantum">
+<body data-field="physics">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Sunday, December 27, 2026</div>
+      <div class="date">Monday, December 28, 2026</div>
     </div>
-    <div class="field-name" data-date="Sunday, December 27, 2026">Quantum and condensed matter</div>
-    <h1 class="paper-title">Classical Obfuscation of Quantum Channels</h1>
-    <div class="authors">Atul Mantri</div>
+    <div class="field-name" data-date="Monday, December 28, 2026">Physics</div>
+    <h1 class="paper-title">Is Retinal Cryptochrome 4a Absorption Sufficient for Moonless-Night Magnetoreception in Migratory Songbirds?</h1>
+    <div class="authors">Owaiss Talbi, Rishabh, Hadi Zadeh-Haghighi, Christoph Simon</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research introduces a method to &quot;hide&quot; quantum computations within classical programs, making them reusable and secure.</p><p>The core innovation is a way to represent a quantum computation, which normally requires delicate quantum hardware, using only classical functions and a special, reusable quantum state. This classical representation allows the quantum circuit to be executed by a classical machine, with the quantum operations effectively &quot;teleported&quot; through pre-shared quantum bits (Bell pairs). The security is guaranteed by comparing the obfuscated program's behavior to an ideal, hypothetical &quot;oracle&quot; that can perfectly simulate the quantum channel.</p><p>This work is interesting because it bridges the gap between classical and quantum computing, potentially allowing complex quantum algorithms to be run on classical hardware with security guarantees, which could accelerate the development and deployment of quantum technologies.</p>
+    <p>This research investigates whether a specific protein in bird eyes absorbs enough light to explain how they navigate using Earth's magnetic field on dark, moonless nights.</p><p>The leading idea is that a light-induced chemical reaction involving a protein called cryptochrome 4a (CRY4a) in the bird's retina acts as a magnetic compass. However, this study calculated that even if every relevant photon hits CRY4a, the number of chemical reactions triggered is too low to quickly detect the magnetic field's direction. Simulations show that the sensitivity of these reactions to magnetic field changes is also quite small, suggesting that either birds have much more CRY4a than currently measured, or the reaction is more sensitive in the living eye than in lab tests.</p><p>This work challenges a common explanation for animal navigation, potentially revealing a fascinating gap in our understanding of how animals perceive their environment.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine you have a secret recipe for a complex dish (a quantum computation). You want to share this recipe with others so they can make the dish, but you don't want them to be able to figure out the exact ingredients or the precise steps involved. This is the core problem of &quot;obfuscation&quot; in computer science, specifically applied to quantum computing. Traditionally, sharing a quantum recipe meant giving away a quantum &quot;state&quot; that held the secret. This state was fragile and required special quantum equipment to use. This research asks: can we create a &quot;classical&quot; recipe book (an obfuscated program) that anyone can use with standard computers, while still keeping the original quantum recipe secret? This is particularly challenging because quantum computations can involve delicate superpositions and entanglement, which are hard to hide within classical instructions.</p>
-<h3>What they did</h3><p>This paper tackles the challenge of creating a classical recipe book for any quantum computation. The key innovation is to move the &quot;secret&quot; from a quantum state to a set of classical functions that can be queried. When someone wants to &quot;cook&quot; the dish (evaluate the quantum circuit), their computer interacts with these hidden classical functions. Instead of directly performing quantum operations, the classical functions guide the process. The researchers use a clever technique called &quot;gate teleportation,&quot; which is a way to move quantum information using pre-shared entangled pairs (called Bell pairs) and classical communication.</p><p>Crucially, instead of relying on complex quantum states to represent &quot;magic states&quot; (which are needed for certain non-trivial quantum gates), they found a way to implement these gates by cleverly querying the classical functions. These queries effectively &quot;teleport&quot; the gate operations. The &quot;obfuscated program&quot; consists of a public string and access to these hidden classical functions. When evaluated, it uses these functions to prepare a specific quantum state and then &quot;teleports&quot; each gate of the original quantum circuit. The measurements performed by the classical functions are designed to be circuit-independent, meaning they don't reveal the specific structure of the hidden quantum circuit.</p><p>A significant hurdle is that classical computations can be easily reversed and even &quot;complex-conjugated&quot; (a mathematical operation that flips the sign of certain quantum amplitudes). To maintain security, the system must be able to handle these operations. The researchers define an &quot;ideal functionality&quot; that represents what a perfectly hidden quantum channel should do, including allowing forward, inverse, and complex-conjugated queries. They then show that their classical obfuscator is &quot;simulation-secure&quot; against this ideal functionality, meaning a simulator that knows the original quantum circuit's parameters but not its implementation can mimic the behavior of the obfuscated program.</p>
-<h3>What they found</h3><p>The main result is the construction of a reusable, non-interactive classical obfuscator for *any* polynomial-size quantum circuit. This works in a specific setting called the &quot;classical oracle model,&quot; where the evaluator can query hidden classical functions in superposition. This construction relies on the assumption that &quot;post-quantum one-way functions&quot; exist – these are cryptographic tools that are hard to reverse even for future quantum computers.</p><p>The obfuscated program can be evaluated repeatedly without needing to store any quantum memory between uses. The evaluation process has an exponentially small error rate, meaning it's highly accurate, even for entangled inputs. A key finding is that to achieve this level of security without needing to handle &quot;conjugate queries&quot; (the complex-conjugated version of the computation), a small quantum state (superlogarithmic in size) is both necessary and sufficient.</p><p>Furthermore, the paper proves that in the &quot;plain model&quot; (where there are no hidden classical functions, and the obfuscated program is just a string), it's impossible to achieve this level of security for even a simple family of quantum gates. This implies that for certain fundamental quantum operations, achieving indistinguishable obfuscation in the plain model would require the existence of post-quantum one-way functions.</p>
-<h3>Why it matters</h3><p>This research represents a significant step towards making quantum computation more accessible and secure. By creating classical obfuscators for quantum circuits, it becomes possible to share quantum algorithms and protocols in a way that hides their internal workings, much like distributing software without revealing its source code. This has implications for protecting intellectual property in quantum algorithms and for building more robust quantum cryptographic systems.</p><p>The ability to use classical computers to evaluate quantum circuits, even if indirectly through classical oracles, lowers the barrier to entry for exploring and utilizing quantum computation. The finding that conjugate queries are inherently linked to classical obfuscation highlights a fundamental trade-off in this field. The requirement for a small quantum state to eliminate these conjugate queries suggests a minimal quantum resource needed for certain types of quantum obfuscation, balancing classical and quantum aspects. Ultimately, this work brings us closer to a future where complex quantum computations can be shared and used more broadly, while still safeguarding their underlying secrets.</p>
+      <h3>Background</h3><p>Migratory songbirds have an astonishing ability to navigate using Earth's magnetic field, even on the darkest, moonless nights. Scientists have long suspected that a molecule in their eyes, called cryptochrome 4a (CRY4a), is the key to this &quot;magnetic compass.&quot; The leading idea is that when light hits CRY4a, it triggers a chain reaction involving electrons, creating a pair of &quot;radical&quot; molecules whose quantum properties are sensitive to magnetic fields. This sensitivity, it's thought, allows the bird to sense the direction of the Earth's magnetic field. However, a crucial question remained: does CRY4a absorb enough light, even the faint light available on a moonless night, to generate enough of these magnetic-field-sensitive pairs quickly enough for a bird to orient within minutes of taking flight?</p>
+<h3>What they did</h3><p>To answer this, the researchers first calculated how many photons (particles of light) reach a songbird's retina on a moonless night. They used a model of the night sky and factored in the bird's eye size and how much light passes through the eye's tissues. Then, they took measurements of how well purified CRY4a absorbs light in the lab. They scaled this absorption to estimate how much CRY4a would be in a bird's retina, using data from chickens as a reference, since this specific measurement hasn't been done for migratory songbirds. Next, they used sophisticated computer simulations to figure out how many of the absorbed photons actually lead to the formation of the magnetically sensitive &quot;radical pair.&quot; Finally, they analyzed how sensitive the &quot;signaling yield&quot; (the output of the radical pair reaction that can be used by the bird's nervous system) is to the direction of the magnetic field. They did this by considering all possible orientations of the radical pair within the molecule and how the field interacts with it, based on the lab measurements of purified CRY4a. They also factored in different types of &quot;noise&quot; that could interfere with the signal.</p>
+<h3>What they found</h3><p>The study found that under a moonless sky, only about one in every sixty thousand short-wavelength photons that reach the bird's retina actually leads to the formation of a radical pair. Furthermore, the simulations showed that the signaling output of these radical pairs changes by less than 0.25% even when the magnetic field direction changes significantly. Even if the bird could perfectly combine all these signals from its eye and ignore all noise except for random fluctuations (Poisson noise), detecting the magnetic field direction within a few minutes would require about five to six times more CRY4a than is estimated in chickens. To precisely determine the direction, it would need tens to thousands of times more CRY4a. If other realistic sources of noise are considered, the required amount of CRY4a increases even further, and the ability to resolve fine directional details becomes severely limited.</p>
+<h3>Why it matters</h3><p>These findings challenge the prevailing theory that the standard flavin-tryptophan radical pair in CRY4a alone can explain how quickly migratory songbirds orient on moonless nights. The calculations suggest that, based on current understanding of CRY4a's light absorption and magnetic sensitivity, the molecule simply doesn't produce enough useful signals fast enough. This implies that either songbirds have significantly more CRY4a in their retinas than current estimates suggest, or there are other, as-yet-unidentified mechanisms or molecules involved in their magnetic compass. The study highlights the need for further research into the precise density of CRY4a in migratory birds and for exploring alternative or supplementary explanations for this remarkable navigational ability. The paper concludes that the canonical radical-pair mechanism is &quot;hard to reconcile&quot; with the observed speed of orientation, unless the radical pair is much more sensitive to field direction in the living bird than current in-vitro data suggest.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.41419</span>
+      <span class="arxiv-id">arXiv:2612.41083</span>
       <span></span>
       <span>Submitted 2026-12-24</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.41419" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.41419" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.41083" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.41083" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-27 14:08 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-28 17:24 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Classical Obfuscation of Quantum Channels</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Is Retinal Cryptochrome 4a Absorption Sufficient for Moonless-Night Magnetoreception in Migratory Songbirds?</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.41419",
-    title:     "Classical Obfuscation of Quantum Channels",
-    date:      "Sunday, December 27, 2026",
+    id:        "2612.41083",
+    title:     "Is Retinal Cryptochrome 4a Absorption Sufficient for Moonless-Night Magnetoreception in Migratory Songbirds?",
+    date:      "Monday, December 28, 2026",
     publishedDate: "2026-12-24",
-    absUrl:    "https://arxiv.org/abs/2612.41419",
+    absUrl:    "https://arxiv.org/abs/2612.41083",
     audioUrl:  "today.mp3",
-    field:     "Quantum and condensed matter",
-    fieldKey:  "quantum",
+    field:     "Physics",
+    fieldKey:  "physics",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
