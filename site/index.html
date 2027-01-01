@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>SimpleMem: Efficient Lifelong Memory for LLM Agents — One Journal A Day by Abhijeet</title>
+<title>Proof of the Belinski-Khalatnikov-Lifshitz conjecture — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="ai">
+<body data-field="hep">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Thursday, December 31, 2026</div>
+      <div class="date">Friday, January 1, 2027</div>
     </div>
-    <div class="field-name" data-date="Thursday, December 31, 2026">AI and machine learning</div>
-    <h1 class="paper-title">SimpleMem: Efficient Lifelong Memory for LLM Agents</h1>
-    <div class="authors">Jiaqi Liu, Yaofeng Su, Peng Xia, Siwei Han, Zeyu Zheng, Cihang Xie et al.</div>
+    <div class="field-name" data-date="Friday, January 1, 2027">Gravity and high-energy theory</div>
+    <h1 class="paper-title">Proof of the Belinski-Khalatnikov-Lifshitz conjecture</h1>
+    <div class="authors">Bruno Le Floch, Philippe G. LeFloch</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research introduces a smarter way for AI agents that use large language models (LLMs) to remember things over long periods.</p><p>The core idea is to compress past interactions without losing important meaning, much like summarizing a long book into key points. They achieve this through a three-step process: first, they break down conversations into structured, searchable memories; second, they combine similar pieces of information within a single session to avoid repetition; and third, they intelligently decide what information to recall based on what the AI is trying to do at that moment. This &quot;semantic lossless compression&quot; makes memory more efficient.</p><p>This matters because it could lead to AI agents that can have much longer, more coherent conversations and perform complex tasks over time, without getting bogged down by remembering every single detail.</p>
+    <p>This research proves a long-standing prediction about the behavior of spacetime near a cosmological singularity.</p><p>The study demonstrates that as observers approach a singularity, the universe's geometry locally resembles a chaotic, oscillating pattern. This pattern is characterized by successive &quot;Kasner epochs,&quot; where the expansion rates in different spatial directions change rapidly, punctuated by &quot;Bianchi II bounces,&quot; which are flips in these expansion rates. The paper constructs a probabilistic framework to show that a significant portion of observers will experience this predicted behavior.</p><p>This work is interesting because it provides mathematical rigor to a fundamental aspect of how the universe might end, offering insights into the extreme conditions of gravity and spacetime.</p>
   </article>
 
   <details class="deep">
@@ -555,40 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Large Language Models (LLMs) are becoming increasingly capable, but they struggle with remembering past interactions over long periods. Imagine having a conversation with an AI assistant that forgets what you discussed just a few hours ago. This is a major hurdle for building AI agents that can perform complex tasks requiring long-term memory, like managing projects, assisting with ongoing research, or even just having a natural, extended conversation. Current methods either try to cram the entire conversation history into the AI's limited &quot;working memory&quot; (its context window), which leads to a lot of repetitive and useless information, or they use complex reasoning to filter out the noise, which is computationally expensive and uses up a lot of the AI's processing power (tokens). This paper tackles the problem of creating an efficient memory system for LLM agents that can handle long-term interactions without becoming overwhelmed by redundant information or incurring excessive costs.</p>
-<h3>What they did</h3><p>The core idea behind SimpleMem is &quot;semantic lossless compression&quot; for memory. Think of it like summarizing a long book into a few key bullet points, but in a way that you don't lose the essential meaning. SimpleMem uses a three-stage pipeline:</p><p>1.</p>
-<h3>Semantic Structured Compression</h3><p>When the LLM agent has an interaction, this stage breaks it down. Instead of just storing the raw text, it uses the LLM itself to identify the most important information. It filters out &quot;low-entropy noise&quot; – things like greetings, confirmations, or repetitive phrases that don't add much value. The remaining important bits are then transformed into &quot;compact, multi-view indexed memory units.&quot; This means each piece of information is stored in a structured way, with different ways to access it:
-    *</p>
-<h3>Semantic Layer</h3><p>Uses dense vector embeddings to capture the *meaning* of the information, allowing for fuzzy matching (e.g., finding &quot;hot drink&quot; when you search for &quot;latte&quot;).
-    *</p>
-<h3>Lexical Layer</h3><p>Uses sparse representations for exact keyword matching, crucial for specific names or technical terms.
-    *</p>
-<h3>Symbolic Layer</h3><p>Stores metadata like timestamps and entity types for precise filtering.</p><p>2.</p>
-<h3>Online Semantic Synthesis</h3><p>This stage happens *during* the interaction, not afterward. If multiple memory units are related (e.g., &quot;User wants coffee,&quot; &quot;User prefers oat milk,&quot; &quot;User likes it hot&quot;), this stage synthesizes them into a single, more comprehensive memory unit (&quot;User prefers hot coffee with oat milk&quot;). This actively reduces redundancy and keeps the memory &quot;denoised&quot; and compact as it's being built.</p><p>3.</p>
-<h3>Intent-Aware Retrieval Planning</h3><p>When the agent needs to recall information, this stage figures out *what* information is needed and *how much*. It infers the &quot;search intent&quot; from the user's query to dynamically decide how deeply to search the memory. It then plans queries for each of the three layers (semantic, lexical, symbolic) and combines the results. This ensures that the agent retrieves precisely what's needed, avoiding both missing crucial details and overloading the context window with irrelevant information.</p>
-<h3>What they found</h3><p>SimpleMem significantly outperforms existing memory systems on benchmark datasets designed for long-term conversational understanding. On the LoCoMo benchmark, SimpleMem achieved an average F1 score improvement of</p>
-<h3>26.4%</h3><p>compared to the strong baseline Mem0. Crucially, it did this while drastically reducing the number of tokens (the AI's processing units) used during inference. Full-context methods, which store everything, can use around</p>
-<h3>16,900 tokens</h3><p>per query. SimpleMem, however, reduces this to an average of</p>
-<h3>530-580 tokens</h3><p>, a reduction of up to</p>
-<h3>30-fold</h3><p>. This means SimpleMem is not only more accurate but also much more efficient. The paper also shows that SimpleMem works well even with smaller LLMs, empowering them to handle complex memory tasks that they otherwise couldn't. An ablation study confirmed that each of the three stages of SimpleMem contributes significantly to its overall performance, particularly in tasks requiring temporal reasoning and multi-hop understanding.</p>
-<h3>Why it matters</h3><p>This work offers a practical solution to a fundamental limitation of current LLM agents: their poor long-term memory. By introducing semantic compression and intelligent retrieval planning, SimpleMem makes LLM agents more capable of handling complex, multi-turn interactions without the prohibitive costs associated with previous methods. This has implications for building more sophisticated AI assistants, more reliable chatbots, and agents that can learn and adapt over extended periods. The key takeaway is that by intelligently structuring and compressing information, LLM agents can achieve both high performance and remarkable efficiency, paving the way for more advanced and practical AI applications.</p>
+      <h3>Background</h3><p>Imagine the universe just before the Big Bang, or the interior of a black hole. In these extreme scenarios, the fabric of spacetime, governed by Einstein's equations, is thought to break down. This breakdown is called a singularity. Physicists have long wondered what happens in the moments leading up to such a singularity. Specifically, they've asked: if you were an observer falling into a singularity, what would your experience be like? Would spacetime just collapse uniformly, or would it behave in a more complex, chaotic way? This paper tackles a famous prediction about this chaotic behavior, known as the Belinski-Khalatnikov-Lifshitz (BKL) conjecture.</p>
+<h3>What they did</h3><p>The researchers set out to prove the BKL conjecture for the vacuum Einstein equations, which describe gravity in the absence of matter and energy. Their approach is highly mathematical and involves several key steps. First, they created a probabilistic framework. Instead of looking at one specific scenario, they defined a way to randomly generate initial conditions for spacetime (like the &quot;starting point&quot; of the universe or black hole interior) that are smooth enough to be physically meaningful. This involves using a &quot;Gaussian measure&quot; (a standard way to define probabilities for smooth functions) and then restricting it to only those initial conditions that satisfy Einstein's &quot;constraint equations&quot; – mathematical conditions that must hold for valid spacetime configurations.</p><p>Next, they focused on the &quot;fate of observers.&quot; They considered hypothetical observers traveling along paths called timelike geodesics. The core idea is that as spacetime approaches a singularity, it doesn't just shrink uniformly. Instead, it undergoes a series of dramatic expansions and contractions in different directions, a process described as &quot;oscillatory.&quot; This oscillation is likened to a &quot;cosmological billiard,&quot; where the spacetime geometry bounces off different &quot;walls&quot; representing these expansions and contractions. The researchers developed a sophisticated mathematical formalism called &quot;STabLe&quot; to analyze these dynamics, which helps untangle the complex interactions between different parts of spacetime. They then used these tools to show that for a significant portion of these randomly chosen observers, their journey towards the singularity would indeed follow the predicted BKL oscillatory pattern. This involved proving &quot;existence and stability&quot; of these &quot;pointed rolling developments,&quot; meaning they could mathematically construct and show that these oscillatory behaviors are stable under small perturbations.</p>
+<h3>What they found</h3><p>The main result is a proof of the BKL conjecture for a significant fraction of observers in the vacuum Einstein equations. Specifically, for spatial dimensions of 4 or more, they proved that a positive fraction of observers will reach a curvature singularity in finite time, experiencing the predicted BKL behavior. For dimensions 4 through 9, this fraction tends towards 1 (meaning almost all observers) if the initial data is &quot;deep in the rolling regime,&quot; a specific condition they define. In spatial dimension 3, the same holds for a set of observers with a specific type of &quot;Hausdorff dimension.&quot; The paper also quantifies the number of these &quot;gravitational bounces&quot;: infinitely many in dimensions 3 to 9, and finitely many in dimensions 10 and higher. This means the oscillatory behavior is much more prolonged in lower dimensions.</p>
+<h3>Why it matters</h3><p>This work is a major mathematical breakthrough in understanding the nature of singularities in general relativity. For decades, the BKL conjecture has been a cornerstone of theoretical physics' understanding of these extreme environments, but it lacked rigorous mathematical proof. This paper provides that proof, confirming that the universe's behavior near a singularity is indeed chaotic and oscillatory, rather than simple and uniform. This has implications for our understanding of the early universe (just after the Big Bang) and the interiors of black holes. The use of probabilistic methods is crucial, as it allows them to make statements about &quot;generic&quot; behavior, meaning what happens in most typical cases, rather than just a few highly specific ones. The distinction between different spatial dimensions is also important, highlighting how the fundamental laws of gravity can manifest differently depending on the number of spatial dimensions. For a non-specialist, the key takeaway is that the universe's most extreme moments are not smooth and predictable but rather a wild, chaotic dance of spacetime itself.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2601.02553</span>
+      <span class="arxiv-id">arXiv:2612.51146</span>
       <span></span>
-      <span>Submitted 2026-01-05</span>
+      <span>Submitted 2026-12-31</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2601.02553" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2601.02553" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2612.51146" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2612.51146" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2026-12-31 14:59 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2027-01-01 15:29 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -599,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>SimpleMem: Efficient Lifelong Memory for LLM Agents</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Proof of the Belinski-Khalatnikov-Lifshitz conjecture</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -624,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2601.02553",
-    title:     "SimpleMem: Efficient Lifelong Memory for LLM Agents",
-    date:      "Thursday, December 31, 2026",
-    publishedDate: "2026-01-05",
-    absUrl:    "https://arxiv.org/abs/2601.02553",
+    id:        "2612.51146",
+    title:     "Proof of the Belinski-Khalatnikov-Lifshitz conjecture",
+    date:      "Friday, January 1, 2027",
+    publishedDate: "2026-12-31",
+    absUrl:    "https://arxiv.org/abs/2612.51146",
     audioUrl:  "today.mp3",
-    field:     "AI and machine learning",
-    fieldKey:  "ai",
+    field:     "Gravity and high-energy theory",
+    fieldKey:  "hep",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
