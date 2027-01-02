@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js', { scope: './' });</script>
-<title>Proof of the Belinski-Khalatnikov-Lifshitz conjecture — One Journal A Day by Abhijeet</title>
+<title>Presenting a proof of the Kannan-Lovasz-Simonovits conjecture — One Journal A Day by Abhijeet</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wdth,wght@75..100,400..700&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400&display=swap" rel="stylesheet">
@@ -482,7 +482,7 @@
   }
 </style>
 </head>
-<body data-field="hep">
+<body data-field="applied">
 
 <header class="cover">
   <div class="wrap">
@@ -493,11 +493,11 @@
         <a href="./archive/" data-tab="archive">Archive</a>
         <a href="./favorites.html" data-tab="saved">Saved</a>
       </nav>
-      <div class="date">Friday, January 1, 2027</div>
+      <div class="date">Saturday, January 2, 2027</div>
     </div>
-    <div class="field-name" data-date="Friday, January 1, 2027">Gravity and high-energy theory</div>
-    <h1 class="paper-title">Proof of the Belinski-Khalatnikov-Lifshitz conjecture</h1>
-    <div class="authors">Bruno Le Floch, Philippe G. LeFloch</div>
+    <div class="field-name" data-date="Saturday, January 2, 2027">Applied mathematics</div>
+    <h1 class="paper-title">Presenting a proof of the Kannan-Lovasz-Simonovits conjecture</h1>
+    <div class="authors">Pierre Bizeul, Boaz Klartag, Joseph Lehec</div>
   </div>
 </header>
 
@@ -522,7 +522,7 @@
   </div>
 
   <article class="brief" id="brief">
-    <p>This research proves a long-standing prediction about the behavior of spacetime near a cosmological singularity.</p><p>The study demonstrates that as observers approach a singularity, the universe's geometry locally resembles a chaotic, oscillating pattern. This pattern is characterized by successive &quot;Kasner epochs,&quot; where the expansion rates in different spatial directions change rapidly, punctuated by &quot;Bianchi II bounces,&quot; which are flips in these expansion rates. The paper constructs a probabilistic framework to show that a significant portion of observers will experience this predicted behavior.</p><p>This work is interesting because it provides mathematical rigor to a fundamental aspect of how the universe might end, offering insights into the extreme conditions of gravity and spacetime.</p>
+    <p>This paper proves a long-standing mathematical conjecture called the Kannan-Lovasz-Simonovits (KLS) conjecture, which is a major achievement in high-dimensional geometry. The core idea is to establish a fundamental relationship between the &quot;volume&quot; of a high-dimensional shape and the &quot;spread&quot; of its points, specifically showing that certain geometric objects are surprisingly &quot;round&quot; even when they are very large. This is achieved by developing new techniques to control how points are distributed within these complex shapes, a problem that has been notoriously difficult in many dimensions. Understanding this &quot;roundness&quot; has implications for how we can efficiently sample points from complex probability distributions, which is crucial in fields like machine learning and statistical physics, and it also sheds light on fundamental questions about the geometry of high-dimensional spaces.</p>
   </article>
 
   <details class="deep">
@@ -555,27 +555,27 @@
       <p class="sum-note" id="sum-note" hidden></p>
     </div>
     <div class="deep-body">
-      <h3>Background</h3><p>Imagine the universe just before the Big Bang, or the interior of a black hole. In these extreme scenarios, the fabric of spacetime, governed by Einstein's equations, is thought to break down. This breakdown is called a singularity. Physicists have long wondered what happens in the moments leading up to such a singularity. Specifically, they've asked: if you were an observer falling into a singularity, what would your experience be like? Would spacetime just collapse uniformly, or would it behave in a more complex, chaotic way? This paper tackles a famous prediction about this chaotic behavior, known as the Belinski-Khalatnikov-Lifshitz (BKL) conjecture.</p>
-<h3>What they did</h3><p>The researchers set out to prove the BKL conjecture for the vacuum Einstein equations, which describe gravity in the absence of matter and energy. Their approach is highly mathematical and involves several key steps. First, they created a probabilistic framework. Instead of looking at one specific scenario, they defined a way to randomly generate initial conditions for spacetime (like the &quot;starting point&quot; of the universe or black hole interior) that are smooth enough to be physically meaningful. This involves using a &quot;Gaussian measure&quot; (a standard way to define probabilities for smooth functions) and then restricting it to only those initial conditions that satisfy Einstein's &quot;constraint equations&quot; – mathematical conditions that must hold for valid spacetime configurations.</p><p>Next, they focused on the &quot;fate of observers.&quot; They considered hypothetical observers traveling along paths called timelike geodesics. The core idea is that as spacetime approaches a singularity, it doesn't just shrink uniformly. Instead, it undergoes a series of dramatic expansions and contractions in different directions, a process described as &quot;oscillatory.&quot; This oscillation is likened to a &quot;cosmological billiard,&quot; where the spacetime geometry bounces off different &quot;walls&quot; representing these expansions and contractions. The researchers developed a sophisticated mathematical formalism called &quot;STabLe&quot; to analyze these dynamics, which helps untangle the complex interactions between different parts of spacetime. They then used these tools to show that for a significant portion of these randomly chosen observers, their journey towards the singularity would indeed follow the predicted BKL oscillatory pattern. This involved proving &quot;existence and stability&quot; of these &quot;pointed rolling developments,&quot; meaning they could mathematically construct and show that these oscillatory behaviors are stable under small perturbations.</p>
-<h3>What they found</h3><p>The main result is a proof of the BKL conjecture for a significant fraction of observers in the vacuum Einstein equations. Specifically, for spatial dimensions of 4 or more, they proved that a positive fraction of observers will reach a curvature singularity in finite time, experiencing the predicted BKL behavior. For dimensions 4 through 9, this fraction tends towards 1 (meaning almost all observers) if the initial data is &quot;deep in the rolling regime,&quot; a specific condition they define. In spatial dimension 3, the same holds for a set of observers with a specific type of &quot;Hausdorff dimension.&quot; The paper also quantifies the number of these &quot;gravitational bounces&quot;: infinitely many in dimensions 3 to 9, and finitely many in dimensions 10 and higher. This means the oscillatory behavior is much more prolonged in lower dimensions.</p>
-<h3>Why it matters</h3><p>This work is a major mathematical breakthrough in understanding the nature of singularities in general relativity. For decades, the BKL conjecture has been a cornerstone of theoretical physics' understanding of these extreme environments, but it lacked rigorous mathematical proof. This paper provides that proof, confirming that the universe's behavior near a singularity is indeed chaotic and oscillatory, rather than simple and uniform. This has implications for our understanding of the early universe (just after the Big Bang) and the interiors of black holes. The use of probabilistic methods is crucial, as it allows them to make statements about &quot;generic&quot; behavior, meaning what happens in most typical cases, rather than just a few highly specific ones. The distinction between different spatial dimensions is also important, highlighting how the fundamental laws of gravity can manifest differently depending on the number of spatial dimensions. For a non-specialist, the key takeaway is that the universe's most extreme moments are not smooth and predictable but rather a wild, chaotic dance of spacetime itself.</p>
+      <h3>Background</h3><p>Imagine you have a very large, complex object, like a cloud of gas or a collection of points in space. We often want to understand how &quot;spread out&quot; this object is, or how likely it is for a randomly chosen point within it to be far from the average. In mathematics, this is studied using concepts like &quot;isoperimetry&quot; (roughly, the relationship between the volume of a shape and the area of its boundary) and &quot;concentration of measure&quot; (how likely a random point is to be close to the average). For decades, mathematicians have been trying to prove a fundamental conjecture, known as the Kannan-Lovasz-Simonovits (KLS) conjecture, which states that for certain types of &quot;well-behaved&quot; objects in high-dimensional spaces, these measures of spread and concentration are bounded by constants that *don't* depend on the dimension. This is surprising because in high dimensions, things often behave very differently than in low dimensions. The KLS conjecture, along with related problems like Bourgain's slicing problem and the variance conjecture, has been a major driving force in high-dimensional geometry, pushing the development of new mathematical tools.</p>
+<h3>What they did</h3><p>This paper presents a proof of the KLS conjecture. The core of the proof involves a sophisticated interplay of probability theory, analysis, and geometry. The researchers work with a mathematical object called a &quot;log-concave probability measure.&quot; Think of this as a probability distribution where the &quot;density&quot; (how likely you are to find a point in a certain region) is shaped like a &quot;smooth hill&quot; over a convex set (a shape where any two points can be connected by a straight line segment entirely within the shape). Gaussian distributions (bell curves) and uniform distributions over convex bodies are examples of log-concave measures.</p><p>The proof establishes a &quot;dimension-free bound&quot; for the &quot;Poincaré constant&quot; of such measures. The Poincaré constant is a crucial quantity that relates the variance (a measure of spread) of a function to the &quot;smoothness&quot; of its gradient (how quickly it changes). A smaller Poincaré constant means the function's values are more concentrated around its average. The proof uses a technique called &quot;stochastic localization,&quot; which involves a process that gradually &quot;shrinks&quot; the dimension of the problem while preserving key properties. This process allows them to analyze the behavior of cumulants (higher-order statistical moments that capture more subtle aspects of a distribution) and relate them to the Poincaré constant. They also leverage powerful approximation techniques, allowing them to extend results from simpler, &quot;smoother&quot; cases to more general log-concave measures. A notable aspect of the work is the use of an AI agent in discovering many of the mathematical ideas and proofs, with the human authors guiding and refining the process.</p>
+<h3>What they found</h3><p>The main result is a proof of the KLS conjecture. Specifically, they show that for any &quot;isotropic&quot; (meaning its average is at the origin and its &quot;shape&quot; is roughly spherical, with its covariance matrix being the identity) log-concave probability measure in any dimension *n*, the Poincaré constant is bounded by a universal constant, denoted by *C*. This means that regardless of how many dimensions you are working in, the concentration properties of these well-behaved distributions remain bounded.</p><p>The paper also establishes a precise relationship between the Poincaré constant and the &quot;operator norm&quot; of the covariance matrix of the measure. The covariance matrix describes how different dimensions of the random vector vary together. The result states that the Poincaré constant is bounded by *C* times the operator norm of the covariance matrix, and also bounded from below by the operator norm itself. This provides a concrete way to estimate the Poincaré constant for log-concave measures.</p>
+<h3>Why it matters</h3><p>The proof of the KLS conjecture is a significant achievement in high-dimensional geometry and probability. It resolves a long-standing open problem that has been a central theme in the field for decades. The conjecture's resolution has implications for understanding the behavior of random processes in high dimensions, which are relevant to areas like machine learning, statistical physics, and algorithm design. For instance, it provides strong guarantees for how &quot;well-behaved&quot; certain probability distributions are, which is crucial for developing efficient algorithms that rely on sampling from complex distributions. The dimension-free nature of the bound is particularly important, as it suggests that the fundamental geometric and probabilistic properties of these measures do not become intractable as the dimension increases. This work provides a solid foundation for further research into the geometry of high-dimensional spaces and the properties of log-concave distributions.</p>
     </div>
   </details>
 
   <section class="source" aria-label="Original paper">
     <div class="meta">
-      <span class="arxiv-id">arXiv:2612.51146</span>
+      <span class="arxiv-id">arXiv:2610.05474</span>
       <span></span>
-      <span>Submitted 2026-12-31</span>
+      <span>Submitted 2026-10-04</span>
     </div>
     <div class="links">
-      <a class="primary" href="https://arxiv.org/pdf/2612.51146" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
-      <a href="https://arxiv.org/abs/2612.51146" target="_blank" rel="noopener">View on arXiv</a>
+      <a class="primary" href="https://arxiv.org/pdf/2610.05474" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></svg>Open PDF</a>
+      <a href="https://arxiv.org/abs/2610.05474" target="_blank" rel="noopener">View on arXiv</a>
     </div>
   </section>
 
   <footer class="colophon">
-    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2027-01-01 15:29 UTC</span></p>
+    <p>Picked from arXiv and summarised by Gemini. <span>Generated 2027-01-02 14:11 UTC</span></p>
     <p>Made by <a href="https://www.linkedin.com/in/abhijeet-and-data/" target="_blank" rel="noopener">Abhijeet Sharma</a></p>
   </footer>
 
@@ -586,7 +586,7 @@
     <svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/><rect x="13.5" y="5" width="4" height="14" rx="1.2" fill="currentColor"/></svg>
     <svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg>
   </button>
-  <div class="p-text"><b id="player-label">Playing the brief</b><span>Proof of the Belinski-Khalatnikov-Lifshitz conjecture</span></div>
+  <div class="p-text"><b id="player-label">Playing the brief</b><span>Presenting a proof of the Kannan-Lovasz-Simonovits conjecture</span></div>
   <div class="p-time" id="player-time"></div>
   <button type="button" class="p-close" id="player-stop" aria-label="Stop and close">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -611,14 +611,14 @@
 
   // ====== Paper metadata (injected from template) ======
   const PAPER = {
-    id:        "2612.51146",
-    title:     "Proof of the Belinski-Khalatnikov-Lifshitz conjecture",
-    date:      "Friday, January 1, 2027",
-    publishedDate: "2026-12-31",
-    absUrl:    "https://arxiv.org/abs/2612.51146",
+    id:        "2610.05474",
+    title:     "Presenting a proof of the Kannan-Lovasz-Simonovits conjecture",
+    date:      "Saturday, January 2, 2027",
+    publishedDate: "2026-10-04",
+    absUrl:    "https://arxiv.org/abs/2610.05474",
     audioUrl:  "today.mp3",
-    field:     "Gravity and high-energy theory",
-    fieldKey:  "hep",
+    field:     "Applied mathematics",
+    fieldKey:  "applied",
     pageUrl:   location.pathname.endsWith('/') ? location.pathname + 'index.html' : location.pathname
   };
 
